@@ -72,6 +72,36 @@ def test_money_matches_with_or_without_thousands_separators(printed: str) -> Non
     assert check.span == find_quote(page, evidence.quote), "the span is where the quote sits"
 
 
+@pytest.mark.parametrize(
+    ("name", "value", "quote"),
+    [
+        ("invoice_total", "2500000.00", "Invoice total USD 12,500,000.00"),
+        ("registration_number", "SYN-REG-552", "Registration number: SYN-REG-5521"),
+    ],
+    ids=["amount-inside-a-bigger-amount", "id-inside-a-longer-id"],
+)
+def test_a_value_inside_a_longer_number_or_word_fails(name: str, value: str, quote: str) -> None:
+    documents = {"doc.pdf": ParsedDocument("doc.pdf", (quote,), parser="test")}
+
+    check = check_field(name, value, on(1, quote, "doc.pdf"), documents)
+
+    assert check.verdict is Verdict.VALUE_NOT_IN_QUOTE, (
+        "match whole numbers and words, not substrings"
+    )
+
+
+def test_known_gap_a_value_borrowed_from_another_field_passes() -> None:
+    # Qwen did this on both tax_id_missing packs: no TIN on the page, so it copied the
+    # registration number and quoted its line. Every rule passes: the quote is real and the value
+    # is in it. That's the silent-error row of the G3 2x2; a fourth rule (does the quote's label
+    # name this field?) is a tuning-round decision, not part of brief 06.
+    quote = "Registration number: SYN-REG-5521"
+
+    check = check_field("tax_id", "SYN-REG-5521", on(1, quote), DOCUMENTS)
+
+    assert check.verdict is Verdict.OK, "documents today's limit; flip it if a label rule lands"
+
+
 def test_text_matches_ignoring_case_and_spacing() -> None:
     check = check_field("supplier_name", "Zyvq Trading Co", on(2, "ZYVQ TRADING CO"), DOCUMENTS)
 

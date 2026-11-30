@@ -43,9 +43,11 @@ def check_field(
     # value is None and evidence is None   -> FieldCheck(name, Verdict.ABSENT)
     # 1. the document exists and has that page, and find_quote(page_text, quote) is not None
     #                                       -> else Verdict.QUOTE_NOT_FOUND
-    # 2. the value, normalised, appears inside the quote, normalised
-    #    (money: digits and the decimal point only, so "12,500,000.00" matches "12500000.00";
-    #     text: case and whitespace folded)  -> else Verdict.VALUE_NOT_IN_QUOTE
+    # 2. the value, normalised, appears inside the quote, normalised, as a whole number or word
+    #    (money: digits and the decimal point only, so "12,500,000.00" matches "12500000.00",
+    #     but 2500000.00 must not match inside 12,500,000.00; compare the quote's numbers as
+    #     Decimals; text: case and whitespace folded, SYN-REG-552 not inside SYN-REG-5521)
+    #                                       -> else Verdict.VALUE_NOT_IN_QUOTE
     # 3. the quote has no "..." or "…" (stitched from two places) -> else Verdict.STITCHED
     # all pass                              -> Verdict.OK, with the span from find_quote
     raise NotImplementedError("Tobi types this (brief 06)")
