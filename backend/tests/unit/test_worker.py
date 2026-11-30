@@ -59,7 +59,8 @@ def test_a_crashing_job_does_not_stop_the_worker() -> None:
 
 def test_the_wired_app_processes_a_submitted_application() -> None:
     with TestClient(main.app) as client:
-        application_id = client.post("/applications").json()["application_id"]
+        files = [("files", ("notes.txt", b"synthetic", "text/plain"))]
+        application_id = client.post("/applications", files=files).json()["application_id"]
         deadline = time.monotonic() + 2
         while state_of(main.uow, application_id) is S.RECEIVED and time.monotonic() < deadline:
             time.sleep(0.02)
