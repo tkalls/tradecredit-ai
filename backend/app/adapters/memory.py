@@ -3,6 +3,7 @@ import uuid
 from typing import Self
 
 from app.domain.application import Application
+from app.domain.documents import StoredFile, check_file, check_file_name
 from app.domain.ports import ApplicationAlreadyExists, ApplicationNotFound, StaleApplication
 
 
@@ -56,3 +57,22 @@ class InMemoryJobQueue:
         job_id = f"job-{uuid.uuid4()}"
         self.jobs.append((job_id, application_id))
         return job_id
+
+
+class InMemoryFileStorage:
+    def __init__(self) -> None:
+        self._files: dict[str, dict[str, bytes]] = {}
+
+    def put(self, application_id: str, file: StoredFile) -> None:
+        check_file(file)
+        self._files.setdefault(application_id, {})[file.name] = file.data
+
+    def names(self, application_id: str) -> list[str]:
+        return sorted(self._files.get(application_id, {}))
+
+    def get(self, application_id: str, name: str) -> StoredFile:
+        check_file_name(name)
+        try:
+            return StoredFile(name=name, data=self._files[application_id][name])
+        except KeyError:
+            raise FileNotFoundError(f"{application_id}/{name}") from None

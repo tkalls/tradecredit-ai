@@ -12,7 +12,7 @@ from typing import Protocol, Self
 from pydantic import BaseModel
 
 from app.domain.application import Application
-from app.domain.documents import ParsedDocument
+from app.domain.documents import ParsedDocument, StoredFile
 
 
 class ApplicationNotFound(Exception):
@@ -75,6 +75,29 @@ class JobQueue(Protocol):
     def enqueue(self, application_id: str) -> str:
         """Ask a worker to process this application. Returns the new job's id."""
         ...
+
+
+class FileStorage(Protocol):
+    """The walk-in fridge: an application's uploaded files, kept by name."""
+
+    def put(self, application_id: str, file: StoredFile) -> None:
+        """Store a file. Same name again replaces it. Raises BadFileName or FileTooLarge."""
+        ...
+
+    def names(self, application_id: str) -> list[str]:
+        """The names of this application's files, sorted. Empty if it has none."""
+        ...
+
+    def get(self, application_id: str, name: str) -> StoredFile:
+        """Load one file. Raises FileNotFoundError, or BadFileName for an unsafe name."""
+        ...
+
+
+class DocumentParser(Protocol):
+    """Turns a stored file into text, page by page."""
+
+    def parse(self, file: StoredFile) -> ParsedDocument:
+        """Raises UnreadableDocument when there is no text to get (corrupt, encrypted, scanned)."""
 
 
 @dataclass(frozen=True, slots=True)
