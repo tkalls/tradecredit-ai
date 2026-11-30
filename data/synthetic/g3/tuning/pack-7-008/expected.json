@@ -1,0 +1,146 @@
+{
+  "schema_version": "1",
+  "fields": {
+    "tax_id": {
+      "value": "SYN-TIN-939-532-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-939-532-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-98601-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-98601-Z"
+    },
+    "supplier_name": {
+      "value": "Kzolv-7651 Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Kzolv-7651 Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Xorqel-2",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Xorqel-2"
+    },
+    "invoice_total": {
+      "amount": "62500.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 62,500.00"
+    },
+    "requested_amount": {
+      "amount": "61700.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 61,700.00"
+    },
+    "registration_date": {
+      "value": "2020-09-19",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 19/09/2020"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "44053.93",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "44,053.93"
+      },
+      {
+        "amount": "26222.83",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "26,222.83"
+      },
+      {
+        "amount": "30418.15",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "30,418.15"
+      },
+      {
+        "amount": "44404.42",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "44,404.42"
+      },
+      {
+        "amount": "28320.64",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,320.64"
+      },
+      {
+        "amount": "41256.89",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "41,256.89"
+      }
+    ],
+    "operating_income": {
+      "amount": "37760.40",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Operating income: USD 37,760.40"
+    },
+    "annual_debt_service": {
+      "amount": "19257.80",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Annual debt service: USD 19,257.80"
+    },
+    "current_assets": {
+      "amount": "134259.20",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current assets: USD 134,259.20"
+    },
+    "current_liabilities": {
+      "amount": "93981.44",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current liabilities: USD 93,981.44"
+    },
+    "cash_margin": {
+      "amount": "6170.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 6,170.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 30,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "30"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CFR"
+    }
+  }
+}

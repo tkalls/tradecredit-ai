@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "amount_mismatch",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Vyxq-7968 Imports Ltd (synthetic)",
+    "bank": "Qevz-44 Commercial Bank (synthetic)"
+  }
+}

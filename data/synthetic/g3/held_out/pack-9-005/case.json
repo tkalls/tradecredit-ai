@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "tax_id_missing",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "form"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Jqarv-3970 Imports Ltd (synthetic)",
+    "bank": "Qevz-18 Commercial Bank (synthetic)"
+  }
+}

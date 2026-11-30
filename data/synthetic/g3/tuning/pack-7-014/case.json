@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Vrynq-9587 Imports Ltd (synthetic)",
+    "bank": "Xorq-58 Commercial Bank (synthetic)"
+  }
+}

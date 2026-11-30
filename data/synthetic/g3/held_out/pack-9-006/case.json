@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Pxem-4615 Imports Ltd (synthetic)",
+    "bank": "Zyvq-97 Commercial Bank (synthetic)"
+  }
+}

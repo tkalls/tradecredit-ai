@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "sanctioned_country",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Vrynq-1406 Imports Ltd (synthetic)",
+    "bank": "Vyxq-10 Commercial Bank (synthetic)"
+  }
+}

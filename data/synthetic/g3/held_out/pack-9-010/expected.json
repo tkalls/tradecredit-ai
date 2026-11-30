@@ -1,0 +1,146 @@
+{
+  "schema_version": "1",
+  "fields": {
+    "tax_id": {
+      "value": "SYN-TIN-255-951-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-255-951-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-59708-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-59708-Z"
+    },
+    "supplier_name": {
+      "value": "Zyvq-7501 Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Zyvq-7501 Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Xorqel-2",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Xorqel-2"
+    },
+    "invoice_total": {
+      "amount": "45500.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 45,500.00"
+    },
+    "requested_amount": {
+      "amount": "45500.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: USD 45.5k"
+    },
+    "registration_date": {
+      "value": "2016-07-16",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "16 Jul 2016"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "35755.67",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "35,755.67"
+      },
+      {
+        "amount": "34201.68",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "34,201.68"
+      },
+      {
+        "amount": "37310.66",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "37,310.66"
+      },
+      {
+        "amount": "40108.99",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "40,108.99"
+      },
+      {
+        "amount": "29227.13",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "29,227.13"
+      },
+      {
+        "amount": "37310.64",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "37,310.64"
+      }
+    ],
+    "operating_income": {
+      "amount": "37310.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 37,310.00"
+    },
+    "annual_debt_service": {
+      "amount": "24997.70",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 24,997.70"
+    },
+    "current_assets": {
+      "amount": "160433.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 160,433.00"
+    },
+    "current_liabilities": {
+      "amount": "97864.13",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 97,864.13"
+    },
+    "cash_margin": {
+      "amount": "4550.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: USD 4,550.00"
+    },
+    "facility_type": {
+      "value": "Invoice finance",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Invoice finance"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor (days): 120"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: CFR"
+    }
+  }
+}

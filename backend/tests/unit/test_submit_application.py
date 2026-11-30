@@ -39,6 +39,9 @@ class BrokenQueue:
     def enqueue(self, application_id: str) -> str:
         raise ConnectionError("queue is down")
 
+    def take(self) -> None:
+        return None
+
 
 def test_a_queue_failure_still_leaves_the_application_saved() -> None:
     uow = InMemoryUnitOfWork()
@@ -49,3 +52,17 @@ def test_a_queue_failure_still_leaves_the_application_saved() -> None:
     with uow:
         (stored,) = uow.applications._items.values()
     assert stored.state is ApplicationState.RECEIVED, "saved first, so the sweeper can re-queue it"
+
+
+def test_take_hands_out_the_oldest_job_and_removes_it() -> None:
+    uow, queue = InMemoryUnitOfWork(), InMemoryJobQueue()
+    first = submit_application(uow, queue)
+    second = submit_application(uow, queue)
+
+    taken = [queue.take(), queue.take(), queue.take()]
+
+    assert [(j.id, j.application_id) if j else None for j in taken] == [
+        (first.job_id, first.application_id),
+        (second.job_id, second.application_id),
+        None,
+    ], "oldest first, each job once, then None when the rail is empty"

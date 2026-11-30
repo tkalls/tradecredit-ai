@@ -4,7 +4,9 @@ version = "0.0.1"
 description = "Import-finance credit decisions: the LLM extracts, a deterministic scorecard decides, a human can override."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "anthropic>=2.14.0",
     "fastapi>=0.165.0",
+    "pymupdf>=2.2",
     "uvicorn>=0.54.0",
 ]
 
@@ -44,6 +46,7 @@ select = [
 python_version = "3.12"
 strict = true
 files = ["app", "synthetic", "tests"]  # tests are type-checked too
+untyped_calls_exclude = ["pymupdf"]  # pymupdf ships py.typed but leaves Rect, Point, tobytes unannotated
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
@@ -71,4 +74,4 @@ layers = ["(app.api)", "(app.services)", "app.domain"]
 name = "domain is plain Python: no other layer, no framework, no SDK"
 type = "forbidden"
 source_modules = ["app.domain"]
-forbidden_modules = ["app.api", "app.services", "app.adapters", "app.workers", "fastapi", "sqlalchemy", "anthropic", "celery", "redis"]
+forbidden_modules = ["app.api", "app.services", "app.adapters", "app.workers", "fastapi", "sqlalchemy", "anthropic", "celery", "redis", "pymupdf"]

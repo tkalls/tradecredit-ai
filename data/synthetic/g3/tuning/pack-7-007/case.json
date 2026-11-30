@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "format_variety",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Zhevk-4597 Imports Ltd (synthetic)",
+    "bank": "Qevz-60 Commercial Bank (synthetic)"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Xorq-2384 Imports Ltd (synthetic)",
+    "bank": "Jqarv-77 Commercial Bank (synthetic)"
+  }
+}

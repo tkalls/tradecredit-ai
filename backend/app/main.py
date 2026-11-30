@@ -1,6 +1,60 @@
 """Wires the real pieces together. Run it with: uv run uvicorn app.main:app --reload"""
 
-from app.adapters.memory import InMemoryJobQueue, InMemoryUnitOfWork
-from app.api.applications import create_app
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
-app = create_app(InMemoryUnitOfWork(), InMemoryJobQueue())
+import anthropic
+from fastapi import FastAPI
+
+from app.adapters.anthropic_llm import AnthropicLLM
+from app.adapters.fake_llm import FakeLLM
+from app.adapters.local_llm import LocalLLM
+from app.adapters.memory import (
+    InMemoryFileStorage,
+    InMemoryJobQueue,
+    InMemoryParsedStore,
+    InMemoryUnitOfWork,
+)
+from app.adapters.pymupdf_parser import PyMuPDFParser
+from app.api.applications import create_app
+from app.config import Settings
+from app.domain.application import ApplicationState
+from app.domain.ports import LLMProvider
+from app.services.pipeline import RetryPolicy, parse_step
+from app.workers.loop import Worker
+
+uow = InMemoryUnitOfWork()
+queue = InMemoryJobQueue()
+storage = InMemoryFileStorage()
+parsed = InMemoryParsedStore()
+steps = {ApplicationState.PARSING: parse_step(storage, PyMuPDFParser(), parsed)}
+
+
+@asynccontextmanager
+async def lifespan(api: FastAPI) -> AsyncIterator[None]:
+    # shortcut: the worker is a thread inside the API process because every store lives in this
+    # process's memory; give it its own process (Celery) once the stores move to Postgres and Redis.
+    worker = Worker(queue, uow, steps, RetryPolicy())
+    worker.start()
+    yield
+    worker.stop()
+    worker.join(timeout=5)
+
+
+app = create_app(uow, queue, lifespan)
+
+
+def build_llm(settings: Settings) -> LLMProvider:
+    """The LLMProvider that TC_LLM_PROVIDER names: anthropic, local or fake."""
+    match settings.llm_provider:
+        case "anthropic":
+            client = anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=2)
+            return AnthropicLLM(client, settings.model, settings.effort)
+        case "local":
+            return LocalLLM(
+                settings.local_url, settings.local_model, sampling=settings.local_sampling
+            )
+        case "fake":
+            return FakeLLM({})
+        case other:
+            raise ValueError(f"TC_LLM_PROVIDER must be anthropic, local or fake, not {other!r}")
