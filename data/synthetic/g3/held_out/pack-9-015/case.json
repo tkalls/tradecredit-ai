@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "amount_mismatch",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "form"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Xorq-3485 Imports Ltd (synthetic)",
+    "bank": "Zyvq-97 Commercial Bank (synthetic)"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "tax_id_missing",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Qwyl-4333 Imports Ltd (synthetic)",
+    "bank": "Qevz-16 Commercial Bank (synthetic)"
+  }
+}

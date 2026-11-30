@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "fields": {
+    "tax_id": {
+      "value": null
+    },
+    "registration_number": {
+      "value": "SYN-REG-29518-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-29518-Z"
+    },
+    "supplier_name": {
+      "value": "Xorq-5353 Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Xorq-5353 Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Zyvqonia-4",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Zyvqonia-4"
+    },
+    "invoice_total": {
+      "amount": "25000000.00",
+      "currency": "TZS",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "TZS 25,000,000.00"
+    },
+    "requested_amount": {
+      "amount": "25000000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "TZS 25,000,000.00"
+    },
+    "registration_date": {
+      "value": "2020-06-07",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "07/06/2020"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "36281250.54",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "36,281,250.54"
+      },
+      {
+        "amount": "33187500.35",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "33,187,500.35"
+      },
+      {
+        "amount": "34875000.06",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "34,875,000.06"
+      },
+      {
+        "amount": "24468750.13",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,468,750.13"
+      },
+      {
+        "amount": "20531250.84",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,531,250.84"
+      },
+      {
+        "amount": "24750000.81",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,750,000.81"
+      }
+    ],
+    "operating_income": {
+      "amount": "30375000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 30,375,000.00"
+    },
+    "annual_debt_service": {
+      "amount": "20958750.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 20,958,750.00"
+    },
+    "current_assets": {
+      "amount": "121500000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 121,500,000.00"
+    },
+    "current_liabilities": {
+      "amount": "88695000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 88,695,000.00"
+    },
+    "cash_margin": {
+      "amount": "6250000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "TZS 6,250,000.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Letter of credit"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "120"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CFR"
+    }
+  }
+}

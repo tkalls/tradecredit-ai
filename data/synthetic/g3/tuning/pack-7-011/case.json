@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Vrynq-2257 Imports Ltd (synthetic)",
+    "bank": "Zhevk-97 Commercial Bank (synthetic)"
+  }
+}

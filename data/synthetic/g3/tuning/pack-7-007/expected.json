@@ -1,0 +1,146 @@
+{
+  "schema_version": "1",
+  "fields": {
+    "tax_id": {
+      "value": "SYN-TIN-174-787-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-174-787-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-41541-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-41541-Z"
+    },
+    "supplier_name": {
+      "value": "Vrynq-2198 Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Vrynq-2198 Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Xorqel-2",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Xorqel-2"
+    },
+    "invoice_total": {
+      "amount": "38300.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 38,300.00"
+    },
+    "requested_amount": {
+      "amount": "38300.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 38.3k"
+    },
+    "registration_date": {
+      "value": "2022-05-26",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 26 May 2022"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "37467.68",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "37,467.68"
+      },
+      {
+        "amount": "36886.34",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "36,886.34"
+      },
+      {
+        "amount": "35724.90",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "35,724.90"
+      },
+      {
+        "amount": "22654.98",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,654.98"
+      },
+      {
+        "amount": "22364.51",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,364.51"
+      },
+      {
+        "amount": "28463.68",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,463.68"
+      }
+    ],
+    "operating_income": {
+      "amount": "55764.80",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 55,764.80"
+    },
+    "annual_debt_service": {
+      "amount": "15056.50",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 15,056.50"
+    },
+    "current_assets": {
+      "amount": "115014.90",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 115,014.90"
+    },
+    "current_liabilities": {
+      "amount": "67858.79",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 67,858.79"
+    },
+    "cash_margin": {
+      "amount": "7660.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 7,660.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Letter of credit"
+    },
+    "tenor_days": {
+      "value": 90,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "90"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "FOB"
+    }
+  }
+}

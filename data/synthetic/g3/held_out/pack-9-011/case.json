@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Pxem-9444 Imports Ltd (synthetic)",
+    "bank": "Qwyl-62 Commercial Bank (synthetic)"
+  }
+}
