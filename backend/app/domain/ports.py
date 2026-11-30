@@ -69,11 +69,23 @@ class UnitOfWork(Protocol):
         ...
 
 
+@dataclass(frozen=True, slots=True)
+class Job:
+    """A ticket on the rail: it names the application, it never carries it."""
+
+    id: str
+    application_id: str
+
+
 class JobQueue(Protocol):
     """Where the API leaves work for the workers. The queue never sees the application itself."""
 
     def enqueue(self, application_id: str) -> str:
         """Ask a worker to process this application. Returns the new job's id."""
+        ...
+
+    def take(self) -> Job | None:
+        """The oldest job, removed from the rail. None if the rail is empty."""
         ...
 
 
@@ -132,4 +144,16 @@ class LLMProvider(Protocol):
         Raises LLMOutputInvalid when the answer doesn't fit the schema, and PermanentError when
         the call can never succeed as configured.
         """
+        ...
+
+
+class ParsedStore(Protocol):
+    """The text the parse stage read out of an application's files, kept for extraction."""
+
+    def put(self, application_id: str, documents: list[ParsedDocument]) -> None:
+        """Keep this application's parsed documents, replacing any kept before."""
+        ...
+
+    def get(self, application_id: str) -> list[ParsedDocument]:
+        """The documents kept for this application. Raises KeyError if it was never parsed."""
         ...

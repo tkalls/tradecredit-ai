@@ -1,2 +1,5 @@
+"""Errors that mean something to the pipeline, whichever adapter raised them."""
+
+
 class PermanentError(Exception):
-    """A failure no retry can fix (bad key, bad request), so the worker stops at once."""
+    """An error that retrying can't fix, so the application goes straight to FAILED."""

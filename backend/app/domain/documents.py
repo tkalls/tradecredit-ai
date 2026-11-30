@@ -7,6 +7,8 @@ before using one as part of a path.
 import re
 from dataclasses import dataclass
 
+from app.domain.errors import PermanentError
+
 MAX_FILE_BYTES = 20 * 1024 * 1024
 ALLOWED_SUFFIXES = (".pdf", ".json", ".csv", ".txt")
 _SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
@@ -20,7 +22,7 @@ class FileTooLarge(ValueError):
     """A file over MAX_FILE_BYTES."""
 
 
-class UnreadableDocument(Exception):
+class UnreadableDocument(PermanentError):
     """The file can't be turned into text. Retrying won't help."""
 
 
