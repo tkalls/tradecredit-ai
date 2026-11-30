@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Vyxq-3652 Imports Ltd (synthetic)",
+    "bank": "Pxem-99 Commercial Bank (synthetic)"
+  }
+}

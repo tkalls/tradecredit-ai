@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Qevz-1976 Imports Ltd (synthetic)",
+    "bank": "Jqarv-36 Commercial Bank (synthetic)"
+  }
+}

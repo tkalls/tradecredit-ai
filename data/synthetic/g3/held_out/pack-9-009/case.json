@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "clean",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Qwyl-4052 Imports Ltd (synthetic)",
+    "bank": "Qwyl-11 Commercial Bank (synthetic)"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "tax_id_missing",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Pxem-4650 Imports Ltd (synthetic)",
+    "bank": "Qwyl-79 Commercial Bank (synthetic)"
+  }
+}
