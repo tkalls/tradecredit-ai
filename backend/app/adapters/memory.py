@@ -1,10 +1,16 @@
 import copy
+import threading
 import uuid
 from typing import Self
 
 from app.domain.application import Application
-from app.domain.documents import StoredFile, check_file, check_file_name
-from app.domain.ports import ApplicationAlreadyExists, ApplicationNotFound, StaleApplication
+from app.domain.documents import ParsedDocument, StoredFile, check_file, check_file_name
+from app.domain.ports import (
+    ApplicationAlreadyExists,
+    ApplicationNotFound,
+    Job,
+    StaleApplication,
+)
 
 
 class InMemoryApplicationRepository:
@@ -35,12 +41,19 @@ class InMemoryUnitOfWork:
     def __init__(self) -> None:
         self.applications = InMemoryApplicationRepository()
         self._snapshot: dict[str, Application] = {}
+        # The API threads and the worker thread share one unit of work, so one `with` block at a
+        # time: otherwise one block's rollback could throw away another's uncommitted add.
+        self._lock = threading.RLock()
 
     def __enter__(self) -> Self:
+        self._lock.acquire()
         return self
 
     def __exit__(self, *args: object) -> None:
-        self.rollback()
+        try:
+            self.rollback()
+        finally:
+            self._lock.release()
 
     def commit(self) -> None:
         self._snapshot = copy.deepcopy(self.applications._items)
@@ -57,6 +70,13 @@ class InMemoryJobQueue:
         job_id = f"job-{uuid.uuid4()}"
         self.jobs.append((job_id, application_id))
         return job_id
+
+    def take(self) -> Job | None:
+        try:
+            job_id, application_id = self.jobs.pop(0)
+        except IndexError:
+            return None
+        return Job(id=job_id, application_id=application_id)
 
 
 class InMemoryFileStorage:
@@ -76,3 +96,14 @@ class InMemoryFileStorage:
             return StoredFile(name=name, data=self._files[application_id][name])
         except KeyError:
             raise FileNotFoundError(f"{application_id}/{name}") from None
+
+
+class InMemoryParsedStore:
+    def __init__(self) -> None:
+        self._documents: dict[str, list[ParsedDocument]] = {}
+
+    def put(self, application_id: str, documents: list[ParsedDocument]) -> None:
+        self._documents[application_id] = list(documents)
+
+    def get(self, application_id: str) -> list[ParsedDocument]:
+        return list(self._documents[application_id])
