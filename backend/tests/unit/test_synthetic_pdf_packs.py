@@ -138,3 +138,20 @@ def test_names_and_ids_are_obviously_synthetic(packs: list[tuple[Path, dict[str,
         for key in ("tax_id", "registration_number"):
             value = fields[key]["value"]
             assert value is None or IDENTIFIER.fullmatch(value), value
+
+
+COMMITTED = Path(__file__).resolve().parents[3] / "data" / "synthetic" / "g3"
+
+
+@pytest.mark.parametrize(
+    ("split", "seed", "held_out"), [("tuning", 7, False), ("held_out", 9, True)]
+)
+def test_the_committed_packs_match_the_generator(
+    tmp_path: Path, split: str, seed: int, held_out: bool
+) -> None:
+    generate_pdf_packs(seed=seed, count=15, out=tmp_path, held_out_layouts=held_out)
+
+    fresh, committed = snapshot(tmp_path / split), snapshot(COMMITTED / split)
+    assert sorted(fresh) == sorted(committed), "same pack folders and file names"
+    drifted = [name for name in fresh if fresh[name] != committed[name]]
+    assert drifted == [], "regenerate data/synthetic/g3 with the seeds in the commit message"
