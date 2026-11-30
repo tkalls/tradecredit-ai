@@ -80,3 +80,29 @@ class MoneyField(_Extracted):
 
 
 # Your turn: type ExtractedApplication below (brief 04, "Tobi types this").
+class ExtractedApplication(BaseModel):
+    """What the scorecard will read. Raw facts only; code computes every ratio."""
+
+    model_config = _FROZEN
+
+    # hard stops
+    tax_id: TextField
+    registration_number: TextField
+    supplier_name: TextField
+    supplier_country: TextField
+    invoice_total: MoneyField
+    requested_amount: MoneyField
+
+    # factor inputs
+    registration_date: DateField
+    monthly_inflows: list[MoneyField]  # one per statement month
+    operating_income: MoneyField
+    annual_debt_service: MoneyField
+    current_assets: MoneyField
+    current_liabilities: MoneyField
+    cash_margin: MoneyField
+
+    # other
+    facility_type: TextField
+    tenor_days: IntField
+    incoterm: TextField
