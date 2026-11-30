@@ -13,6 +13,8 @@ from pydantic import BaseModel
 
 from app.domain.application import Application
 from app.domain.documents import ParsedDocument, StoredFile
+from app.domain.evidence import FieldCheck
+from app.domain.extraction import ExtractedApplication
 
 
 class ApplicationNotFound(Exception):
@@ -156,4 +158,28 @@ class ParsedStore(Protocol):
 
     def get(self, application_id: str) -> list[ParsedDocument]:
         """The documents kept for this application. Raises KeyError if it was never parsed."""
+        ...
+
+
+@dataclass(frozen=True)
+class ExtractionRecord:
+    """One extraction of one application: what was read, how each field checked out, and the
+    recipe that produced it (the fingerprint), so every eval number traces to that recipe."""
+
+    application_id: str
+    result: ExtractedApplication
+    checks: tuple[FieldCheck, ...]
+    usage: LLMUsage
+    fingerprint: str
+
+
+class ExtractionStore(Protocol):
+    """The extract stage's results, kept for scoring and for the reviewer."""
+
+    def put(self, record: ExtractionRecord) -> None:
+        """Keep this record, replacing any kept before for the same application."""
+        ...
+
+    def get(self, application_id: str) -> ExtractionRecord:
+        """The record kept for this application. Raises KeyError if it was never extracted."""
         ...
