@@ -5,9 +5,14 @@ app/adapters/ say *how* (a dict in memory for tests, Postgres in production). Se
 see the Protocol, so swapping the storage never touches the domain or the services.
 """
 
+from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Protocol, Self
 
+from pydantic import BaseModel
+
 from app.domain.application import Application
+from app.domain.documents import ParsedDocument, StoredFile
 
 
 class ApplicationNotFound(Exception):
@@ -64,9 +69,91 @@ class UnitOfWork(Protocol):
         ...
 
 
+@dataclass(frozen=True, slots=True)
+class Job:
+    """A ticket on the rail: it names the application, it never carries it."""
+
+    id: str
+    application_id: str
+
+
 class JobQueue(Protocol):
     """Where the API leaves work for the workers. The queue never sees the application itself."""
 
     def enqueue(self, application_id: str) -> str:
         """Ask a worker to process this application. Returns the new job's id."""
+        ...
+
+    def take(self) -> Job | None:
+        """The oldest job, removed from the rail. None if the rail is empty."""
+        ...
+
+
+class FileStorage(Protocol):
+    """The walk-in fridge: an application's uploaded files, kept by name."""
+
+    def put(self, application_id: str, file: StoredFile) -> None:
+        """Store a file. Same name again replaces it. Raises BadFileName or FileTooLarge."""
+        ...
+
+    def names(self, application_id: str) -> list[str]:
+        """The names of this application's files, sorted. Empty if it has none."""
+        ...
+
+    def get(self, application_id: str, name: str) -> StoredFile:
+        """Load one file. Raises FileNotFoundError, or BadFileName for an unsafe name."""
+        ...
+
+
+class DocumentParser(Protocol):
+    """Turns a stored file into text, page by page."""
+
+    def parse(self, file: StoredFile) -> ParsedDocument:
+        """Raises UnreadableDocument when there is no text to get (corrupt, encrypted, scanned)."""
+
+
+@dataclass(frozen=True, slots=True)
+class LLMUsage:
+    """What one LLM call cost and which model and effort produced it (the eval fingerprint)."""
+
+    model: str
+    effort: str
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int
+    cache_write_tokens: int
+    latency_ms: float
+
+
+@dataclass(frozen=True, slots=True)
+class LLMResult[T: BaseModel]:
+    value: T
+    usage: LLMUsage
+
+
+class LLMOutputInvalid(Exception):
+    """The model's answer didn't fit the schema (or it refused). Worth a retry."""
+
+
+class LLMProvider(Protocol):
+    def extract[T: BaseModel](
+        self, documents: Sequence[ParsedDocument], schema: type[T], instructions: str
+    ) -> LLMResult[T]:
+        """Read the documents and fill in the schema.
+
+        Raises LLMOutputInvalid when the answer doesn't fit the schema, and PermanentError when
+        the call can never succeed as configured.
+        """
+        ...
+
+
+class ParsedStore(Protocol):
+    """The text the parse stage read out of an application's files, kept for extraction."""
+
+    def put(self, application_id: str, documents: list[ParsedDocument]) -> None:
+        """Keep this application's parsed documents, replacing any kept before."""
+        ...
+
+    def get(self, application_id: str) -> list[ParsedDocument]:
+        """The documents kept for this application. Raises KeyError if it was never parsed."""
         ...
