@@ -5,6 +5,7 @@ description = "Import-finance credit decisions: the LLM extracts, a deterministi
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.165.0",
+    "pymupdf>=2.2",
     "uvicorn>=0.54.0",
 ]
 
@@ -44,6 +45,7 @@ select = [
 python_version = "3.12"
 strict = true
 files = ["app", "synthetic", "tests"]  # tests are type-checked too
+untyped_calls_exclude = ["pymupdf"]  # pymupdf ships py.typed but leaves Rect, Point, tobytes unannotated
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
