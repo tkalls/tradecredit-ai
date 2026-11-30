@@ -1,3 +1,6 @@
+from collections.abc import Callable
+from contextlib import AbstractAsyncContextManager
+
 from fastapi import FastAPI, status
 from pydantic import BaseModel
 
@@ -10,9 +13,12 @@ class SubmitResponse(BaseModel):
     job_id: str
 
 
-def create_app(uow: UnitOfWork, queue: JobQueue) -> FastAPI:
+Lifespan = Callable[[FastAPI], AbstractAsyncContextManager[None]]
+
+
+def create_app(uow: UnitOfWork, queue: JobQueue, lifespan: Lifespan | None = None) -> FastAPI:
     # shortcut: one uow shared by every request is fine in memory; Postgres needs one per request
-    api = FastAPI(title="TradeCredit AI")
+    api = FastAPI(title="TradeCredit AI", lifespan=lifespan)
 
     @api.post("/applications", status_code=status.HTTP_202_ACCEPTED)
     def post_application() -> SubmitResponse:
