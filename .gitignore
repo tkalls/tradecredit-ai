@@ -21,3 +21,6 @@ out/
 # OS / editors
 .DS_Store
 .idea/
+
+# Raw eval outputs stay local
+runs/
