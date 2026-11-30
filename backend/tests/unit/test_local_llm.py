@@ -40,7 +40,7 @@ def chat_reply(content: str, usage: dict[str, int] | None = None) -> dict[str, A
 
 
 class StubServer:
-    """Records each request body and answers with `status` and `reply`."""
+    """Records each request body and answers with `status` and `reply` (bytes go out as is)."""
 
     def __init__(self) -> None:
         self.status = 200
@@ -54,7 +54,8 @@ class StubServer:
                 length = int(self.headers["Content-Length"])
                 stub.requests.append(json.loads(self.rfile.read(length)))
                 stub.paths.append(self.path)
-                payload = json.dumps(stub.reply).encode()
+                raw = isinstance(stub.reply, bytes)
+                payload = stub.reply if raw else json.dumps(stub.reply).encode()
                 self.send_response(stub.status)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(payload)))
@@ -132,6 +133,13 @@ def test_a_reply_that_breaks_the_schema_is_invalid_output(server: StubServer, re
     server.reply = reply
 
     with pytest.raises(LLMOutputInvalid):
+        make_llm(server).extract(DOCUMENTS, Answer, INSTRUCTIONS)
+
+
+def test_a_200_that_is_not_json_is_invalid_output(server: StubServer) -> None:
+    server.reply = b"<html>busy</html>"
+
+    with pytest.raises(LLMOutputInvalid, match="didn't send JSON"):
         make_llm(server).extract(DOCUMENTS, Answer, INSTRUCTIONS)
 
 
