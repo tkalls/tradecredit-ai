@@ -41,7 +41,7 @@ async def lifespan(api: FastAPI) -> AsyncIterator[None]:
     worker.join(timeout=5)
 
 
-app = create_app(uow, queue, lifespan)
+app = create_app(uow, queue, storage, lifespan)
 
 
 def build_llm(settings: Settings) -> LLMProvider:

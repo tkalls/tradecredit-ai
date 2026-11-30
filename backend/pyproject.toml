@@ -7,6 +7,7 @@ dependencies = [
     "anthropic>=2.14.0",
     "fastapi>=0.165.0",
     "pymupdf>=2.2",
+    "python-multipart>=0.0.34",
     "uvicorn>=0.54.0",
 ]
 
@@ -46,12 +47,14 @@ select = [
 python_version = "3.12"
 strict = true
 files = ["app", "synthetic", "tests"]  # tests are type-checked too
+explicit_package_bases = true  # tests/evals is imported as tests.evals.*, a namespace package
 untyped_calls_exclude = ["pymupdf"]  # pymupdf ships py.typed but leaves Rect, Point, tobytes unannotated
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-addopts = "--cov=app --cov-report=term-missing --cov-fail-under=90"
+addopts = "--cov=app --cov-report=term-missing --cov-fail-under=90 -m 'not eval'"
+markers = ["eval: calls a real model and costs money; run only with -m eval"]
 
 # Layering from AGENTS.md: api -> services -> domain, never the other way.
 # `lint-imports` runs in CI. Layers that don't exist yet are skipped until they do.

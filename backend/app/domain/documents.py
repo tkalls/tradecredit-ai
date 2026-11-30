@@ -5,11 +5,13 @@ before using one as part of a path.
 """
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.domain.errors import PermanentError
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
+MAX_FILES = 10
 ALLOWED_SUFFIXES = (".pdf", ".json", ".csv", ".txt")
 _SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 
@@ -20,6 +22,10 @@ class BadFileName(ValueError):
 
 class FileTooLarge(ValueError):
     """A file over MAX_FILE_BYTES."""
+
+
+class BadFileCount(ValueError):
+    """An application with no files, or more than MAX_FILES."""
 
 
 class UnreadableDocument(PermanentError):
@@ -54,3 +60,11 @@ def check_file(file: StoredFile) -> StoredFile:
     if len(file.data) > MAX_FILE_BYTES:
         raise FileTooLarge(f"{file.name}: {len(file.data)} bytes")
     return file
+
+
+def check_files(files: Sequence[StoredFile]) -> None:
+    """Raise BadFileCount, BadFileName or FileTooLarge unless every file in the upload is fine."""
+    if not 1 <= len(files) <= MAX_FILES:
+        raise BadFileCount(f"{len(files)} files; send 1 to {MAX_FILES}")
+    for file in files:
+        check_file(file)
