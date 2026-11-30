@@ -62,3 +62,11 @@ class UnitOfWork(Protocol):
     def rollback(self) -> None:
         """Throw away everything changed since the block started or since the last commit()."""
         ...
+
+
+class JobQueue(Protocol):
+    """Where the API leaves work for the workers. The queue never sees the application itself."""
+
+    def enqueue(self, application_id: str) -> str:
+        """Ask a worker to process this application. Returns the new job's id."""
+        ...

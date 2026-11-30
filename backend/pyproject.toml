@@ -3,10 +3,14 @@ name = "tradecredit-ai"
 version = "0.0.1"
 description = "Import-finance credit decisions: the LLM extracts, a deterministic scorecard decides, a human can override."
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "fastapi>=0.165.0",
+    "uvicorn>=0.54.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.16.2",
     "import-linter>=2.15",
     "mypy",
     "pre-commit",
