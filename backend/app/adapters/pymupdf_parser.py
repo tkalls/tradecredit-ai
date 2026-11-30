@@ -22,16 +22,13 @@ class PyMuPDFParser:
 
 def _pdf_pages(file: StoredFile) -> tuple[str, ...]:
     try:
-        document = pymupdf.open(stream=file.data, filetype="pdf")  # type: ignore[no-untyped-call]
+        document = pymupdf.open(stream=file.data, filetype="pdf")
     except Exception as error:  # PyMuPDF raises several types for a broken file
         raise UnreadableDocument(f"{file.name}: {error}") from error
     with document:
         if document.needs_pass:
             raise UnreadableDocument(f"{file.name}: encrypted")
-        pages = tuple(
-            str(document[number].get_text())  # type: ignore[no-untyped-call]
-            for number in range(document.page_count)
-        )
+        pages = tuple(str(document[number].get_text()) for number in range(document.page_count))
     if not any(text.strip() for text in pages):
         raise UnreadableDocument(f"{file.name}: no text layer; scanned?")
     return pages

@@ -8,13 +8,13 @@ from app.domain.documents import StoredFile, UnreadableDocument
 
 
 def make_pdf(*pages: str) -> bytes:
-    document = pymupdf.open()  # type: ignore[no-untyped-call]
+    document = pymupdf.open()
     for text in pages:
         page = document.new_page()
         if text:
             page.insert_text((72, 72), text)
-    data: bytes = document.tobytes()  # type: ignore[no-untyped-call]
-    document.close()  # type: ignore[no-untyped-call]
+    data: bytes = document.tobytes()
+    document.close()
     return data
 
 
@@ -53,9 +53,9 @@ def test_a_pdf_with_no_text_is_unreadable() -> None:
 
 
 def test_an_encrypted_pdf_is_unreadable() -> None:
-    document = pymupdf.open()  # type: ignore[no-untyped-call]
+    document = pymupdf.open()
     document.new_page().insert_text((72, 72), "secret")
-    data: bytes = document.tobytes(  # type: ignore[no-untyped-call]
+    data: bytes = document.tobytes(
         encryption=pymupdf.PDF_ENCRYPT_AES_256, owner_pw="o", user_pw="u"
     )
 
