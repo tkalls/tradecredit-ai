@@ -27,8 +27,17 @@ log = logging.getLogger(__name__)
 
 ACTOR = "worker"
 
+
+@dataclass(frozen=True, slots=True)
+class Route:
+    """Where a step sends the application, with a reason for the audit log beyond the job id."""
+
+    to: ApplicationState
+    why: str
+
+
 # A step does one stage of work for this application id and returns where to go next.
-Step = Callable[[str], ApplicationState]
+Step = Callable[[str], ApplicationState | Route]
 
 
 @dataclass(frozen=True)
@@ -64,6 +73,7 @@ class JobReport:
 @dataclass(frozen=True)
 class _StageResult:
     next_state: ApplicationState
+    why: str  # the step's own reason, or "" when the job id says it all
     error: Exception | None  # set when the stage failed, then next_state is FAILED
     timing: StageTiming
 
@@ -90,7 +100,9 @@ def run_job(
             result = _cook_stage(step, application, policy, sleep, rng)
             stages.append(result.timing)
             _log_stage(application.id, result.timing)
-            reason = f"job {job.id}" if result.error is None else _failure(job, result.error)
+            reason = (
+                _success(job, result.why) if result.error is None else _failure(job, result.error)
+            )
             _move(uow, application, result.next_state, reason)
     except StaleApplication:
         log.warning("job_stale job=%s app=%s: another worker saved first", job.id, application.id)
@@ -122,22 +134,24 @@ def _cook_stage(
 ) -> _StageResult:
     """Run one stage's step, retrying ordinary errors, timing every attempt."""
     wall = cpu = 0.0
-    next_state, error = ApplicationState.FAILED, None
+    answer: ApplicationState | Route = ApplicationState.FAILED
+    error: Exception | None = None
     for attempt in range(policy.max_attempts):
         if attempt > 0:
             sleep(policy.delay(attempt - 1, rng))
         wall_start, cpu_start = time.perf_counter(), time.process_time()
         try:
-            next_state, error = step(application.id), None
+            answer, error = step(application.id), None
         except Exception as caught:
-            next_state, error = ApplicationState.FAILED, caught
+            answer, error = ApplicationState.FAILED, caught
         wall += time.perf_counter() - wall_start
         cpu += time.process_time() - cpu_start
         if error is None or isinstance(error, PermanentError):
             break
 
     timing = StageTiming(application.state, attempt + 1, wall * 1000, cpu * 1000)
-    return _StageResult(next_state, error, timing)
+    route = answer if isinstance(answer, Route) else Route(answer, "")
+    return _StageResult(route.to, route.why, error, timing)
 
 
 def _load(uow: UnitOfWork, application_id: str) -> Application:
@@ -150,6 +164,10 @@ def _move(uow: UnitOfWork, application: Application, to: ApplicationState, reaso
         application.move_to(to, actor=ACTOR, reason=reason)
         uow.applications.save(application)
         uow.commit()
+
+
+def _success(job: Job, why: str) -> str:
+    return f"job {job.id}: {why}" if why else f"job {job.id}"
 
 
 def _failure(job: Job, error: Exception) -> str:
