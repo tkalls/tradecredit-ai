@@ -3,8 +3,12 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import anthropic
 from fastapi import FastAPI
 
+from app.adapters.anthropic_llm import AnthropicLLM
+from app.adapters.fake_llm import FakeLLM
+from app.adapters.local_llm import LocalLLM
 from app.adapters.memory import (
     InMemoryFileStorage,
     InMemoryJobQueue,
@@ -13,7 +17,9 @@ from app.adapters.memory import (
 )
 from app.adapters.pymupdf_parser import PyMuPDFParser
 from app.api.applications import create_app
+from app.config import Settings
 from app.domain.application import ApplicationState
+from app.domain.ports import LLMProvider
 from app.services.pipeline import RetryPolicy, parse_step
 from app.workers.loop import Worker
 
@@ -36,3 +42,19 @@ async def lifespan(api: FastAPI) -> AsyncIterator[None]:
 
 
 app = create_app(uow, queue, lifespan)
+
+
+def build_llm(settings: Settings) -> LLMProvider:
+    """The LLMProvider that TC_LLM_PROVIDER names: anthropic, local or fake."""
+    match settings.llm_provider:
+        case "anthropic":
+            client = anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=2)
+            return AnthropicLLM(client, settings.model, settings.effort)
+        case "local":
+            return LocalLLM(
+                settings.local_url, settings.local_model, sampling=settings.local_sampling
+            )
+        case "fake":
+            return FakeLLM({})
+        case other:
+            raise ValueError(f"TC_LLM_PROVIDER must be anthropic, local or fake, not {other!r}")
