@@ -75,7 +75,8 @@ class LocalLLM:
         usage_in = reply.get("usage") or {}
         usage = LLMUsage(
             model=f"local:{self._model}",
-            effort="none",
+            # Sampling goes in the effort slot so the eval fingerprint changes when it does.
+            effort="".join(["none", *(f",{k}={v}" for k, v in sorted(self._sampling.items()))]),
             input_tokens=usage_in.get("prompt_tokens", 0),
             output_tokens=usage_in.get("completion_tokens", 0),
             cache_read_tokens=0,
