@@ -2,9 +2,11 @@
 
 import time
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app import main
+from app.adapters.fake_llm import FakeLLM
 from app.adapters.memory import InMemoryJobQueue, InMemoryUnitOfWork
 from app.domain.application import Application, ApplicationState
 from app.services.pipeline import RetryPolicy, Step
@@ -57,7 +59,8 @@ def test_a_crashing_job_does_not_stop_the_worker() -> None:
     assert state_of(uow, "app-2") is S.EXTRACTING, "the good ticket was cooked"
 
 
-def test_the_wired_app_processes_a_submitted_application() -> None:
+def test_the_wired_app_processes_a_submitted_application(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delitem(main.steps, S.EXTRACTING)  # FakeLLM({}) has no answer; it would retry
     with TestClient(main.app) as client:
         files = [("files", ("notes.txt", b"synthetic", "text/plain"))]
         application_id = client.post("/applications", files=files).json()["application_id"]
@@ -66,3 +69,8 @@ def test_the_wired_app_processes_a_submitted_application() -> None:
             time.sleep(0.02)
 
         assert state_of(main.uow, application_id) is not S.RECEIVED, "a worker picked it up"
+
+
+def test_the_wired_app_extracts_with_the_llm_the_environment_names() -> None:
+    assert set(main.steps) == {S.PARSING, S.EXTRACTING}, "parse, then extract"
+    assert isinstance(main.llm, FakeLLM), "tests/conftest.py keeps every test off a real model"

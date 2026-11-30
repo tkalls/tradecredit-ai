@@ -6,6 +6,7 @@ import pytest
 
 from app import main as kitchen
 from app.api.cli import main
+from app.domain.application import ApplicationState
 from synthetic.pdf_packs import generate_pdf_packs
 
 
@@ -17,8 +18,9 @@ def pack(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def test_the_cli_submits_every_file_in_a_pack_folder(
-    pack: Path, capsys: pytest.CaptureFixture[str]
+    pack: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.delitem(kitchen.steps, ApplicationState.EXTRACTING)  # test_extract_stage owns it
     pdfs = sorted(path.name for path in pack.glob("*.pdf"))
 
     assert main(["submit", str(pack)]) == 0, "the pack was accepted"
