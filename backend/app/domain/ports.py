@@ -5,7 +5,11 @@ app/adapters/ say *how* (a dict in memory for tests, Postgres in production). Se
 see the Protocol, so swapping the storage never touches the domain or the services.
 """
 
+from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Protocol, Self
+
+from pydantic import BaseModel
 
 from app.domain.application import Application
 from app.domain.documents import ParsedDocument, StoredFile
@@ -94,4 +98,38 @@ class DocumentParser(Protocol):
 
     def parse(self, file: StoredFile) -> ParsedDocument:
         """Raises UnreadableDocument when there is no text to get (corrupt, encrypted, scanned)."""
+
+
+@dataclass(frozen=True, slots=True)
+class LLMUsage:
+    """What one LLM call cost and which model and effort produced it (the eval fingerprint)."""
+
+    model: str
+    effort: str
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int
+    cache_write_tokens: int
+    latency_ms: float
+
+
+@dataclass(frozen=True, slots=True)
+class LLMResult[T: BaseModel]:
+    value: T
+    usage: LLMUsage
+
+
+class LLMOutputInvalid(Exception):
+    """The model's answer didn't fit the schema (or it refused). Worth a retry."""
+
+
+class LLMProvider(Protocol):
+    def extract[T: BaseModel](
+        self, documents: Sequence[ParsedDocument], schema: type[T], instructions: str
+    ) -> LLMResult[T]:
+        """Read the documents and fill in the schema.
+
+        Raises LLMOutputInvalid when the answer doesn't fit the schema, and PermanentError when
+        the call can never succeed as configured.
+        """
         ...
