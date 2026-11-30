@@ -1,4 +1,5 @@
 import copy
+import uuid
 from typing import Self
 
 from app.domain.application import Application
@@ -45,3 +46,13 @@ class InMemoryUnitOfWork:
 
     def rollback(self) -> None:
         self.applications._items = copy.deepcopy(self._snapshot)
+
+
+class InMemoryJobQueue:
+    def __init__(self) -> None:
+        self.jobs: list[tuple[str, str]] = []  # (job_id, application_id), oldest first
+
+    def enqueue(self, application_id: str) -> str:
+        job_id = f"job-{uuid.uuid4()}"
+        self.jobs.append((job_id, application_id))
+        return job_id
