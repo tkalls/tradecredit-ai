@@ -90,6 +90,9 @@ def _same(kind: Kind, expected: Any, got: Any, also_accept: list[str]) -> bool:
             return "".join(str(expected).split()) == "".join(str(got).split())
         case "name":
             return _fold(got) in {_fold(name) for name in [expected, *also_accept]}
+        case "enum":
+            # The answer keys hold display text ("Letter of credit"), so case is not a fact.
+            return _fold(expected) == _fold(got)
         case _:
             return bool(expected == got)
 
