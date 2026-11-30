@@ -16,6 +16,7 @@ from app.domain.extraction import (
 )
 
 QUOTE = Evidence(document="proforma_invoice.pdf", page=1, quote="Total: TZS 12,500,000.00")
+EVIDENCE = QUOTE.model_dump()
 
 SCORECARD_FIELDS = {
     "tax_id",
@@ -54,7 +55,9 @@ def test_a_field_the_documents_dont_have_is_none_with_no_evidence() -> None:
 
 
 def test_money_is_decimal_not_float() -> None:
-    field = MoneyField(amount="12500000.00", currency="TZS", confidence=0.9, evidence=QUOTE)
+    field = MoneyField.model_validate(
+        {"amount": "12500000.00", "currency": "TZS", "confidence": 0.9, "evidence": EVIDENCE}
+    )
 
     assert field.amount == Decimal("12500000.00"), "money round-trips exactly"
     assert isinstance(field.amount, Decimal), "never a float"
@@ -62,12 +65,16 @@ def test_money_is_decimal_not_float() -> None:
 
 def test_a_currency_must_be_three_capitals() -> None:
     with pytest.raises(ValidationError):
-        MoneyField(amount="1.00", currency="tzs", confidence=0.9, evidence=QUOTE)
+        MoneyField.model_validate(
+            {"amount": "1.00", "currency": "tzs", "confidence": 0.9, "evidence": EVIDENCE}
+        )
 
 
 def test_an_amount_needs_a_currency() -> None:
     with pytest.raises(ValidationError):
-        MoneyField(amount="1.00", currency=None, confidence=0.9, evidence=QUOTE)
+        MoneyField.model_validate(
+            {"amount": "1.00", "currency": None, "confidence": 0.9, "evidence": EVIDENCE}
+        )
 
 
 def test_confidence_stays_between_0_and_1() -> None:
@@ -76,7 +83,9 @@ def test_confidence_stays_between_0_and_1() -> None:
 
 
 def test_dates_are_iso() -> None:
-    field = DateField(value="2019-03-01", confidence=0.9, evidence=QUOTE)
+    field = DateField.model_validate(
+        {"value": "2019-03-01", "confidence": 0.9, "evidence": EVIDENCE}
+    )
 
     assert field.value is not None and field.value.isoformat() == "2019-03-01", "ISO in, date out"
 
