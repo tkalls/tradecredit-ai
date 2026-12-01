@@ -41,7 +41,7 @@ the evidence is that document name, that page number, and a quote from that page
 
 Copy the quote as one continuous piece of text exactly as printed on the page. If a label and \
 its value are printed apart, quote just the value. Never shorten a quote or join text from two \
-places.
+places. For a row of a table, quote that row's own text, never the column headings above it.
 
 The value is the fact itself, in a plain form, even when the quote prints it differently. Money: \
 the amount as plain digits with a decimal point and no currency or commas, and the currency as \
