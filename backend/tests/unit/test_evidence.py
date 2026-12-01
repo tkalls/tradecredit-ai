@@ -1,17 +1,10 @@
-"""find_quote and check_field: Colette's three rules on synthetic pages.
-
-Red until Tobi types the two functions (brief 06). Remove pytestmark in that same commit.
-"""
+"""find_quote and check_field: Colette's three rules on synthetic pages."""
 
 import pytest
 
 from app.domain.documents import ParsedDocument
 from app.domain.evidence import FieldCheck, Verdict, check_field, find_quote
 from app.domain.extraction import Evidence
-
-pytestmark = pytest.mark.xfail(
-    raises=NotImplementedError, strict=True, reason="Tobi types find_quote and check_field"
-)
 
 REGISTRATION = "registration.pdf"
 PAGES = (
