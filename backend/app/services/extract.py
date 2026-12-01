@@ -10,7 +10,7 @@ from typing import Any
 
 from app.domain.application import ApplicationState
 from app.domain.documents import ParsedDocument
-from app.domain.evidence import FieldCheck, Verdict, check_field
+from app.domain.evidence import FieldCheck, Verdict, check_field, flag_shared_quotes
 from app.domain.extraction import (
     SCHEMA_VERSION,
     DateField,
@@ -43,6 +43,10 @@ Copy the quote as one continuous piece of text exactly as printed on the page. I
 its value are printed apart, quote just the value. Never shorten a quote or join text from two \
 places.
 
+The value is the fact itself, in a plain form, even when the quote prints it differently. Money: \
+the amount as plain digits with a decimal point and no currency or commas, and the currency as \
+its 3-letter code in its own field. Dates: YYYY-MM-DD. Whole numbers: digits only.
+
 If a field is not stated in the documents, set it to null. Never fill a field with the value of \
 a different field (a registration number is not a tax ID).
 
@@ -72,9 +76,10 @@ def extract_application(
     """One LLM call to fill the schema, then an evidence check on every field."""
     answer = llm.extract(documents, ExtractedApplication, INSTRUCTIONS)
     by_name = {document.name: document for document in documents}
-    checks = tuple(
-        check(name, _value_text(field), field.evidence, by_name)
-        for name, field in _fields(answer.value)
+    fields = list(_fields(answer.value))
+    checks = flag_shared_quotes(
+        [check(name, _value_text(field), field.evidence, by_name) for name, field in fields],
+        [field.evidence for _, field in fields],
     )
     parser = ",".join(sorted({document.parser for document in documents}))
     recipe = fingerprint(answer.usage.model, answer.usage.effort, parser, INSTRUCTIONS)
@@ -120,7 +125,6 @@ def _value_text(field: Field) -> str | None:
     if isinstance(field, MoneyField):
         return None if field.amount is None else format(field.amount, "f")
     if isinstance(field, DateField):
-        # shortcut: dates are compared as dd/mm/yyyy only, so "20 Mar 2019" goes to review;
-        # teach check_field more date formats if the eval shows reviews piling up there.
+        # check_field also tries the written-out spellings ("20 Mar 2019") from this form.
         return None if field.value is None else f"{field.value:%d/%m/%Y}"
     return None if field.value is None else str(field.value)

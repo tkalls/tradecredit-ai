@@ -107,6 +107,25 @@ def test_one_bad_quote_goes_to_review_and_names_the_field() -> None:
     assert llm.calls == 1, "a failed check is a routing decision, never retried"
 
 
+def test_two_fields_on_one_line_go_to_review() -> None:
+    def colette_with_spans(
+        name: str,
+        value_text: str | None,
+        evidence: Evidence | None,
+        documents: Mapping[str, ParsedDocument],
+    ) -> FieldCheck:
+        if evidence is None:
+            return FieldCheck(name, Verdict.ABSENT)
+        start = 0 if name in ("tax_id", "registration_number") else 100 + 20 * len(name)
+        return FieldCheck(name, Verdict.OK, (start, start + 10))
+
+    final, application, _ = cook(FakeLLM({"ExtractedApplication": APPLICATION}), colette_with_spans)
+
+    assert final is S.NEEDS_REVIEW_EXTRACTION, "a borrowed value is caught side by side (rule 4)"
+    reason = application.history[-1].reason
+    assert "tax_id SHARED_QUOTE" in reason and "registration_number SHARED_QUOTE" in reason
+
+
 def test_the_record_is_stored_with_usage_and_fingerprint() -> None:
     _, _, store = cook(FakeLLM({"ExtractedApplication": APPLICATION}), colette())
 
