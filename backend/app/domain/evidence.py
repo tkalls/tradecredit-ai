@@ -6,6 +6,7 @@ A field that fails goes to a reviewer before scoring. We never score a number we
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
 
@@ -28,7 +29,8 @@ class FieldCheck:
     span: tuple[int, int] | None = None  # where on the page, for the reviewer's highlight
 
 
-_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)([km]?)(?![a-z])", re.IGNORECASE)
+_SCALE = {"": Decimal(1), "k": Decimal(1_000), "m": Decimal(1_000_000)}
 
 
 def find_quote(text: str, quote: str) -> tuple[int, int] | None:
@@ -68,6 +70,27 @@ def check_field(
 def _value_in_quote(value: str, quote: str) -> bool:
     """A number matches a whole number in the quote; text matches whole words, case folded."""
     if re.fullmatch(r"\d+(?:\.\d+)?", value):
-        return any(Decimal(n.replace(",", "")) == Decimal(value) for n in _NUMBER.findall(quote))
+        return any(amount == Decimal(value) for amount in _printed_numbers(quote))
+    return any(_has_words(spelling, quote) for spelling in _date_spellings(value))
+
+
+def _printed_numbers(quote: str) -> list[Decimal]:
+    """Every number in the quote as printed, commas dropped, "38.3k" and "49m" scaled out."""
+    return [
+        Decimal(digits.replace(",", "")) * _SCALE[suffix.lower()]
+        for digits, suffix in _NUMBER.findall(quote)
+    ]
+
+
+def _date_spellings(value: str) -> list[str]:
+    """A dd/mm/yyyy value plus the other ways documents print that date; anything else as is."""
+    try:
+        day = datetime.strptime(value, "%d/%m/%Y").date()
+    except ValueError:
+        return [value]
+    return [value, f"{day.day} {day:%b %Y}", f"{day:%d %b %Y}", f"{day.day} {day:%B %Y}", str(day)]
+
+
+def _has_words(value: str, quote: str) -> bool:
     words = r"\s+".join(re.escape(word) for word in value.casefold().split())
     return re.search(rf"(?<![\w-]){words}(?![\w-])", quote.casefold()) is not None

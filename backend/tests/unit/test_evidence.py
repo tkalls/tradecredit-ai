@@ -53,6 +53,42 @@ def test_a_value_not_in_its_quote_fails() -> None:
     assert check.verdict is Verdict.VALUE_NOT_IN_QUOTE, "a year off by one is caught (Qwen run)"
 
 
+def alone(quote: str) -> dict[str, ParsedDocument]:
+    return {"doc.pdf": ParsedDocument("doc.pdf", (quote,), parser="test")}
+
+
+@pytest.mark.parametrize(
+    ("quote", "value", "verdict"),
+    [
+        ("Amount requested: USD 38.3k", "38300.00", Verdict.OK),
+        ("Amount requested: TZS 49m", "49000000.00", Verdict.OK),
+        ("Amount requested: USD 38.3k", "38000.00", Verdict.VALUE_NOT_IN_QUOTE),
+        ("Tenor: 90 months", "90", Verdict.OK),
+    ],
+    ids=["k", "m", "k-wrong-amount", "a-word-after-a-number-is-not-a-suffix"],
+)
+def test_short_amounts_scale_by_their_suffix(quote: str, value: str, verdict: Verdict) -> None:
+    check = check_field("requested_amount", value, on(1, quote, "doc.pdf"), alone(quote))
+
+    assert check.verdict is verdict, f"{value} against {quote!r}"
+
+
+@pytest.mark.parametrize(
+    ("quote", "value", "verdict"),
+    [
+        ("Date of incorporation: 26 May 2022", "26/05/2022", Verdict.OK),
+        ("Incorporated 6 May 2022", "06/05/2022", Verdict.OK),
+        ("Incorporated 06 May 2022", "06/05/2022", Verdict.OK),
+        ("Incorporated 26 May 2022", "26/06/2022", Verdict.VALUE_NOT_IN_QUOTE),
+    ],
+    ids=["day-month-year", "no-leading-zero", "leading-zero", "wrong-month"],
+)
+def test_written_out_dates_match_their_day(quote: str, value: str, verdict: Verdict) -> None:
+    check = check_field("registration_date", value, on(1, quote, "doc.pdf"), alone(quote))
+
+    assert check.verdict is verdict, f"{value} against {quote!r}"
+
+
 @pytest.mark.parametrize("printed", ["USD 12,500,000.00", "USD 12500000.00"])
 def test_money_matches_with_or_without_thousands_separators(printed: str) -> None:
     page = f"Proforma invoice (synthetic)\nInvoice total {printed}"

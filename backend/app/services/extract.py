@@ -120,7 +120,6 @@ def _value_text(field: Field) -> str | None:
     if isinstance(field, MoneyField):
         return None if field.amount is None else format(field.amount, "f")
     if isinstance(field, DateField):
-        # shortcut: dates are compared as dd/mm/yyyy only, so "20 Mar 2019" goes to review;
-        # teach check_field more date formats if the eval shows reviews piling up there.
+        # check_field also tries the written-out spellings ("20 Mar 2019") from this form.
         return None if field.value is None else f"{field.value:%d/%m/%Y}"
     return None if field.value is None else str(field.value)
