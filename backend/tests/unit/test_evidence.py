@@ -1,17 +1,10 @@
-"""find_quote and check_field: Colette's three rules on synthetic pages.
-
-Red until Tobi types the two functions (brief 06). Remove pytestmark in that same commit.
-"""
+"""find_quote and check_field: Colette's three rules on synthetic pages."""
 
 import pytest
 
 from app.domain.documents import ParsedDocument
-from app.domain.evidence import FieldCheck, Verdict, check_field, find_quote
+from app.domain.evidence import FieldCheck, Verdict, check_field, find_quote, flag_shared_quotes
 from app.domain.extraction import Evidence
-
-pytestmark = pytest.mark.xfail(
-    raises=NotImplementedError, strict=True, reason="Tobi types find_quote and check_field"
-)
 
 REGISTRATION = "registration.pdf"
 PAGES = (
@@ -39,6 +32,15 @@ def test_a_missing_quote_is_none() -> None:
     assert find_quote("Invoice total USD 12,500,000.00", "USD 9,999.00") is None, "not there"
 
 
+def test_a_short_quote_is_found_as_a_whole_number_not_inside_another() -> None:
+    text = "Amount requested: USD 22,300.00\nTenor (days): 30"
+
+    span = find_quote(text, "30")
+
+    assert span is not None and text[span[0] : span[1]] == "30"
+    assert span[0] == text.rindex("30"), "the tenor line, not the 30 inside 22,300.00"
+
+
 @pytest.mark.parametrize("quote", ["", "   ", " \n\t "])
 def test_an_empty_quote_is_none(quote: str) -> None:
     assert find_quote("Invoice total USD 12,500,000.00", quote) is None, "nothing to point at"
@@ -58,6 +60,42 @@ def test_a_value_not_in_its_quote_fails() -> None:
     check = check_field("registration_date", "20/03/2020", on(1, quote), DOCUMENTS)
 
     assert check.verdict is Verdict.VALUE_NOT_IN_QUOTE, "a year off by one is caught (Qwen run)"
+
+
+def alone(quote: str) -> dict[str, ParsedDocument]:
+    return {"doc.pdf": ParsedDocument("doc.pdf", (quote,), parser="test")}
+
+
+@pytest.mark.parametrize(
+    ("quote", "value", "verdict"),
+    [
+        ("Amount requested: USD 38.3k", "38300.00", Verdict.OK),
+        ("Amount requested: TZS 49m", "49000000.00", Verdict.OK),
+        ("Amount requested: USD 38.3k", "38000.00", Verdict.VALUE_NOT_IN_QUOTE),
+        ("Tenor: 90 months", "90", Verdict.OK),
+    ],
+    ids=["k", "m", "k-wrong-amount", "a-word-after-a-number-is-not-a-suffix"],
+)
+def test_short_amounts_scale_by_their_suffix(quote: str, value: str, verdict: Verdict) -> None:
+    check = check_field("requested_amount", value, on(1, quote, "doc.pdf"), alone(quote))
+
+    assert check.verdict is verdict, f"{value} against {quote!r}"
+
+
+@pytest.mark.parametrize(
+    ("quote", "value", "verdict"),
+    [
+        ("Date of incorporation: 26 May 2022", "26/05/2022", Verdict.OK),
+        ("Incorporated 6 May 2022", "06/05/2022", Verdict.OK),
+        ("Incorporated 06 May 2022", "06/05/2022", Verdict.OK),
+        ("Incorporated 26 May 2022", "26/06/2022", Verdict.VALUE_NOT_IN_QUOTE),
+    ],
+    ids=["day-month-year", "no-leading-zero", "leading-zero", "wrong-month"],
+)
+def test_written_out_dates_match_their_day(quote: str, value: str, verdict: Verdict) -> None:
+    check = check_field("registration_date", value, on(1, quote, "doc.pdf"), alone(quote))
+
+    assert check.verdict is verdict, f"{value} against {quote!r}"
 
 
 @pytest.mark.parametrize("printed", ["USD 12,500,000.00", "USD 12500000.00"])
@@ -90,16 +128,66 @@ def test_a_value_inside_a_longer_number_or_word_fails(name: str, value: str, quo
     )
 
 
-def test_known_gap_a_value_borrowed_from_another_field_passes() -> None:
-    # Qwen did this on both tax_id_missing packs: no TIN on the page, so it copied the
-    # registration number and quoted its line. Every rule passes: the quote is real and the value
-    # is in it. That's the silent-error row of the G3 2x2; a fourth rule (does the quote's label
-    # name this field?) is a tuning-round decision, not part of brief 06.
-    quote = "Registration number: SYN-REG-5521"
+BORROWED = "Registration number: SYN-REG-5521"
 
-    check = check_field("tax_id", "SYN-REG-5521", on(1, quote), DOCUMENTS)
 
-    assert check.verdict is Verdict.OK, "documents today's limit; flip it if a label rule lands"
+def test_a_borrowed_value_passes_rules_1_to_3_on_its_own() -> None:
+    # Qwen did this on every tax_id_missing pack, even when told not to: no TIN on the page, so
+    # it copied the registration number and quoted its line. Alone, the plate looks perfect.
+    check = check_field("tax_id", "SYN-REG-5521", on(1, BORROWED), DOCUMENTS)
+
+    assert check.verdict is Verdict.OK, "the quote is real and the value is in it"
+
+
+def test_rule_4_catches_two_fields_pointing_at_the_same_line() -> None:
+    evidence = [on(1, BORROWED), on(1, BORROWED), on(1, "Date of incorporation: 20/03/2019")]
+    names = ["tax_id", "registration_number", "registration_date"]
+    values = ["SYN-REG-5521", "SYN-REG-5521", "20/03/2019"]
+    alone = [
+        check_field(n, v, e, DOCUMENTS) for n, v, e in zip(names, values, evidence, strict=True)
+    ]
+
+    checks = flag_shared_quotes(alone, evidence)
+
+    assert [c.verdict for c in checks] == [
+        Verdict.SHARED_QUOTE,
+        Verdict.SHARED_QUOTE,
+        Verdict.OK,
+    ], "both claims on the shared line go to a reviewer; the date on its own line stays OK"
+    assert checks[0].span == alone[0].span, "the reviewer still sees where the line is"
+
+
+def test_the_same_words_on_another_page_are_not_shared() -> None:
+    pages = ("Total: USD 100.00", "Total: USD 100.00")
+    documents = {"doc.pdf": ParsedDocument("doc.pdf", pages, parser="test")}
+    evidence = [on(1, "Total: USD 100.00", "doc.pdf"), on(2, "Total: USD 100.00", "doc.pdf")]
+    alone = [check_field(f"f{i}", "100.00", e, documents) for i, e in enumerate(evidence)]
+
+    checks = flag_shared_quotes(alone, evidence)
+
+    assert all(c.verdict is Verdict.OK for c in checks), "same text, different places: two facts"
+
+
+def test_rule_4_leaves_failed_and_absent_checks_alone() -> None:
+    evidence = [on(1, BORROWED), on(1, BORROWED), None]
+    alone = [
+        FieldCheck("tax_id", Verdict.VALUE_NOT_IN_QUOTE),
+        check_field("registration_number", "SYN-REG-5521", evidence[1], DOCUMENTS),
+        FieldCheck("incoterm", Verdict.ABSENT),
+    ]
+
+    checks = flag_shared_quotes(alone, evidence)
+
+    assert [c.verdict for c in checks] == [
+        Verdict.VALUE_NOT_IN_QUOTE,
+        Verdict.OK,
+        Verdict.ABSENT,
+    ], "only OK claims can share; a failed one already goes to review for its own reason"
+
+
+def test_rule_4_needs_one_evidence_per_check() -> None:
+    with pytest.raises(ValueError, match="one evidence"):
+        flag_shared_quotes([FieldCheck("tax_id", Verdict.ABSENT)], [])
 
 
 def test_text_matches_ignoring_case_and_spacing() -> None:
