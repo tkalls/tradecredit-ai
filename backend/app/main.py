@@ -10,6 +10,7 @@ from app.adapters.anthropic_llm import AnthropicLLM
 from app.adapters.fake_llm import FakeLLM
 from app.adapters.local_llm import LocalLLM
 from app.adapters.memory import (
+    InMemoryExtractionStore,
     InMemoryFileStorage,
     InMemoryJobQueue,
     InMemoryParsedStore,
@@ -20,28 +21,9 @@ from app.api.applications import create_app
 from app.config import Settings
 from app.domain.application import ApplicationState
 from app.domain.ports import LLMProvider
+from app.services.extract import extract_step
 from app.services.pipeline import RetryPolicy, parse_step
 from app.workers.loop import Worker
-
-uow = InMemoryUnitOfWork()
-queue = InMemoryJobQueue()
-storage = InMemoryFileStorage()
-parsed = InMemoryParsedStore()
-steps = {ApplicationState.PARSING: parse_step(storage, PyMuPDFParser(), parsed)}
-
-
-@asynccontextmanager
-async def lifespan(api: FastAPI) -> AsyncIterator[None]:
-    # shortcut: the worker is a thread inside the API process because every store lives in this
-    # process's memory; give it its own process (Celery) once the stores move to Postgres and Redis.
-    worker = Worker(queue, uow, steps, RetryPolicy())
-    worker.start()
-    yield
-    worker.stop()
-    worker.join(timeout=5)
-
-
-app = create_app(uow, queue, storage, lifespan)
 
 
 def build_llm(settings: Settings) -> LLMProvider:
@@ -58,3 +40,29 @@ def build_llm(settings: Settings) -> LLMProvider:
             return FakeLLM({})
         case other:
             raise ValueError(f"TC_LLM_PROVIDER must be anthropic, local or fake, not {other!r}")
+
+
+uow = InMemoryUnitOfWork()
+queue = InMemoryJobQueue()
+storage = InMemoryFileStorage()
+parsed = InMemoryParsedStore()
+extractions = InMemoryExtractionStore()
+llm = build_llm(Settings.from_env())
+steps = {
+    ApplicationState.PARSING: parse_step(storage, PyMuPDFParser(), parsed),
+    ApplicationState.EXTRACTING: extract_step(parsed, llm, extractions),
+}
+
+
+@asynccontextmanager
+async def lifespan(api: FastAPI) -> AsyncIterator[None]:
+    # shortcut: the worker is a thread inside the API process because every store lives in this
+    # process's memory; give it its own process (Celery) once the stores move to Postgres and Redis.
+    worker = Worker(queue, uow, steps, RetryPolicy())
+    worker.start()
+    yield
+    worker.stop()
+    worker.join(timeout=5)
+
+
+app = create_app(uow, queue, storage, lifespan)

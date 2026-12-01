@@ -1,15 +1,23 @@
-"""A synthetic PDF pack goes in over HTTP and the wired worker parses it to EXTRACTING."""
+"""A synthetic PDF pack goes in over HTTP and the wired worker parses it to EXTRACTING.
+
+The extract step is taken off the menu here; test_extract_stage covers it with FakeLLM.
+"""
 
 import time
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app import main
+from app.domain.application import ApplicationState
 from synthetic.pdf_packs import generate_pdf_packs
 
 
-def test_an_uploaded_pack_is_parsed_and_reaches_extracting(tmp_path: Path) -> None:
+def test_an_uploaded_pack_is_parsed_and_reaches_extracting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delitem(main.steps, ApplicationState.EXTRACTING)
     generate_pdf_packs(seed=3, count=1, out=tmp_path, held_out_layouts=False)
     pdfs = sorted((tmp_path / "tuning" / "pack-3-001").glob("*.pdf"))
     files = [("files", (path.name, path.read_bytes(), "application/pdf")) for path in pdfs]
@@ -23,7 +31,7 @@ def test_an_uploaded_pack_is_parsed_and_reaches_extracting(tmp_path: Path) -> No
             assert time.monotonic() < deadline, f"still {body['state']} after 10 s"
             time.sleep(0.05)
 
-    assert body["state"] == "EXTRACTING", "parsed; there is no extract step yet"
+    assert body["state"] == "EXTRACTING", "parsed, and stopped where the menu ends"
     assert [(e["from"], e["to"]) for e in body["history"]] == [
         ("RECEIVED", "PARSING"),
         ("PARSING", "EXTRACTING"),

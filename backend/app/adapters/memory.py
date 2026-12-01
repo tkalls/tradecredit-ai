@@ -8,6 +8,7 @@ from app.domain.documents import ParsedDocument, StoredFile, check_file, check_f
 from app.domain.ports import (
     ApplicationAlreadyExists,
     ApplicationNotFound,
+    ExtractionRecord,
     Job,
     StaleApplication,
 )
@@ -107,3 +108,14 @@ class InMemoryParsedStore:
 
     def get(self, application_id: str) -> list[ParsedDocument]:
         return list(self._documents[application_id])
+
+
+class InMemoryExtractionStore:
+    def __init__(self) -> None:
+        self._records: dict[str, ExtractionRecord] = {}
+
+    def put(self, record: ExtractionRecord) -> None:
+        self._records[record.application_id] = record
+
+    def get(self, application_id: str) -> ExtractionRecord:
+        return self._records[application_id]

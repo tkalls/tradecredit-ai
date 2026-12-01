@@ -180,6 +180,16 @@ def test_usage_is_read_from_the_reply(server: StubServer) -> None:
     assert usage.latency_ms > 0
 
 
+def test_sampling_is_part_of_the_recorded_recipe(server: StubServer) -> None:
+    llm = make_llm(server, sampling={"top_p": 0.8, "temperature": 0.7})
+
+    usage = llm.extract(DOCUMENTS, Answer, INSTRUCTIONS).usage
+
+    assert usage.effort == "none,temperature=0.7,top_p=0.8", (
+        "tuning sampling changes the fingerprint"
+    )
+
+
 def test_missing_usage_counts_as_zero(server: StubServer) -> None:
     usage = make_llm(server).extract(DOCUMENTS, Answer, INSTRUCTIONS).usage
 
