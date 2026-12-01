@@ -43,6 +43,10 @@ Copy the quote as one continuous piece of text exactly as printed on the page. I
 its value are printed apart, quote just the value. Never shorten a quote or join text from two \
 places.
 
+The value is the fact itself, in a plain form, even when the quote prints it differently. Money: \
+the amount as plain digits with a decimal point and no currency or commas, and the currency as \
+its 3-letter code in its own field. Dates: YYYY-MM-DD. Whole numbers: digits only.
+
 If a field is not stated in the documents, set it to null. Never fill a field with the value of \
 a different field (a registration number is not a tax ID).
 
