@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "revised_figure",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Vyxq-3785 Imports Ltd (synthetic)",
+    "bank": "Vyxq-13 Commercial Bank (synthetic)"
+  }
+}

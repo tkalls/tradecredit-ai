@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "amount_mismatch",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Kzolv-4525 Imports Ltd (synthetic)",
+    "bank": "Xorq-53 Commercial Bank (synthetic)"
+  }
+}

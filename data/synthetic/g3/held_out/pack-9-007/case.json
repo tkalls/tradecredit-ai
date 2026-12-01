@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "format_variety",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Qevz-1313 Imports Ltd (synthetic)",
+    "bank": "Qwyl-63 Commercial Bank (synthetic)"
+  }
+}

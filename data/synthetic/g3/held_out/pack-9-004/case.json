@@ -1,0 +1,16 @@
+{
+  "seed": 9,
+  "case": "sanctioned_country",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "form",
+    "registration.pdf": "grid"
+  },
+  "split": "held_out",
+  "names": {
+    "applicant": "Kzolv-9772 Imports Ltd (synthetic)",
+    "bank": "Qevz-93 Commercial Bank (synthetic)"
+  }
+}

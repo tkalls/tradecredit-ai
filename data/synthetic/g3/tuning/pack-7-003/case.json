@@ -1,0 +1,16 @@
+{
+  "seed": 7,
+  "case": "format_variety",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "split": "tuning",
+  "names": {
+    "applicant": "Zhevk-7560 Imports Ltd (synthetic)",
+    "bank": "Zyvq-34 Commercial Bank (synthetic)"
+  }
+}

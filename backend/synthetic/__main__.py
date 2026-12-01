@@ -1,12 +1,36 @@
-"""Run with python -m synthetic --seed 7 --count 20 --fault-rate 0.3 --out PATH."""
+"""Run with python -m synthetic --seed 7 --count 20 --fault-rate 0.3 --out PATH.
+
+PDF packs: python -m synthetic pdf --seed 7 --count 15 --out PATH [--held-out].
+"""
 
 import argparse
+import sys
 from pathlib import Path
 
 from synthetic import generate
+from synthetic.pdf_packs import generate_pdf_packs
+
+
+def pdf_main(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(prog="synthetic pdf", description=generate_pdf_packs.__doc__)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--count", type=int, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--held-out", action="store_true", help="allow the held-out layout")
+    args = parser.parse_args(argv)
+    try:
+        generate_pdf_packs(
+            seed=args.seed, count=args.count, out=args.out, held_out_layouts=args.held_out
+        )
+    except (ValueError, OSError) as error:
+        parser.exit(2, f"{parser.prog}: {error}\n")
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["pdf"]:
+        pdf_main(argv[1:])
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--count", type=int, required=True)

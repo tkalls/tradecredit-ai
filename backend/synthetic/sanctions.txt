@@ -1,0 +1,5 @@
+# Invented country names for tests. This is not a real sanctions list.
+Qzarvia-9
+Zhevkor-6
+Kzolvia-1
+Pxemora-8
