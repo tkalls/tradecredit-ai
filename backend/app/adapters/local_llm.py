@@ -26,6 +26,13 @@ from app.domain.ports import LLMOutputInvalid, LLMResult, LLMUsage
 logger = logging.getLogger(__name__)
 
 
+def usage_recipe(model: str, sampling: Mapping[str, float]) -> tuple[str, str]:
+    """The model and effort a LocalLLM puts in its usage, so the eval can fingerprint up front."""
+    # Sampling goes in the effort slot so the eval fingerprint changes when it does.
+    effort = "".join(["none", *(f",{k}={v}" for k, v in sorted(sampling.items()))])
+    return f"local:{model}", effort
+
+
 class LocalLLM:
     def __init__(
         self,
@@ -73,10 +80,10 @@ class LocalLLM:
             raise LLMOutputInvalid(f"the answer didn't fit {schema.__name__}") from error
 
         usage_in = reply.get("usage") or {}
+        model, effort = usage_recipe(self._model, self._sampling)
         usage = LLMUsage(
-            model=f"local:{self._model}",
-            # Sampling goes in the effort slot so the eval fingerprint changes when it does.
-            effort="".join(["none", *(f",{k}={v}" for k, v in sorted(self._sampling.items()))]),
+            model=model,
+            effort=effort,
             input_tokens=usage_in.get("prompt_tokens", 0),
             output_tokens=usage_in.get("completion_tokens", 0),
             cache_read_tokens=0,
