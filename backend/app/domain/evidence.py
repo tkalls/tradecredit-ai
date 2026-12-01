@@ -35,11 +35,17 @@ _SCALE = {"": Decimal(1), "k": Decimal(1_000), "m": Decimal(1_000_000)}
 
 
 def find_quote(text: str, quote: str) -> tuple[int, int] | None:
-    """Where quote sits in text, ignoring runs of whitespace. None if it isn't there."""
+    """Where quote sits in text, ignoring runs of whitespace. None if it isn't there.
+
+    A colon the quote puts after a word may be missing on the page: forms print a label and its
+    value apart ("Registration number" above "SYN-REG-5521"), and models join them as
+    "Registration number: SYN-REG-5521". The colon carries no fact; every word must still be there,
+    in order, with nothing else between them.
+    """
     words = quote.split()
     if not words:
         return None
-    pattern = r"\s+".join(re.escape(word) for word in words)
+    pattern = r"\s+".join(_word_pattern(word) for word in words)
     # A quote that starts or ends in a letter or digit must not be glued to one on the page:
     # "30" is not found inside "22,300.00".
     if words[0][0].isalnum():
@@ -48,6 +54,12 @@ def find_quote(text: str, quote: str) -> tuple[int, int] | None:
         pattern += r"(?!\w)"
     match = re.search(pattern, text)
     return None if match is None else match.span()
+
+
+def _word_pattern(word: str) -> str:
+    if len(word) > 1 and word.endswith(":"):
+        return re.escape(word[:-1]) + ":?"
+    return re.escape(word)
 
 
 def check_field(

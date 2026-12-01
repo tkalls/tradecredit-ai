@@ -28,6 +28,26 @@ def test_a_quote_across_a_line_break_is_found() -> None:
     assert text[span[0] : span[1]] == "total\nUSD 12,500,000.00", "the span covers the page text"
 
 
+def test_a_colon_joining_a_label_to_its_value_may_be_missing_on_the_page() -> None:
+    text = "Company\nRegistration number\nSYN-REG-97051-Z\nDate of incorporation\n22/10/2022"
+
+    span = find_quote(text, "Registration number: SYN-REG-97051-Z")
+
+    assert span is not None, "a form prints the label above the value; the model adds a colon"
+    assert text[span[0] : span[1]] == "Registration number\nSYN-REG-97051-Z"
+
+
+@pytest.mark.parametrize(
+    "quote",
+    ["May 2026 Credits 101,954.73", "Registration: SYN-REG-97051-Z", "number:: SYN-REG-97051-Z"],
+    ids=["a-heading-spliced-in", "a-word-left-out", "a-doubled-colon"],
+)
+def test_the_colon_allowance_skips_no_words(quote: str) -> None:
+    text = "Registration number\nSYN-REG-97051-Z\nMonth\nCredits\nMay 2026\n101,954.73"
+
+    assert find_quote(text, quote) is None, "only the colon may be missing, never a word"
+
+
 def test_a_missing_quote_is_none() -> None:
     assert find_quote("Invoice total USD 12,500,000.00", "USD 9,999.00") is None, "not there"
 
