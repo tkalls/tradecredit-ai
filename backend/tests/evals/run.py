@@ -11,6 +11,10 @@ parse_wall_ms, plus document, expected and got for report.py's failure list. A (
 whose extraction failed (an LLM error, a timeout, an answer that didn't fit the schema) is one
 row with field "(all)", outcome "error" and the exception in `got`; it has no verdict, route
 or tokens.
+
+With --save-records, each (pack, run) also writes `<out>/<jsonl stem>/<pack>-run<N>.json`: the
+extraction, every field's check and evidence, the parsed page text and the answer key, so
+view.py can show a person the quote on the page beside the value. An error run writes the error.
 """
 
 import argparse
@@ -104,14 +108,26 @@ def parse_pack(pack: Pack, parser: DocumentParser) -> tuple[list[ParsedDocument]
     return documents, (time.perf_counter() - started) * 1000
 
 
-def _confidence(extracted: Mapping[str, Any], field: str) -> float | None:
-    """A grade's field ("monthly_inflows[2]") looked up in the dumped extraction."""
+def field_entry(fields: Mapping[str, Any], field: str) -> Any:
+    """A grade's field ("monthly_inflows[2]") looked up in a dumped extraction or answer key."""
     name, _, index = field.partition("[")
-    value = extracted.get(name)
-    if index and isinstance(value, list):
-        position = int(index.removesuffix("]"))
-        value = value[position] if position < len(value) else None
-    return value["confidence"] if isinstance(value, dict) else None
+    value = fields.get(name)
+    if not index:
+        return value
+    position = int(index.removesuffix("]"))
+    return value[position] if isinstance(value, list) and position < len(value) else None
+
+
+def _confidence(extracted: Mapping[str, Any], field: str) -> float | None:
+    entry = field_entry(extracted, field)
+    return entry["confidence"] if isinstance(entry, dict) else None
+
+
+def _save(records: Path | None, pack: Pack, run: int, record: Row) -> None:
+    if records is not None:
+        records.mkdir(parents=True, exist_ok=True)
+        path = records / f"{pack.name}-run{run}.json"
+        path.write_text(json.dumps(record, indent=1), encoding="utf-8")
 
 
 def run_one(
@@ -122,13 +138,19 @@ def run_one(
     llm: LLMProvider,
     check: Checker,
     planned: str,
+    records: Path | None = None,
 ) -> list[Row]:
-    """Extract, check and grade one (pack, run): one row per graded field, or one error row."""
+    """Extract, check and grade one (pack, run): one row per graded field, or one error row.
+
+    With `records`, it also saves what view.py needs to show that run to a person.
+    """
     documents, parse_ms = parsed
     base: Row = {"pack": pack.name, "split": split, "case": pack.case, "run": run}
     try:
         record = extract_application(f"{pack.name}-run{run}", documents, llm, check)
     except MODEL_FAILURES as error:
+        failure = f"{type(error).__name__}: {error}"
+        _save(records, pack, run, {**base, "fingerprint": planned, "error": failure})
         failed = dict.fromkeys(("group", "verdict", "routed", "confidence", "document"))
         tokens = dict.fromkeys(("input_tokens", "output_tokens", "cache_read_tokens"))
         return [
@@ -142,7 +164,7 @@ def run_one(
                 "latency_ms": None,
                 "parse_wall_ms": parse_ms,
                 "expected": None,
-                "got": f"{type(error).__name__}: {error}"[:300],
+                "got": failure[:300],
             }
         ]
 
@@ -151,6 +173,24 @@ def run_one(
     routed = ApplicationState.SCORING if passed else ApplicationState.NEEDS_REVIEW_EXTRACTION
     extracted = record.result.model_dump(mode="json")
     usage = record.usage
+    checks = [
+        {
+            "field": done.field,
+            "verdict": done.verdict.value,
+            "span": done.span,
+            "evidence": (field_entry(extracted, done.field) or {}).get("evidence"),
+        }
+        for done in record.checks
+    ]
+    saved = {
+        **base,
+        "fingerprint": record.fingerprint,
+        "extracted": extracted,
+        "checks": checks,
+        "pages": {document.name: list(document.pages) for document in documents},
+        "answer_key": pack.answer_key(),
+    }
+    _save(records, pack, run, saved)
     return [
         {
             **base,
@@ -197,9 +237,11 @@ def run_eval(
     check: Checker = check_field,
     parallel: int = 1,
     log: Callable[[str], None] = print,
+    records: Path | None = None,
 ) -> int:
     """Run every pack `runs` times, appending each (pack, run)'s rows to `out` as it finishes.
 
+    With `records`, each (pack, run) also saves its record there for view.py.
     Returns the number of rows written. Parsing happens here, on one thread, because PyMuPDF
     is not thread-safe; only the model calls run `parallel` at a time.
     """
@@ -211,7 +253,15 @@ def run_eval(
         with out.open("a", encoding="utf-8") as sink:
             futures = [
                 pool.submit(
-                    run_one, pack, run, split, parsed[pack.name], llm_for(pack), check, planned
+                    run_one,
+                    pack,
+                    run,
+                    split,
+                    parsed[pack.name],
+                    llm_for(pack),
+                    check,
+                    planned,
+                    records,
                 )
                 for run in range(1, runs + 1)
                 for pack in packs
@@ -290,6 +340,9 @@ def _arguments() -> argparse.ArgumentParser:
     parser.add_argument("--yes", action="store_true", help="don't ask before a paid run")
     parser.add_argument("--packs", nargs="+", default=[], help="only these packs")
     parser.add_argument("--limit", type=_positive, help="only the first N packs")
+    parser.add_argument(
+        "--save-records", action="store_true", help="also save each run for tests.evals.view"
+    )
     parser.add_argument("--input-price", type=float, help="anthropic: USD per million in")
     parser.add_argument("--output-price", type=float, help="anthropic: USD per million out")
     return parser
@@ -336,6 +389,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out = args.out / f"{args.split}-{planned}-{stamp}.jsonl"
+    records = args.out / out.stem if args.save_records else None
     rows = run_eval(
         packs,
         split=args.split,
@@ -344,9 +398,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         llm_for=llm_for(settings),
         planned=planned,
         parallel=args.parallel,
+        records=records,
     )
     print(f"\nWrote {rows} rows to {out}")
     print(f"Report: uv run python -m tests.evals.report {out} --split {args.split}")
+    if records is not None:
+        print(f"Pages: uv run python -m tests.evals.view {records}/")
     return 0
 
 
