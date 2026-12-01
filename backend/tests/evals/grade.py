@@ -6,6 +6,7 @@ Extracted fields are dicts shaped like the brief 04 schema (`model_dump(mode="js
 for a field the pack doesn't contain. Only the value is graded here; the evidence is brief 06's.
 """
 
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -80,6 +81,12 @@ def _fold(raw: Any) -> str:
     return " ".join(str(raw).casefold().split())
 
 
+def _name(raw: Any) -> str:
+    # The generator tags every invented name "(synthetic)"; the tag marks test data, it isn't
+    # part of the company's name, so leaving it out is not a wrong answer (Tobi, 1 Dec).
+    return _fold(re.sub(r"\s*\(synthetic\)\s*$", "", str(raw), flags=re.IGNORECASE))
+
+
 def _same(kind: Kind, expected: Any, got: Any, also_accept: list[str]) -> bool:
     match kind:
         case "money":
@@ -89,7 +96,7 @@ def _same(kind: Kind, expected: Any, got: Any, also_accept: list[str]) -> bool:
         case "id":
             return "".join(str(expected).split()) == "".join(str(got).split())
         case "name":
-            return _fold(got) in {_fold(name) for name in [expected, *also_accept]}
+            return _name(got) in {_name(name) for name in [expected, *also_accept]}
         case "enum":
             # The answer keys hold display text ("Letter of credit"), so case is not a fact.
             return _fold(expected) == _fold(got)
