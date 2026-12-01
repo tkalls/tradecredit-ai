@@ -11,7 +11,7 @@ import pytest
 from app.adapters.fake_llm import FAKE_USAGE, FakeLLM
 from app.adapters.pymupdf_parser import PyMuPDFParser
 from app.domain.documents import ParsedDocument, StoredFile
-from app.domain.evidence import FieldCheck, Verdict
+from app.domain.evidence import FieldCheck, Verdict, check_field
 from app.domain.extraction import Evidence, ExtractedApplication
 from app.domain.ports import LLMProvider
 from app.services.extract import INSTRUCTIONS, Checker, fingerprint
@@ -54,6 +54,7 @@ def rows_of(
     runs: int = 2,
     check: Checker = says_ok,
     parser: Any = None,
+    records: Path | None = None,
 ) -> list[dict[str, Any]]:
     out = tmp_path / "rows.jsonl"
     written = run_eval(
@@ -67,6 +68,7 @@ def rows_of(
         check=check,
         parallel=2,
         log=lambda line: None,
+        records=records,
     )
     rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert written == len(rows), "run_eval counts the rows it wrote"
@@ -137,6 +139,33 @@ def test_the_fingerprint_is_on_every_row_including_error_rows(tmp_path: Path) ->
     )
 
 
+def test_save_records_writes_what_a_person_needs_to_check_each_run(tmp_path: Path) -> None:
+    records = tmp_path / "records"
+    rows_of(tmp_path, llm_for=fails_on_the_first_pack, runs=1, check=check_field, records=records)
+    saved = {path.name: json.loads(path.read_text("utf-8")) for path in records.glob("*.json")}
+    assert sorted(saved) == ["pack-7-001-run1.json", "pack-7-002-run1.json"], "one per pack-run"
+
+    failed = saved["pack-7-001-run1.json"]
+    assert failed["error"].startswith("LLMOutputInvalid"), "an error run saves the error"
+    assert "extracted" not in failed and failed["fingerprint"] == PLANNED
+
+    record = saved["pack-7-002-run1.json"]
+    assert (record["pack"], record["case"], record["run"]) == ("pack-7-002", PACKS[1].case, 1)
+    assert record["fingerprint"] == PLANNED and record["answer_key"] == PACKS[1].answer_key()
+    assert record["extracted"]["invoice_total"]["amount"], "the dumped ExtractedApplication"
+    assert sorted(record["pages"]) == sorted(DOCUMENTS), "the parsed text of every document"
+    month = next(check for check in record["checks"] if check["field"] == "monthly_inflows[2]")
+    assert month["verdict"] == "OK" and month["evidence"]["document"] == "bank_statement.pdf"
+    start, end = month["span"]
+    page = record["pages"]["bank_statement.pdf"][month["evidence"]["page"] - 1]
+    assert page[start:end] == month["evidence"]["quote"], "the span points into the saved page"
+
+
+def test_without_save_records_nothing_but_the_jsonl_is_written(tmp_path: Path) -> None:
+    rows_of(tmp_path, runs=1)
+    assert [path.name for path in tmp_path.iterdir()] == ["rows.jsonl"]
+
+
 def test_held_out_without_the_flag_exits_before_any_call(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -163,6 +192,17 @@ def test_a_fake_dry_run_from_the_cli_prints_the_fingerprint_and_the_report_comma
     assert f"tests.evals.report {out} --split tuning" in printed, "the next command is printed"
     rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert {row["pack"] for row in rows} == {"pack-7-001"}, "--limit 1 keeps the first pack"
+    assert "tests.evals.view" not in printed, "no pages without --save-records"
+
+
+def test_the_cli_saves_records_beside_the_jsonl_and_prints_the_view_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    argv = ["--split", "tuning", "--provider", "fake", "--packs", "pack-7-001"]
+    assert run.main([*argv, "--out", str(tmp_path), "--save-records"]) == 0
+    (out,) = tmp_path.glob("*.jsonl")
+    assert (tmp_path / out.stem / "pack-7-001-run1.json").is_file()
+    assert f"tests.evals.view {tmp_path / out.stem}/" in capsys.readouterr().out
 
 
 def test_anthropic_prints_the_cost_and_sends_nothing_without_a_yes(
