@@ -4,7 +4,7 @@ A field that fails goes to a reviewer before scoring. We never score a number we
 """
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
@@ -20,6 +20,7 @@ class Verdict(StrEnum):
     QUOTE_NOT_FOUND = "QUOTE_NOT_FOUND"
     VALUE_NOT_IN_QUOTE = "VALUE_NOT_IN_QUOTE"
     STITCHED = "STITCHED"
+    SHARED_QUOTE = "SHARED_QUOTE"
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +40,12 @@ def find_quote(text: str, quote: str) -> tuple[int, int] | None:
     if not words:
         return None
     pattern = r"\s+".join(re.escape(word) for word in words)
+    # A quote that starts or ends in a letter or digit must not be glued to one on the page:
+    # "30" is not found inside "22,300.00".
+    if words[0][0].isalnum():
+        pattern = r"(?<!\w)" + pattern
+    if words[-1][-1].isalnum():
+        pattern += r"(?!\w)"
     match = re.search(pattern, text)
     return None if match is None else match.span()
 
@@ -65,6 +72,34 @@ def check_field(
     if "..." in evidence.quote or "…" in evidence.quote:
         return FieldCheck(name, Verdict.STITCHED)
     return FieldCheck(name, Verdict.OK, span)
+
+
+def flag_shared_quotes(
+    checks: Sequence[FieldCheck], evidence: Sequence[Evidence | None]
+) -> tuple[FieldCheck, ...]:
+    """Rule 4: one place on a page can't be the evidence for two different fields.
+
+    A model that can't find a field sometimes borrows a neighbour's line (a registration number
+    reported as the tax ID). Each claim then passes rules 1-3 alone; side by side they point at
+    the same text. Every OK field whose span overlaps another field's, on the same page of the
+    same document, becomes SHARED_QUOTE so a reviewer picks which one the line really answers.
+    """
+    if len(checks) != len(evidence):
+        raise ValueError("one evidence entry per check")
+    placed = [
+        (i, (ev.document, ev.page), check.span)
+        for i, (check, ev) in enumerate(zip(checks, evidence, strict=True))
+        if check.verdict is Verdict.OK and check.span is not None and ev is not None
+    ]
+    shared: set[int] = set()
+    for a, (i, page_i, (start_i, end_i)) in enumerate(placed):
+        for j, page_j, (start_j, end_j) in placed[a + 1 :]:
+            if page_i == page_j and start_i < end_j and start_j < end_i:
+                shared |= {i, j}
+    return tuple(
+        FieldCheck(check.field, Verdict.SHARED_QUOTE, check.span) if i in shared else check
+        for i, check in enumerate(checks)
+    )
 
 
 def _value_in_quote(value: str, quote: str) -> bool:
