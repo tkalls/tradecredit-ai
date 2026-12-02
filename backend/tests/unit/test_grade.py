@@ -85,6 +85,16 @@ def test_names_fold_case_and_spaces() -> None:
     )
 
 
+def test_a_name_without_the_synthetic_tag_is_correct() -> None:
+    expected = {"value": "Qevz-6535 Export Co (synthetic)"}
+    assert outcome("supplier_name", text("Qevz-6535 Export Co"), expected) == Outcome.CORRECT, (
+        "the tag marks test data; it isn't part of the name"
+    )
+    assert outcome("supplier_name", text("Qevz-6535 Export"), expected) == Outcome.WRONG, (
+        "only the tag may be left out, not a word of the name"
+    )
+
+
 def test_also_accept_allows_a_listed_variant() -> None:
     expected = {"value": "Jqarv-6054 Export Co (synthetic)", "also_accept": ["Jqarv-6054 Export"]}
     assert outcome("supplier_name", text("jqarv-6054 export"), expected) == Outcome.CORRECT, (
