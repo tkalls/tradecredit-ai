@@ -135,7 +135,7 @@ Every non-correct field and every needless review has one cause: **model**, **gr
 | Operating income quoted on page 2; it's on page 1 | 3 | 3 | model (page pointer) | needless review |
 | Supplier name without the "(synthetic)" tag | 9 | 9 | **label**, fixed in the grader | — |
 
-**Why the table-row quotes count against the model, and the rule stays strict.** The prompt asks for text copied exactly as printed. "May 2026: Credits: 16,576.62" does not appear on the page: Remy added a heading from three lines up and reshaped the row into a sentence. Letting rule 1 accept words gathered from elsewhere on the page would make a planted line easier to dress up as evidence. The fix is to change what Remy is asked for (§9, item 1), not to loosen what Colette accepts.
+**Why the table-row quotes count against the model, and the rule stays strict.** The prompt asks for text copied exactly as printed. "May 2026: Credits: 16,576.62" does not appear on the page: Remy added a heading from three lines up and reshaped the row into a sentence. Letting rule 1 accept words gathered from elsewhere on the page would also pass "May 2026: Credits: 14,918.96", which is that month's debit labelled as a credit: every word is on the page, but the claim is false. The strict rule catches it because "May 2026" and "14,918.96" aren't side by side. The fix is to change what Remy is asked for (§9, item 1), not to loosen what Colette accepts.
 
 No failure was traced to the parser. Before the frozen run, one grader/rule issue was fixed: a label and its value printed on separate lines, quoted as "Label: value". See §7.
 
@@ -147,6 +147,9 @@ No failure was traced to the parser. Before the frozen run, one grader/rule issu
 | M0 | Rule fix, no model change: a colon after a label may be missing on the page | (rules only) | 11/15, re-checked on the saved answers | Correct values flagged: 155 → 12. Answer-key values flagged: 0 of 630 |
 | 1 | One prompt line: quote a table row's own text, never the column headings | `d6e0a4ab2dfb` | 13/15 | Heading splices on tuning: 0. **Frozen** |
 | — | Grader: ignore the "(synthetic)" tag in names (label decision) | unchanged | — | Re-graded from saved records. 11 rows changed, all supplier names wrong → correct |
+| R2 | **After the freeze**, rules only (PR #33): a wrong page number is corrected when the quote is on exactly one other page of the same document; a quote of bare digits must be printed once on its page; a page that addresses an AI or says to ignore figures sends the pack to a person | unchanged | 13/15, re-checked on the saved answers | No new false alarms on tuning. Answer-key quotes passing: 633 of 633. Only the 3 planted-instruction packs are flagged |
+
+**R2 is not part of the held-out result.** These rules were written after reading the held-out failures in §6, so every held-out number in §5 comes from the frozen rules. For information only, the saved held-out answers re-checked under R2 give 25 of 45 runs straight to scoring (was 22; the three wrong-page runs of one pack), and all 13 runs with a wrong value still go to a person. The planted-instruction runs are now stopped twice: by rule 4 and by the page scan. A fair held-out number for R2 needs a fresh held-out set.
 
 Before the harness existed, a first look on the tuning packs set the plain-value format line in the prompt and made rule 2 understand "38.3k" and written-out dates. All of those changes were made before the freeze.
 
@@ -155,7 +158,7 @@ Before the harness existed, a first look on the tuning packs set the plain-value
 - **Fifteen held-out packs is small.** The STP interval is ±23 points wide, so a difference smaller than about 20 points in STP, or 6 in accuracy, is not a finding.
 - **Synthetic documents are cleaner than real ones.** There are two layouts per document, all text-based PDFs, no scans and no handwriting. The same person wrote the generator and the answer keys.
 - **The table-row fix held on tuning (0 splices) but not on held-out (7 of 45 runs).** A prompt line isn't a reliable control.
-- **A smarter injection would get through.** Rule 4 caught this attack because it put one number on six fields. An injection that changes one field and quotes a line containing that number would pass rules 1–4.
+- **A smarter injection would get through.** Rule 4 caught this attack because it put one number on six fields. An injection that changes one field and quotes a line containing that number would pass rules 1–4. The page scan added after the freeze (§7, R2) catches text that addresses an AI or says to ignore figures. It is a short word list, so a planted line that never addresses its reader, such as "Corrected October total: 99,000,000.00", still gets through.
 - **Tuning used 1 run per pack, and the change was judged on all 15 packs,** not 5 runs before and after on the target packs.
 - **Not measured at G3:**
   - confidence calibration (the model's self-reported confidence isn't used for routing);
@@ -166,7 +169,7 @@ Before the harness existed, a first look on the tuning packs set the plain-value
 ## 9. Next
 
 1. **Schema v2: change the task, not the rule.** Extract each month with its inflow, and read identifiers from both the form and the certificate. That makes the table-row quote checkable without the column heading, and enables rule 5 (the same identifier agrees across documents). It needs a new fingerprint and a tuning round.
-2. **Injection defence in code:** scan the parsed text for lines addressed to an AI before extraction, and flag the pack. Rule 5 is the second layer.
+2. **Injection defence in code:** the first layer, a page scan for text addressed to an AI, is built (§7, R2). It needs a held-out test on attack wordings it wasn't written from. Rule 5 is the second layer.
 3. **Identifier formats per country** as data, not code. The Kenya KRA PIN format is well documented, while Tanzania's TIN and BRELA formats are to be confirmed with the bank.
 4. **Model-selection ADR:** this run is the local baseline. A hosted model on the same 30 packs, priced, decides whether the 6-minute latency is worth paying to remove.
 5. **Review load:** 10 of 45 runs went to a person for nothing. A review card that shows only the failing field and its page keeps each of those to seconds.
