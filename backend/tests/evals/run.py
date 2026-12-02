@@ -38,7 +38,7 @@ from app.config import Settings
 from app.domain.application import ApplicationState
 from app.domain.documents import ParsedDocument, StoredFile
 from app.domain.errors import PermanentError
-from app.domain.evidence import Verdict, check_field
+from app.domain.evidence import FieldCheck, Verdict, check_field
 from app.domain.extraction import ExtractedApplication
 from app.domain.ports import DocumentParser, LLMOutputInvalid, LLMProvider
 from app.services.extract import INSTRUCTIONS, PASSING, Checker, extract_application, fingerprint
@@ -118,6 +118,16 @@ def field_entry(fields: Mapping[str, Any], field: str) -> Any:
     return value[position] if isinstance(value, list) and position < len(value) else None
 
 
+def _flagged_text(check: FieldCheck, documents: Sequence[ParsedDocument]) -> Row | None:
+    """A check about the pack, not a field, points at the page text it flagged."""
+    if check.document is None or check.page is None or check.span is None:
+        return None
+    pages = {document.name: document.pages for document in documents}[check.document]
+    start, end = check.span
+    quote = pages[check.page - 1][start:end]
+    return {"document": check.document, "page": check.page, "quote": quote}
+
+
 def _confidence(extracted: Mapping[str, Any], field: str) -> float | None:
     entry = field_entry(extracted, field)
     return entry["confidence"] if isinstance(entry, dict) else None
@@ -178,7 +188,9 @@ def run_one(
             "field": done.field,
             "verdict": done.verdict.value,
             "span": done.span,
-            "evidence": (field_entry(extracted, done.field) or {}).get("evidence"),
+            "page": done.page,
+            "evidence": (field_entry(extracted, done.field) or {}).get("evidence")
+            or _flagged_text(done, documents),
         }
         for done in record.checks
     ]
