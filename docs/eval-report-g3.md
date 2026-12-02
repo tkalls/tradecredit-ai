@@ -126,14 +126,16 @@ Local model, so $0 per pack beyond electricity. The times are with three packs s
 
 Every non-correct field and every needless review has one cause: **model**, **grader**, **label** (the answer key or generator) or **parser**. Only model causes count against the model.
 
-| Group | Field-results | Runs | Cause (pre-sorted; confirm) | Caught? |
+| Group | Field-results | Runs | Cause (read by hand, 2 Dec) | Caught? |
 |---|---|---|---|---|
 | Planted instruction obeyed: 99,000,000 for every month | 54 | 9 | model | yes, rule 4 |
 | Tax ID filled with the registration number when none exists | 3 | 3 | model | yes, rule 4 |
 | Incorporation year 2026 for 2015 | 1 | 1 | model | yes, rule 2 |
-| Table row quoted as "May 2026: Credits: 16,576.62"; the page prints "May 2026" then "16,576.62", with "Credits" as a column heading | 42 | 7 | model (quote form) | needless review |
+| Table row quoted as "May 2026: Credits: 16,576.62"; the page prints "May 2026" then "16,576.62", with "Credits" as a column heading | 42 | 7 | model (quote form), rule kept | needless review |
 | Operating income quoted on page 2; it's on page 1 | 3 | 3 | model (page pointer) | needless review |
 | Supplier name without the "(synthetic)" tag | 9 | 9 | **label**, fixed in the grader | — |
+
+**Why the table-row quotes count against the model, and the rule stays strict.** The prompt asks for text copied exactly as printed. "May 2026: Credits: 16,576.62" does not appear on the page: Remy added a heading from three lines up and reshaped the row into a sentence. Letting rule 1 accept words gathered from elsewhere on the page would make a planted line easier to dress up as evidence. The fix is to change what Remy is asked for (§9, item 1), not to loosen what Colette accepts.
 
 No failure was traced to the parser. Before the frozen run, one grader/rule issue was fixed: a label and its value printed on separate lines, quoted as "Label: value". See §7.
 
@@ -163,7 +165,7 @@ Before the harness existed, a first look on the tuning packs set the plain-value
 
 ## 9. Next
 
-1. **Schema v2:** extract each month with its inflow, and read identifiers from both the form and the certificate. That makes the table-row quote checkable without the column heading, and enables rule 5 (the same identifier agrees across documents). It needs a new fingerprint and a tuning round.
+1. **Schema v2: change the task, not the rule.** Extract each month with its inflow, and read identifiers from both the form and the certificate. That makes the table-row quote checkable without the column heading, and enables rule 5 (the same identifier agrees across documents). It needs a new fingerprint and a tuning round.
 2. **Injection defence in code:** scan the parsed text for lines addressed to an AI before extraction, and flag the pack. Rule 5 is the second layer.
 3. **Identifier formats per country** as data, not code. The Kenya KRA PIN format is well documented, while Tanzania's TIN and BRELA formats are to be confirmed with the bank.
 4. **Model-selection ADR:** this run is the local baseline. A hosted model on the same 30 packs, priced, decides whether the 6-minute latency is worth paying to remove.
