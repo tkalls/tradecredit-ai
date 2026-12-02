@@ -101,7 +101,7 @@ def _locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[in
 
     Rule 1: the quote is on the named page. A wrong page number alone isn't a wrong claim: if the
     quote is on exactly one other page of the same document, that page is the evidence.
-    Rule 5: a quote of bare digits ("2026", "30") must be printed once on its page. Printed twice,
+    Repeats: a quote of bare digits ("2026", "30") must be printed once on its page. Printed twice,
     it could be two different facts. A name printed twice (letterhead and "From:") is one fact.
     """
     if 1 <= named <= len(pages):
