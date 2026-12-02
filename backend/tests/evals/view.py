@@ -22,7 +22,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from app.domain.evidence import Verdict, find_quote
+from app.domain.evidence import ADDRESSED_FIELD, Verdict, find_quote
 from app.services.extract import PASSING
 from tests.evals.grade import FIELDS, Grade, Outcome, grade_pack
 from tests.evals.run import field_entry
@@ -51,6 +51,7 @@ LABELS = {
     "facility_type": "Facility type",
     "tenor_days": "Tenor (days)",
     "incoterm": "Delivery terms (Incoterm)",
+    ADDRESSED_FIELD: "Text addressed to an AI",
 }
 DOCUMENTS = {
     "application_form.pdf": "application form",
@@ -67,6 +68,8 @@ VERDICTS = {
     Verdict.STITCHED: ("⋯", "Joins two separate places"),
     Verdict.SHARED_QUOTE: ("⇄", "This same line is also used for {others}: "
                                 "a person must decide which it answers"),
+    Verdict.AMBIGUOUS_QUOTE: ("⁇", "These words are printed in more than one place"),
+    Verdict.ADDRESSED_TO_MODEL: ("!", "The document talks to the model: a person must read it"),
     Verdict.ABSENT: ("–", "Not in the documents"),
 }  # fmt: skip
 CONTEXT_CHARS = 50  # page text shown either side of a quote in the row
@@ -213,9 +216,14 @@ def whole_page(text: str, span: tuple[int, int] | None) -> str:
     return f"{escape(text[:start])}<mark>{escape(text[start:end])}</mark>{escape(text[end:])}"
 
 
-def _page_of(record: Record, evidence: Mapping[str, Any]) -> str | None:
-    pages = record["pages"].get(evidence.get("document"))
-    page = evidence.get("page")
+def _page_number(check: Mapping[str, Any]) -> Any:
+    """The page the checker found the quote on, else the page the model named."""
+    return check.get("page") or check["evidence"].get("page")
+
+
+def _page_of(record: Record, check: Mapping[str, Any]) -> str | None:
+    pages = record["pages"].get(check["evidence"].get("document"))
+    page = _page_number(check)
     if not isinstance(pages, list) or not isinstance(page, int) or not 1 <= page <= len(pages):
         return None
     text: str = pages[page - 1]
@@ -234,7 +242,7 @@ def _shared_with(checks: Sequence[Mapping[str, Any]], check: Mapping[str, Any]) 
     """The other fields whose quote overlaps this one on the same page."""
     if not check.get("span") or not check.get("evidence"):
         return []
-    where = (check["evidence"]["document"], check["evidence"]["page"])
+    where = (check["evidence"]["document"], _page_number(check))
     start, end = check["span"]
     return [
         label(other["field"])
@@ -242,7 +250,7 @@ def _shared_with(checks: Sequence[Mapping[str, Any]], check: Mapping[str, Any]) 
         if other is not check
         and other["verdict"] == Verdict.SHARED_QUOTE
         and other["span"]
-        and (other["evidence"]["document"], other["evidence"]["page"]) == where
+        and (other["evidence"]["document"], _page_number(other)) == where
         and other["span"][0] < end
         and start < other["span"][1]
     ]
@@ -322,13 +330,15 @@ def _row(record: Record, check: Mapping[str, Any], grade: Grade | None) -> str:
     value = show_value(field, field_entry(record["extracted"], field))
     shown = escape(value) if value else '<span class="none">(left blank)</span>'
     evidence = check.get("evidence")
-    text = _page_of(record, evidence) if evidence else None
+    text = _page_of(record, check) if evidence else None
     span = _span(text, check) if evidence and text is not None else None
     if not evidence:
         line, source = '<span class="none">No document line given.</span>', ""
     else:
         document = DOCUMENTS.get(evidence["document"], evidence["document"])
-        source = f"{document}, page {evidence['page']}"
+        source = f"{document}, page {_page_number(check)}"
+        if _page_number(check) != evidence["page"]:
+            source += f" (the model said page {evidence['page']})"
         if span is not None and text is not None:
             line = snippet(text, span)
         else:

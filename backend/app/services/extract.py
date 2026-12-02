@@ -10,7 +10,13 @@ from typing import Any
 
 from app.domain.application import ApplicationState
 from app.domain.documents import ParsedDocument
-from app.domain.evidence import FieldCheck, Verdict, check_field, flag_shared_quotes
+from app.domain.evidence import (
+    FieldCheck,
+    Verdict,
+    check_field,
+    flag_addressed_text,
+    flag_shared_quotes,
+)
 from app.domain.extraction import (
     SCHEMA_VERSION,
     DateField,
@@ -73,14 +79,14 @@ def extract_application(
     llm: LLMProvider,
     check: Checker = check_field,
 ) -> ExtractionRecord:
-    """One LLM call to fill the schema, then an evidence check on every field."""
+    """One LLM call to fill the schema, an evidence check on every field, a scan of the pages."""
     answer = llm.extract(documents, ExtractedApplication, INSTRUCTIONS)
     by_name = {document.name: document for document in documents}
     fields = list(_fields(answer.value))
     checks = flag_shared_quotes(
         [check(name, _value_text(field), field.evidence, by_name) for name, field in fields],
         [field.evidence for _, field in fields],
-    )
+    ) + flag_addressed_text(documents)
     parser = ",".join(sorted({document.parser for document in documents}))
     recipe = fingerprint(answer.usage.model, answer.usage.effort, parser, INSTRUCTIONS)
     return ExtractionRecord(app_id, answer.value, checks, answer.usage, recipe)
