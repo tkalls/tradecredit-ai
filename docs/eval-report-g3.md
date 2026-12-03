@@ -1,6 +1,6 @@
 # Extraction eval report, Gate 3 (v0.2)
 
-**Status:** draft, 2 Dec 2026. The causes in §6 are pre-sorted from the saved records and still need confirming by hand.
+**Status:** draft, 3 Dec 2026. The causes in §6 were read and confirmed by hand on 2 Dec.
 **Reported run:** held-out split, main `0b86760`, extraction fingerprint `d6e0a4ab2dfb`, graded at `4be60cf`.
 
 ## 1. Summary
