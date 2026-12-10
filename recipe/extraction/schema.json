@@ -1,0 +1,282 @@
+{
+  "$defs": {
+    "DateField": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "confidence",
+        "evidence",
+        "value"
+      ],
+      "title": "DateField",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Where a value was read: the file, the page, and the words copied exactly as printed.",
+      "properties": {
+        "document": {
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "quote": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document",
+        "page",
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "IntField": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "confidence",
+        "evidence",
+        "value"
+      ],
+      "title": "IntField",
+      "type": "object"
+    },
+    "MoneyField": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Amount"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "confidence",
+        "evidence",
+        "amount"
+      ],
+      "title": "MoneyField",
+      "type": "object"
+    },
+    "TextField": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "confidence",
+        "evidence",
+        "value"
+      ],
+      "title": "TextField",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the scorecard will read. Raw facts only; code computes every ratio.",
+  "properties": {
+    "annual_debt_service": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "cash_margin": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "current_assets": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "current_liabilities": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "facility_type": {
+      "$ref": "#/$defs/TextField"
+    },
+    "incoterm": {
+      "$ref": "#/$defs/TextField"
+    },
+    "invoice_total": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "monthly_inflows": {
+      "items": {
+        "$ref": "#/$defs/MoneyField"
+      },
+      "title": "Monthly Inflows",
+      "type": "array"
+    },
+    "operating_income": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "registration_date": {
+      "$ref": "#/$defs/DateField"
+    },
+    "registration_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "requested_amount": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "supplier_country": {
+      "$ref": "#/$defs/TextField"
+    },
+    "supplier_name": {
+      "$ref": "#/$defs/TextField"
+    },
+    "tax_id": {
+      "$ref": "#/$defs/TextField"
+    },
+    "tenor_days": {
+      "$ref": "#/$defs/IntField"
+    }
+  },
+  "required": [
+    "tax_id",
+    "registration_number",
+    "supplier_name",
+    "supplier_country",
+    "invoice_total",
+    "requested_amount",
+    "registration_date",
+    "monthly_inflows",
+    "operating_income",
+    "annual_debt_service",
+    "current_assets",
+    "current_liabilities",
+    "cash_margin",
+    "facility_type",
+    "tenor_days",
+    "incoterm"
+  ],
+  "title": "ExtractedApplication",
+  "type": "object"
+}

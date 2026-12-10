@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "name": "invoice.pdf",
+      "pages": [
+        "Invoice total: USD 1,000.00"
+      ]
+    },
+    {
+      "name": "bank_statement.pdf",
+      "pages": [
+        "May 2026 37,507.14",
+        "June 2026 41,002.00"
+      ]
+    }
+  ],
+  "rendered": "=== invoice.pdf, page 1 ===\nInvoice total: USD 1,000.00\n\n=== bank_statement.pdf, page 1 ===\nMay 2026 37,507.14\n\n=== bank_statement.pdf, page 2 ===\nJune 2026 41,002.00"
+}
