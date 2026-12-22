@@ -5,6 +5,7 @@ import pytest
 from app.adapters.memory import InMemoryFileStorage, InMemoryJobQueue, InMemoryUnitOfWork
 from app.domain.application import ApplicationState
 from app.domain.documents import MAX_FILES, BadFileCount, StoredFile
+from app.domain.ports import Job
 from app.services.applications import submit_application
 
 FILES = [StoredFile("invoice.pdf", b"%PDF-1.7 synthetic"), StoredFile("notes.txt", b"synthetic")]
@@ -63,6 +64,9 @@ class BrokenQueue:
         raise ConnectionError("queue is down")
 
     def take(self) -> None:
+        return None
+
+    def done(self, job: Job) -> None:
         return None
 
 

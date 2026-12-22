@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "tax_id_missing",
+  "split": "held_out",
+  "application_id": "app-47-0218",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Lirodvika Electrical Supplies Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}

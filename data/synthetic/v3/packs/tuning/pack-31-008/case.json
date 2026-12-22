@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "clean",
+  "split": "tuning",
+  "application_id": "app-31-1102",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Gosibrova Electrical Supplies Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

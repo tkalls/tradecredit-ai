@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Tamarvixa Textile Imports Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Tamarvixa Textile Imports Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-382-593-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-382-593-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-13649-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-13649-Z"
+    },
+    "supplier_name": {
+      "value": "Olmaprena Fabrics Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Olmaprena Fabrics Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Tovenne (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tovenne (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "20900.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 20,900.00"
+    },
+    "requested_amount": {
+      "amount": "20900.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: USD 20,900.00"
+    },
+    "registration_date": {
+      "value": "2002-04-18",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "18/04/2002"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "34552.67",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "34,552.67"
+      },
+      {
+        "amount": "32749.42",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "32,749.42"
+      },
+      {
+        "amount": "28745.82",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,745.82"
+      },
+      {
+        "amount": "31819.90",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "31,819.90"
+      },
+      {
+        "amount": "30663.86",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "30,663.86"
+      },
+      {
+        "amount": "33282.11",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "33,282.11"
+      },
+      {
+        "amount": "25494.93",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "25,494.93"
+      },
+      {
+        "amount": "29709.14",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "29,709.14"
+      },
+      {
+        "amount": "28979.09",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,979.09"
+      },
+      {
+        "amount": "35032.20",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "35,032.20"
+      },
+      {
+        "amount": "33287.15",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "33,287.15"
+      },
+      {
+        "amount": "27037.64",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "27,037.64"
+      }
+    ],
+    "operating_income": {
+      "amount": "59780.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 59,780.00"
+    },
+    "annual_debt_service": {
+      "amount": "32390.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 32,390.00"
+    },
+    "current_assets": {
+      "amount": "112460.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 112,460.00"
+    },
+    "current_liabilities": {
+      "amount": "101810.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 101,810.00"
+    },
+    "cash_margin": {
+      "amount": "3135.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: USD 3,135.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Letter of credit"
+    },
+    "tenor_days": {
+      "value": 180,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 180 days"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CFR"
+    }
+  }
+}

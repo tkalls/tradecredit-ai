@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "tax_id_missing",
+  "split": "tuning",
+  "application_id": "app-31-0986",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Pelurvixa Electrical Supplies Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

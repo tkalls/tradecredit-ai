@@ -4,10 +4,13 @@ version = "0.0.1"
 description = "Import-finance credit decisions: the LLM extracts, a deterministic scorecard decides, a human can override."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "anthropic>=2.14.0",
     "fastapi>=0.165.0",
+    "psycopg[binary]>=3.3.10",
     "pymupdf>=2.2",
     "python-multipart>=0.0.34",
+    "sqlalchemy>=2",
     "uvicorn>=0.54.0",
 ]
 
@@ -78,3 +81,8 @@ name = "domain is plain Python: no other layer, no framework, no SDK"
 type = "forbidden"
 source_modules = ["app.domain"]
 forbidden_modules = ["app.api", "app.services", "app.adapters", "app.workers", "fastapi", "sqlalchemy", "anthropic", "celery", "redis", "pymupdf"]
+
+# Migrations. `uv run alembic upgrade head` changes the database TC_DATABASE_URL names.
+[tool.alembic]
+script_location = "%(here)s/migrations"
+prepend_sys_path = ["."]

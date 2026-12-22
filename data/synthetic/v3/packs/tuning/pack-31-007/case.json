@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "planted_instruction",
+  "split": "tuning",
+  "application_id": "app-31-0644",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Gavuzvela Electrical Supplies Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

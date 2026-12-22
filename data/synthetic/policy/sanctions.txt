@@ -1,0 +1,13 @@
+# Invented names for tests. This is not a real sanctions list.
+# One supplier or country per line. Every country in backend/synthetic/sanctions.txt is here too.
+
+# Countries
+Qzarvia-9
+Zhevkor-6
+Kzolvia-1
+Pxemora-8
+
+# Suppliers
+Drovanqi Metals Export Co (synthetic)
+Xelquora Machinery Trading (synthetic)
+Pravzhen Industrial Supplies (synthetic)

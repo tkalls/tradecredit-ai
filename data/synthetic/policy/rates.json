@@ -1,0 +1,12 @@
+{
+  "note": "Fixed synthetic rates, rounded. Not market data.",
+  "date": "2026-12-01",
+  "units_per_usd": {
+    "USD": "1",
+    "TZS": "2500",
+    "KES": "130",
+    "EUR": "0.90",
+    "CNY": "7.00",
+    "MYR": "4.20"
+  }
+}

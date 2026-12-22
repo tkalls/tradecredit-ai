@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "usd_loan_on_tzs_account",
+  "split": "tuning",
+  "application_id": "app-31-0607",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Gosudrilo Auto Parts Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

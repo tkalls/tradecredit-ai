@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "clean",
+  "split": "tuning",
+  "application_id": "app-31-0671",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Tamarvixa Textile Imports Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}
