@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
 from app.domain.documents import ParsedDocument
-from app.domain.evidence import CURRENCY, MINUS, Verdict, printed_places
+from app.domain.evidence import CURRENCY, MINUS, Verdict, find_quotes, printed_places
 from app.domain.extraction import ExtractedApplication, MoneyField
 
 _NAME = (
@@ -32,6 +32,8 @@ _COLUMN = re.compile(
     re.IGNORECASE,
 )
 _MONTH_HEADING = re.compile(r"month|mwezi|period|date|tarehe", re.IGNORECASE)
+# What a model adds to a row's quote, though the page prints it only above the table.
+_ADDED = re.compile(rf"{_INFLOW.pattern}|\b(?:month|mwezi)\b|[:,|]+(?!\d)", re.IGNORECASE)
 _NOT_READ = MoneyField(amount=None, currency=None, confidence=0, evidence=None)
 
 
@@ -105,15 +107,45 @@ def with_every_month(
         return result
     by_name = {document.name: document for document in documents}
     count = 1 + max(row.position for row in rows)
-    given = [month for month in result.monthly_inflows if month.amount is not None]
+    months = [_quoted_as_printed(month, rows, by_name) for month in result.monthly_inflows]
+    given = [month for month in months if month.amount is not None]
     read_from = [_row_of(month, rows, by_name) for month in given]
     found = [source[0].position if source else -1 for source in read_from]
-    months = list(result.monthly_inflows)
     if -1 not in found and found == sorted(set(found)):
         placed = dict(zip(found, given, strict=True))
         months = [placed.get(position, _NOT_READ) for position in range(count)]
     months += [_NOT_READ] * (count - len(months))
     return result.model_copy(update={"monthly_inflows": months})
+
+
+def _quoted_as_printed(
+    month: MoneyField, rows: Sequence[MonthRow], documents: Mapping[str, ParsedDocument]
+) -> MoneyField:
+    """The month with its row's own words as the quote, if the model only added the headings.
+
+    "Month: Nov 2025, Credits: 21,400.00" is on no page: the headings are printed once, at the top.
+    Without them it has to be exactly one row's month and inflow. Anything else keeps its quote.
+    """
+    evidence = month.evidence
+    document = documents.get(evidence.document) if evidence else None
+    if evidence is None or document is None:
+        return month
+    if any(find_quotes(text, evidence.quote) for text in document.pages):
+        return month
+    claimed = _ADDED.sub(" ", evidence.quote).split()
+    printed = []
+    for row in rows:
+        if row.document == document.name and row.inflow:
+            text = document.pages[row.page - 1]
+            name = _ROW.match(text, row.start)
+            if name and claimed == (name["month"] + " " + text[slice(*row.inflow)]).split():
+                printed.append((row.page, " ".join(text[row.start : row.inflow[1]].split())))
+    if len(printed) != 1:
+        return month
+    page, quote = printed[0]
+    return month.model_copy(
+        update={"evidence": evidence.model_copy(update={"page": page, "quote": quote})}
+    )
 
 
 def row_at(rows: Sequence[MonthRow], document: str, page: int, at: int) -> MonthRow | None:

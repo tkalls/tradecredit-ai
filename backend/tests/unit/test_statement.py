@@ -88,6 +88,48 @@ def test_a_complete_answer_is_stored_as_the_model_gave_it() -> None:
     assert read(months, A_CELL_A_LINE).result.monthly_inflows == months
 
 
+@pytest.mark.parametrize("page", [A_CELL_A_LINE, A_ROW_A_LINE], ids=["cells", "rows"])
+@pytest.mark.parametrize(
+    "form", ["Month: {}, Credits: {}", "{} Credits {}", "{}: Credits: {}", "{} | {}"]
+)
+def test_a_row_quoted_with_its_headings_is_stored_as_the_page_prints_it(
+    page: str, form: str
+) -> None:
+    record = read([inflow(form.format(*row)) for row in ROWS], page)
+
+    assert verdicts(record) == [OK] * 4
+    quotes = [month.evidence and month.evidence.quote for month in record.result.monthly_inflows]
+    assert quotes == [f"{month} {credit}" for month, credit, *_ in ROWS]
+
+
+def test_a_row_with_the_inflow_further_along_is_quoted_up_to_it() -> None:
+    page = "Month Debits Credits\nNov 2025 4,100.00 5,100.00\nDec 2025 4,200.00 5,200.00"
+    record = read([inflow("Month: Nov 2025, Credits: 5,100.00"), inflow("5,200.00")], page)
+
+    assert verdicts(record) == [OK, OK]
+    evidence = record.result.monthly_inflows[0].evidence
+    assert evidence and evidence.quote == "Nov 2025 4,100.00 5,100.00"
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Month: Nov 2025, Credits: 5,900.00",
+        "Month: Nov 2025, Credits: 5,200.00",
+        "Month: Nov 2025, Debits: 4,100.00",
+        "Month: Nov 2025, Debits: 5,100.00",
+        "Month: Nov 2025, Credits (corrected): 5,100.00",
+    ],
+    ids=["no such amount", "another month's", "another column", "wrong heading", "added words"],
+)
+def test_headings_dont_excuse_a_quote_that_says_anything_else(quote: str) -> None:
+    record = read([inflow(quote), *map(inflow, CREDITS[1:])], A_CELL_A_LINE)
+
+    assert verdicts(record)[0] is Verdict.QUOTE_NOT_FOUND
+    kept = record.result.monthly_inflows[0].evidence
+    assert kept and kept.quote == quote, "a reviewer sees what the model said"
+
+
 def test_months_out_of_order_are_flagged_where_they_stand() -> None:
     order = (1, 0, 2, 3)
 
