@@ -10,6 +10,7 @@ import pytest
 
 from app.domain.facts import CreditFacts, Money, read_correction
 from synthetic.__main__ import main
+from synthetic.pdf_packs import SANCTIONED
 from synthetic.v3.book import (
     BOOK_SEED,
     BOOK_SIZE,
@@ -25,7 +26,9 @@ from synthetic.v3.book import (
     usd_on_tzs,
 )
 from synthetic.v3.dataset import book_files, write_book
+from synthetic.v3.demo import DECLINE, FUND, PLANTED, REFER
 from synthetic.v3.measure import auc, measure
+from synthetic.v3.names import SANCTIONED_SUPPLIERS
 
 COMMITTED = Path(__file__).resolve().parents[3] / "data" / "synthetic" / "v3" / "dataset.json"
 
@@ -99,6 +102,28 @@ def test_each_loan_hangs_together(book: list[Application]) -> None:
         assert Decimal("0.6") < banked / loan.revenue < Decimal("1.1"), "revenue drives inflows"
 
 
+def test_only_the_banks_list_reads_like_the_banks_list(book: list[Application]) -> None:
+    def fold(name: str) -> str:
+        return "".join(char for char in name.casefold() if char.isalnum())
+
+    assert sorted(SANCTIONED_SUPPLIERS) == [
+        "Drovanqi Metals Export Co (synthetic)",
+        "Pravzhen Industrial Supplies (synthetic)",
+        "Xelquora Machinery Trading (synthetic)",
+    ], "spelled as the credit policy spells them"
+    loans = [item.loan for item in (*book, *draw(HELD_OUT_SEED, 400))]
+    loans += [REFER, FUND, DECLINE, PLANTED]
+    for listed, used in (
+        (SANCTIONED_SUPPLIERS, {loan.facts.supplier_name for loan in loans}),
+        (SANCTIONED, {loan.facts.supplier_country for loan in loans}),
+    ):
+        assert set(listed) <= used, "every name on the list turns up"
+        folded = [fold(name) for name in listed]
+        for name in used - set(listed):
+            near = [entry for entry in folded if entry in fold(name) or fold(name) in entry]
+            assert near == [], f"{name} could be taken for a sanctioned one"
+
+
 def test_the_book_has_weak_companies_and_hard_stops_at_realistic_rates(
     book: list[Application],
 ) -> None:
@@ -107,8 +132,10 @@ def test_the_book_has_weak_companies_and_hard_stops_at_realistic_rates(
     for weak in ("debt cover below 1", "current ratio below 1", "trading under two years"):
         assert 0.05 <= rates[weak] <= 0.3, weak
     assert 0.02 <= rates["operating loss"] <= 0.06
-    for stop in ("no tax ID", "request above the invoice", "sanctioned supplier country"):
-        assert 0.01 <= rates[stop] <= 0.06, stop
+    for stop in ("no tax ID", "request above the invoice"):
+        assert 0.02 <= rates[stop] <= 0.06, stop
+    for stop in ("sanctioned supplier", "sanctioned supplier country"):
+        assert 0.005 <= rates[stop] <= 0.03, stop
 
 
 def test_no_single_fact_gives_the_outcome_away(book: list[Application]) -> None:

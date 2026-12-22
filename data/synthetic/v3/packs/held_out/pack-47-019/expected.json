@@ -32,18 +32,18 @@
       "quote": "Tovenne (synthetic)"
     },
     "invoice_total": {
-      "amount": "99600000.00",
+      "amount": "95800000.00",
       "currency": "TZS",
       "document": "proforma_invoice.pdf",
       "page": 1,
-      "quote": "TZS 99,600,000.00"
+      "quote": "TZS 95,800,000.00"
     },
     "requested_amount": {
-      "amount": "84700000.00",
+      "amount": "81400000.00",
       "currency": "TZS",
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "Amount requested: TZS 84,700,000.00"
+      "quote": "Amount requested: TZS 81,400,000.00"
     },
     "registration_date": {
       "value": "2021-07-23",
@@ -53,124 +53,124 @@
     },
     "monthly_inflows": [
       {
-        "amount": "129142303.00",
+        "amount": "124175291.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "129,142,303.00"
+        "quote": "124,175,291.00"
       },
       {
-        "amount": "125760331.00",
+        "amount": "120923395.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "125,760,331.00"
+        "quote": "120,923,395.00"
       },
       {
-        "amount": "148851416.00",
+        "amount": "143126362.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "148,851,416.00"
+        "quote": "143,126,362.00"
       },
       {
-        "amount": "146554530.00",
+        "amount": "140917817.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "146,554,530.00"
+        "quote": "140,917,817.00"
       },
       {
-        "amount": "137769971.00",
+        "amount": "132471126.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "137,769,971.00"
+        "quote": "132,471,126.00"
       },
       {
-        "amount": "136762075.00",
+        "amount": "131501995.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "136,762,075.00"
+        "quote": "131,501,995.00"
       },
       {
-        "amount": "115713968.00",
+        "amount": "111263431.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "115,713,968.00"
+        "quote": "111,263,431.00"
       },
       {
-        "amount": "114052798.00",
+        "amount": "109666152.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "114,052,798.00"
+        "quote": "109,666,152.00"
       },
       {
-        "amount": "100766444.00",
+        "amount": "96890812.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "100,766,444.00"
+        "quote": "96,890,812.00"
       },
       {
-        "amount": "88435033.00",
+        "amount": "85033685.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "88,435,033.00"
+        "quote": "85,033,685.00"
       },
       {
-        "amount": "98557721.00",
+        "amount": "94767039.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "98,557,721.00"
+        "quote": "94,767,039.00"
       },
       {
-        "amount": "105830670.00",
+        "amount": "101760260.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "105,830,670.00"
+        "quote": "101,760,260.00"
       }
     ],
     "operating_income": {
-      "amount": "138220000.00",
+      "amount": "132910000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Operating income: TZS 138,220,000.00"
+      "quote": "Operating income: TZS 132,910,000.00"
     },
     "annual_debt_service": {
-      "amount": "136350000.00",
+      "amount": "131100000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Annual debt service: TZS 136,350,000.00"
+      "quote": "Annual debt service: TZS 131,100,000.00"
     },
     "current_assets": {
-      "amount": "634750000.00",
+      "amount": "610340000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current assets: TZS 634,750,000.00"
+      "quote": "Current assets: TZS 610,340,000.00"
     },
     "current_liabilities": {
-      "amount": "468230000.00",
+      "amount": "450220000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current liabilities: TZS 468,230,000.00"
+      "quote": "Current liabilities: TZS 450,220,000.00"
     },
     "cash_margin": {
-      "amount": "21175000.00",
+      "amount": "20350000.00",
       "currency": "TZS",
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "Cash margin deposited: TZS 21,175,000.00"
+      "quote": "Cash margin deposited: TZS 20,350,000.00"
     },
     "facility_type": {
       "value": "Import loan",

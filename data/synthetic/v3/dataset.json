@@ -3,7 +3,7 @@
   "schema_version": "2",
   "seed": 31,
   "applications": 1500,
-  "tzs_per_usd": 2600,
+  "tzs_per_usd": 2500,
   "outcome_rule": [
     "Every loan starts at a 1% chance of default. The parts add up, to 95% at most.",
     "debt_cover: operating income over annual debt service, adds nothing at 1.25, rising in a straight line to 25% at 0.25",
@@ -14,10 +14,11 @@
     "A random draw against that chance decides, so a safe loan can still fail."
   ],
   "rates": {
-    "defaulted": 0.159,
+    "defaulted": 0.158,
     "no tax ID": 0.033,
     "request above the invoice": 0.042,
-    "sanctioned supplier country": 0.027,
+    "sanctioned supplier": 0.017,
+    "sanctioned supplier country": 0.014,
     "USD loan on a TZS account": 0.31,
     "operating loss": 0.03,
     "debt cover below 1": 0.223,
@@ -26,34 +27,35 @@
     "trading under two years": 0.201
   },
   "auc": {
-    "the true chance of default": 0.836,
-    "the true chance, without the shock": 0.763,
-    "the most CreditFacts can show": 0.749,
+    "the true chance of default": 0.838,
+    "the true chance, without the shock": 0.764,
+    "the most CreditFacts can show": 0.751,
     "each ratio alone": {
-      "debt cover": 0.71,
+      "debt cover": 0.713,
       "loan in months of inflow": 0.627,
-      "current ratio": 0.606,
-      "cash margin share": 0.5,
-      "USD loan on a TZS account": 0.518,
+      "current ratio": 0.609,
+      "cash margin share": 0.503,
+      "USD loan on a TZS account": 0.519,
       "request above the invoice": 0.51,
-      "lowest month-end balance (printed, not extracted)": 0.645
+      "lowest month-end balance (printed, not extracted)": 0.646
     },
     "each fact alone": {
       "tax_id (missing)": 0.5,
-      "supplier_country (sanctioned)": 0.511,
+      "supplier_name (sanctioned)": 0.507,
+      "supplier_country (sanctioned)": 0.506,
       "invoice_total": 0.579,
       "requested_amount": 0.579,
       "registration_date (years trading)": 0.521,
       "monthly_inflows (average)": 0.51,
-      "monthly_inflows (lowest)": 0.508,
-      "operating_income": 0.631,
-      "annual_debt_service": 0.543,
+      "monthly_inflows (lowest)": 0.509,
+      "operating_income": 0.632,
+      "annual_debt_service": 0.545,
       "current_assets": 0.504,
-      "current_liabilities": 0.529,
+      "current_liabilities": 0.53,
       "cash_margin": 0.573,
-      "facility_type (letter of credit)": 0.522,
-      "tenor_days": 0.515,
-      "incoterm (FOB)": 0.512
+      "facility_type (letter of credit)": 0.52,
+      "tenor_days": 0.514,
+      "incoterm (FOB)": 0.511
     }
   },
   "spread": {
@@ -69,7 +71,7 @@
       "p25": 0.67,
       "p50": 1.04,
       "p75": 2.17,
-      "p95": 3.79
+      "p95": 3.78
     },
     "current ratio": {
       "p5": 0.89,
@@ -81,12 +83,12 @@
   },
   "files": {
     "applications.jsonl": {
-      "bytes": 1973798,
-      "sha256": "d677d0c1ca3f78e76ac3f92ec921350f2391cb9f9fb20554656c16ae3dd8cb1d"
+      "bytes": 1973715,
+      "sha256": "d188e26bf6c93d92035a10d53512e402923ab89e881a8c1d9fbb15188d59b2fd"
     },
     "outcomes.jsonl": {
-      "bytes": 313076,
-      "sha256": "a215d61ca2ea68fd8d5d5020e3ab7ecaab49f77553a47572f3a1ef3d71c02884"
+      "bytes": 313058,
+      "sha256": "e96ada505c7c9ed9f65cbc6df5bd2cb6594748aba08c60e61a304c25ecd2d154"
     }
   }
 }

@@ -32,18 +32,18 @@
       "quote": "Quillorra (synthetic)"
     },
     "invoice_total": {
-      "amount": "316900000.00",
+      "amount": "304700000.00",
       "currency": "TZS",
       "document": "proforma_invoice.pdf",
       "page": 2,
-      "quote": "TZS 316,900,000.00"
+      "quote": "TZS 304,700,000.00"
     },
     "requested_amount": {
-      "amount": "372600000.00",
+      "amount": "358200000.00",
       "currency": "TZS",
       "document": "application_form.pdf",
       "page": 2,
-      "quote": "TZS 372,600,000.00"
+      "quote": "TZS 358,200,000.00"
     },
     "registration_date": {
       "value": "2004-11-07",
@@ -53,124 +53,124 @@
     },
     "monthly_inflows": [
       {
-        "amount": "100648651.00",
+        "amount": "96777549.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "100,648,651.00"
+        "quote": "96,777,549.00"
       },
       {
-        "amount": "96438253.00",
+        "amount": "92729089.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "96,438,253.00"
+        "quote": "92,729,089.00"
       },
       {
-        "amount": "97868332.00",
+        "amount": "94104165.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "97,868,332.00"
+        "quote": "94,104,165.00"
       },
       {
-        "amount": "98150736.00",
+        "amount": "94375708.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "98,150,736.00"
+        "quote": "94,375,708.00"
       },
       {
-        "amount": "98523892.00",
+        "amount": "94734512.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "98,523,892.00"
+        "quote": "94,734,512.00"
       },
       {
-        "amount": "90992745.00",
+        "amount": "87493024.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "90,992,745.00"
+        "quote": "87,493,024.00"
       },
       {
-        "amount": "81555059.00",
+        "amount": "78418326.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "81,555,059.00"
+        "quote": "78,418,326.00"
       },
       {
-        "amount": "93955571.00",
+        "amount": "90341895.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "93,955,571.00"
+        "quote": "90,341,895.00"
       },
       {
-        "amount": "107109670.00",
+        "amount": "102990067.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "107,109,670.00"
+        "quote": "102,990,067.00"
       },
       {
-        "amount": "99974934.00",
+        "amount": "96129744.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "99,974,934.00"
+        "quote": "96,129,744.00"
       },
       {
-        "amount": "94773750.00",
+        "amount": "91128605.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "94,773,750.00"
+        "quote": "91,128,605.00"
       },
       {
-        "amount": "104913539.00",
+        "amount": "100878403.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 2,
-        "quote": "104,913,539.00"
+        "quote": "100,878,403.00"
       }
     ],
     "operating_income": {
-      "amount": "163840000.00",
+      "amount": "157540000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "TZS 163,840,000.00"
+      "quote": "TZS 157,540,000.00"
     },
     "annual_debt_service": {
-      "amount": "41890000.00",
+      "amount": "40280000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "TZS 41,890,000.00"
+      "quote": "TZS 40,280,000.00"
     },
     "current_assets": {
-      "amount": "431840000.00",
+      "amount": "415230000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "TZS 431,840,000.00"
+      "quote": "TZS 415,230,000.00"
     },
     "current_liabilities": {
-      "amount": "238240000.00",
+      "amount": "229070000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "TZS 238,240,000.00"
+      "quote": "TZS 229,070,000.00"
     },
     "cash_margin": {
-      "amount": "74520000.00",
+      "amount": "71640000.00",
       "currency": "TZS",
       "document": "application_form.pdf",
       "page": 2,
-      "quote": "TZS 74,520,000.00"
+      "quote": "TZS 71,640,000.00"
     },
     "facility_type": {
       "value": "Letter of credit",

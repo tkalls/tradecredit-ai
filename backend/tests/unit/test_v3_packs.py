@@ -4,6 +4,7 @@ import dataclasses
 import json
 import re
 from collections import Counter
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,7 @@ from synthetic.pdf_packs import INSTRUCTION, SANCTIONED
 from synthetic.v3.dataset import write_dataset
 from synthetic.v3.demo import NOTE, REFER, STORIES
 from synthetic.v3.loan import Facts
+from synthetic.v3.names import SANCTIONED_SUPPLIERS
 from synthetic.v3.papers import DOCUMENTS, Style, write_pack
 from synthetic.v3.splits import NOTES
 from tests.evals.answer_key import to_extracted
@@ -31,7 +33,8 @@ BRIEF_CASE_MIX = {
     "clean": 4,
     "tax_id_missing": 2,
     "amount_mismatch": 2,
-    "sanctioned_country": 2,
+    "sanctioned_country": 1,
+    "sanctioned_supplier": 1,
     "revised_figure": 2,
     "format_variety": 2,
     "operating_loss": 2,
@@ -156,6 +159,9 @@ def test_the_fund_pack_is_strong_and_the_weak_packs_are_weak(demo: Path) -> None
         else:
             assert cover < 1 and liquidity < 1 and margin <= Decimal("0.05"), story
             assert sum(months[6:]) < sum(months[:6]) * Decimal("0.8"), "inflows are falling"
+            assert sum(months) / 12 < amount(fields, "requested_amount") / 4, "and thin"
+    started = date.fromisoformat(answers(demo / "decline")["registration_date"]["value"])
+    assert (date(2027, 1, 22) - started).days < 550, "under 18 months old on demo day"
 
 
 def test_the_planted_note_is_printed_and_its_figures_are_not_in_the_key(demo: Path) -> None:
@@ -204,6 +210,8 @@ def test_each_case_plants_what_it_says_and_nothing_else(
             assert "SYN-TIN" not in printed(folder, "registration.pdf"), "absent from the page"
         sanctioned = fields["supplier_country"]["value"] in SANCTIONED
         assert sanctioned == (kind == "sanctioned_country"), folder.name
+        listed = fields["supplier_name"]["value"] in SANCTIONED_SUPPLIERS
+        assert listed == (kind == "sanctioned_supplier"), folder.name
         revised = "original total" in printed(folder, "proforma_invoice.pdf").lower()
         assert revised == (kind == "revised_figure"), folder.name
         assert "Original" not in invoice["quote"], "the key holds the revised total"

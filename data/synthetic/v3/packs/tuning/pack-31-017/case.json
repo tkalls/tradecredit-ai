@@ -2,7 +2,7 @@
   "seed": 31,
   "case": "sanctioned_country",
   "split": "tuning",
-  "application_id": "app-31-0831",
+  "application_id": "app-31-1144",
   "layouts": {
     "application_form.pdf": "grid",
     "proforma_invoice.pdf": "grid",
@@ -11,7 +11,7 @@
     "registration.pdf": "ledger"
   },
   "names": {
-    "applicant": "Yoradrilo Medical Supplies Ltd (synthetic)",
-    "bank": "Taluvrek Trade Bank (synthetic)"
+    "applicant": "Ulbugruma Auto Parts Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
   }
 }

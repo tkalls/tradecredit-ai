@@ -2,28 +2,28 @@
   "schema_version": "2",
   "fields": {
     "applicant_name": {
-      "value": "Yoradrilo Medical Supplies Ltd (synthetic)",
+      "value": "Ulbugruma Auto Parts Ltd (synthetic)",
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "Yoradrilo Medical Supplies Ltd (synthetic)"
+      "quote": "Ulbugruma Auto Parts Ltd (synthetic)"
     },
     "tax_id": {
-      "value": "SYN-TIN-985-230-Q",
+      "value": "SYN-TIN-978-930-Q",
       "document": "registration.pdf",
       "page": 1,
-      "quote": "Taxpayer ID (TIN): SYN-TIN-985-230-Q"
+      "quote": "Taxpayer ID (TIN): SYN-TIN-978-930-Q"
     },
     "registration_number": {
-      "value": "SYN-REG-20689-Z",
+      "value": "SYN-REG-69336-Z",
       "document": "registration.pdf",
       "page": 1,
-      "quote": "Registration number: SYN-REG-20689-Z"
+      "quote": "Registration number: SYN-REG-69336-Z"
     },
     "supplier_name": {
-      "value": "Lindodrask Clinic Goods Export Co (synthetic)",
+      "value": "Lindovrik Motor Spares Export Co (synthetic)",
       "document": "proforma_invoice.pdf",
       "page": 1,
-      "quote": "Lindodrask Clinic Goods Export Co (synthetic)"
+      "quote": "Lindovrik Motor Spares Export Co (synthetic)"
     },
     "supplier_country": {
       "value": "Pxemora-8",
@@ -32,145 +32,145 @@
       "quote": "Pxemora-8"
     },
     "invoice_total": {
-      "amount": "156900000.00",
-      "currency": "TZS",
+      "amount": "152400.00",
+      "currency": "USD",
       "document": "proforma_invoice.pdf",
       "page": 1,
-      "quote": "TZS 156,900,000.00"
+      "quote": "USD 152,400.00"
     },
     "requested_amount": {
-      "amount": "156900000.00",
-      "currency": "TZS",
+      "amount": "152400.00",
+      "currency": "USD",
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "TZS 156,900,000.00"
+      "quote": "USD 152,400.00"
     },
     "registration_date": {
-      "value": "2023-06-12",
+      "value": "2003-10-05",
       "document": "registration.pdf",
       "page": 1,
-      "quote": "Date of incorporation: 12/06/2023"
+      "quote": "Date of incorporation: 05/10/2003"
     },
     "monthly_inflows": [
       {
-        "amount": "44840264.00",
-        "currency": "TZS",
+        "amount": "48650.04",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "44,840,264.00"
+        "quote": "48,650.04"
       },
       {
-        "amount": "42473855.00",
-        "currency": "TZS",
+        "amount": "52071.43",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "42,473,855.00"
+        "quote": "52,071.43"
       },
       {
-        "amount": "40573725.00",
-        "currency": "TZS",
+        "amount": "45139.60",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "40,573,725.00"
+        "quote": "45,139.60"
       },
       {
-        "amount": "50419280.00",
-        "currency": "TZS",
+        "amount": "47802.34",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "50,419,280.00"
+        "quote": "47,802.34"
       },
       {
-        "amount": "43397141.00",
-        "currency": "TZS",
+        "amount": "50239.47",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "43,397,141.00"
+        "quote": "50,239.47"
       },
       {
-        "amount": "47402829.00",
-        "currency": "TZS",
+        "amount": "49879.51",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "47,402,829.00"
+        "quote": "49,879.51"
       },
       {
-        "amount": "42522313.00",
-        "currency": "TZS",
+        "amount": "46758.63",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "42,522,313.00"
+        "quote": "46,758.63"
       },
       {
-        "amount": "25436445.00",
-        "currency": "TZS",
+        "amount": "48850.77",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "25,436,445.00"
+        "quote": "48,850.77"
       },
       {
-        "amount": "41574400.00",
-        "currency": "TZS",
+        "amount": "44790.35",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "41,574,400.00"
+        "quote": "44,790.35"
       },
       {
-        "amount": "41152725.00",
-        "currency": "TZS",
+        "amount": "48045.62",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "41,152,725.00"
+        "quote": "48,045.62"
       },
       {
-        "amount": "33562084.00",
-        "currency": "TZS",
+        "amount": "50210.23",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "33,562,084.00"
+        "quote": "50,210.23"
       },
       {
-        "amount": "37704783.00",
-        "currency": "TZS",
+        "amount": "52829.10",
+        "currency": "USD",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "37,704,783.00"
+        "quote": "52,829.10"
       }
     ],
     "operating_income": {
-      "amount": "96510000.00",
-      "currency": "TZS",
+      "amount": "87160.00",
+      "currency": "USD",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Operating income: TZS 96,510,000.00"
+      "quote": "Operating income: USD 87,160.00"
     },
     "annual_debt_service": {
-      "amount": "30330000.00",
-      "currency": "TZS",
+      "amount": "42030.00",
+      "currency": "USD",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Annual debt service: TZS 30,330,000.00"
+      "quote": "Annual debt service: USD 42,030.00"
     },
     "current_assets": {
-      "amount": "262090000.00",
-      "currency": "TZS",
+      "amount": "126880.00",
+      "currency": "USD",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current assets: TZS 262,090,000.00"
+      "quote": "Current assets: USD 126,880.00"
     },
     "current_liabilities": {
-      "amount": "159360000.00",
-      "currency": "TZS",
+      "amount": "117590.00",
+      "currency": "USD",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current liabilities: TZS 159,360,000.00"
+      "quote": "Current liabilities: USD 117,590.00"
     },
     "cash_margin": {
-      "amount": "31380000.00",
-      "currency": "TZS",
+      "amount": "7620.00",
+      "currency": "USD",
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "TZS 31,380,000.00"
+      "quote": "USD 7,620.00"
     },
     "facility_type": {
       "value": "Import loan",
@@ -179,16 +179,16 @@
       "quote": "Import loan"
     },
     "tenor_days": {
-      "value": 180,
+      "value": 30,
       "document": "application_form.pdf",
       "page": 1,
-      "quote": "180 days"
+      "quote": "30 days"
     },
     "incoterm": {
-      "value": "CFR",
+      "value": "CIF",
       "document": "proforma_invoice.pdf",
       "page": 1,
-      "quote": "CFR"
+      "quote": "CIF"
     }
   }
 }
