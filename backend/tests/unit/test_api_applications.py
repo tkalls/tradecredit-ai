@@ -3,10 +3,10 @@
 from fastapi.testclient import TestClient
 
 from app.adapters.memory import InMemoryFileStorage, InMemoryJobQueue, InMemoryUnitOfWork
-from app.api.applications import create_app
 from app.domain.application import Application, ApplicationState
 from app.domain.documents import MAX_FILE_BYTES
 from app.main import app
+from tests.unit.desk import Desk
 
 ONE_FILE = [("files", ("invoice.pdf", b"%PDF-1.7 synthetic", "application/pdf"))]
 
@@ -25,14 +25,14 @@ class NamesAtEnqueue(InMemoryJobQueue):
 
 
 def kitchen() -> tuple[InMemoryUnitOfWork, InMemoryJobQueue, InMemoryFileStorage, TestClient]:
-    uow, queue, storage = InMemoryUnitOfWork(), InMemoryJobQueue(), InMemoryFileStorage()
-    return uow, queue, storage, TestClient(create_app(uow, queue, storage))
+    desk = Desk()
+    return desk.uow, desk.queue, desk.storage, desk.client()
 
 
 def test_post_with_files_stores_them_before_queueing() -> None:
-    uow, storage = InMemoryUnitOfWork(), InMemoryFileStorage()
+    storage = InMemoryFileStorage()
     queue = NamesAtEnqueue(storage)
-    client = TestClient(create_app(uow, queue, storage))
+    client = Desk(queue=queue, storage=storage).client()
     files = ONE_FILE + [("files", ("notes.txt", b"synthetic", "text/plain"))]
 
     response = client.post("/applications", files=files)
