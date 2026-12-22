@@ -12,6 +12,7 @@ import { ActingAs, SyntheticMark, Wordmark } from "./Bar";
 import { History } from "./History";
 import { Mark } from "./Mark";
 import { Name } from "./Name";
+import { CheckForm, DecisionForm } from "./Officer";
 import { Progress } from "./Progress";
 import { Stage } from "./Stage";
 import { Trouble } from "./Trouble";
@@ -21,8 +22,15 @@ import { Alerts, Why } from "./Why";
 export function Application({ id }: { id: string }) {
   const { data: detail, trouble } = useApplication(id);
   const [picked, setPicked] = useState<Opened | null>(null);
+  const [stale, setStale] = useState(false);
   const answer = useRef<HTMLHeadingElement>(null);
   const opened = detail && (picked ?? firstToOpen(detail));
+
+  function done(result: "saved" | "stale") {
+    setStale(result === "stale");
+    setPicked(null);
+    answer.current?.focus(); // the form they pressed is gone, so the keyboard goes to the news
+  }
 
   return (
     <main className="desk flex min-h-dvh flex-col lg:grid lg:h-dvh lg:grid-cols-[minmax(0,56fr)_minmax(0,44fr)] lg:grid-rows-1">
@@ -65,14 +73,28 @@ export function Application({ id }: { id: string }) {
           {!detail && !trouble && <p role="status">Loading the application</p>}
           {detail && opened && (
             <>
+              {stale && (
+                <div className="mb-5">
+                  <Trouble>
+                    Someone else changed this application first, so nothing you sent was saved. This
+                    is how it stands now.
+                  </Trouble>
+                </div>
+              )}
               <Answer detail={detail} heading={answer} />
               {groupOf(detail.state) === "working" && <Progress state={detail.state} />}
               {detail.state === "NEEDS_REVIEW_EXTRACTION" && (
                 <>
                   <Alerts detail={detail} opened={opened} onOpen={setPicked} />
+                  <CheckForm key={detail.version} detail={detail} onOpen={setPicked} onDone={done} />
                 </>
               )}
               <Why detail={detail} opened={opened} onOpen={setPicked} />
+              {detail.state === "NEEDS_REVIEW_DECISION" && (
+                <div className="mt-8 border-t border-rule pt-6">
+                  <DecisionForm key={detail.version} detail={detail} onOpen={setPicked} onDone={done} />
+                </div>
+              )}
               {detail.decision?.memo && (
                 <section aria-labelledby="memo" className="mt-8">
                   <h2 id="memo" className="mb-1 font-semibold">
