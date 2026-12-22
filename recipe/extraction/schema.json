@@ -111,6 +111,22 @@
     "MoneyField": {
       "additionalProperties": false,
       "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "amount": {
           "anyOf": [
             {
@@ -125,12 +141,6 @@
           ],
           "title": "Amount"
         },
-        "confidence": {
-          "maximum": 1,
-          "minimum": 0,
-          "title": "Confidence",
-          "type": "number"
-        },
         "currency": {
           "anyOf": [
             {
@@ -143,16 +153,6 @@
           ],
           "default": null,
           "title": "Currency"
-        },
-        "evidence": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Evidence"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "required": [
@@ -206,26 +206,26 @@
   "additionalProperties": false,
   "description": "What the scorecard will read. Raw facts only; code computes every ratio.",
   "properties": {
-    "annual_debt_service": {
-      "$ref": "#/$defs/MoneyField"
-    },
-    "cash_margin": {
-      "$ref": "#/$defs/MoneyField"
-    },
-    "current_assets": {
-      "$ref": "#/$defs/MoneyField"
-    },
-    "current_liabilities": {
-      "$ref": "#/$defs/MoneyField"
-    },
-    "facility_type": {
+    "tax_id": {
       "$ref": "#/$defs/TextField"
     },
-    "incoterm": {
+    "registration_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "supplier_name": {
+      "$ref": "#/$defs/TextField"
+    },
+    "supplier_country": {
       "$ref": "#/$defs/TextField"
     },
     "invoice_total": {
       "$ref": "#/$defs/MoneyField"
+    },
+    "requested_amount": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "registration_date": {
+      "$ref": "#/$defs/DateField"
     },
     "monthly_inflows": {
       "items": {
@@ -237,26 +237,26 @@
     "operating_income": {
       "$ref": "#/$defs/MoneyField"
     },
-    "registration_date": {
-      "$ref": "#/$defs/DateField"
-    },
-    "registration_number": {
-      "$ref": "#/$defs/TextField"
-    },
-    "requested_amount": {
+    "annual_debt_service": {
       "$ref": "#/$defs/MoneyField"
     },
-    "supplier_country": {
-      "$ref": "#/$defs/TextField"
+    "current_assets": {
+      "$ref": "#/$defs/MoneyField"
     },
-    "supplier_name": {
-      "$ref": "#/$defs/TextField"
+    "current_liabilities": {
+      "$ref": "#/$defs/MoneyField"
     },
-    "tax_id": {
+    "cash_margin": {
+      "$ref": "#/$defs/MoneyField"
+    },
+    "facility_type": {
       "$ref": "#/$defs/TextField"
     },
     "tenor_days": {
       "$ref": "#/$defs/IntField"
+    },
+    "incoterm": {
+      "$ref": "#/$defs/TextField"
     }
   },
   "required": [

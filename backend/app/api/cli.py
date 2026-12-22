@@ -44,7 +44,7 @@ RENDER_EXAMPLE = (
 
 
 def _json(value: object) -> str:
-    return json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
 
 
 def recipe_files() -> dict[str, str]:
