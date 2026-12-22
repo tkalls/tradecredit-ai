@@ -18,12 +18,10 @@ from app.domain.evidence import (
     AnyField,
     FieldCheck,
     Verdict,
-    find_quotes,
-    find_value,
-    locate,
-    value_text,
+    printed_places,
 )
 from app.domain.extraction import MoneyField
+from app.domain.statement import MonthRow, check_month, month_rows, row_at
 
 # What documents print beside each field, in English and Swahili.
 _LABELS = {
@@ -109,6 +107,7 @@ _VALUE_NEXT = {  # a name, a country or a facility type can be any words: _WORDS
 # drop this once the perfect answers built from them fill it in.
 _NEVER_MISSED = "applicant_name"
 
+_MONTH = re.compile(r"monthly_inflows\[(\d+)\]")
 _DOLLARS = frozenset({"USD", "CAD", "AUD", "NZD", "SGD", "HKD"})
 _CODES_OF = {
     "US$": {"USD"}, "$": _DOLLARS, "€": {"EUR"}, "£": {"GBP"},
@@ -129,50 +128,42 @@ def crosscheck(
     """The same checks, with a pass turned into a flag wherever the page says otherwise."""
     by_name = {document.name: document for document in documents}
     missable = _stated_fields(documents) - {_NEVER_MISSED}
+    rows = month_rows(documents)
     second_look = []
     for (name, field), check in zip(fields, checks, strict=True):
         verdict = check.verdict
         if verdict is Verdict.ABSENT and name in missable:
             verdict = Verdict.MISSED
         elif verdict is Verdict.OK and field.evidence is not None:
-            verdict = _reread(name, field, by_name.get(field.evidence.document))
+            verdict = _reread(name, field, by_name.get(field.evidence.document), rows)
+        month = _MONTH.fullmatch(name) if rows and verdict in (Verdict.OK, Verdict.ABSENT) else None
+        if month and isinstance(field, MoneyField):
+            verdict = check_month(int(month[1]), field, rows, by_name)
         second_look.append(replace(check, verdict=verdict))
     return tuple(second_look)
 
 
-def _reread(name: str, field: AnyField, document: ParsedDocument | None) -> Verdict:
+def _reread(
+    name: str, field: AnyField, document: ParsedDocument | None, rows: Sequence[MonthRow]
+) -> Verdict:
     """What the words around a value say about it: OK, or why it isn't this field's value."""
     if document is None:
         return Verdict.OK
-    places = _places(field, document)
-    labels = {label for text, start, _ in places if (label := _label_of(text, start)) is not None}
-    if labels and name not in labels:
+    places = printed_places(field, document)
+    labels = set()
+    for page, start, _ in places:
+        label = _label_of(document.pages[page - 1], start)
+        if label is None and row_at(rows, document.name, page, start):
+            label = "monthly_inflows"
+        if label is not None:
+            labels.add(label)
+    if labels and name.partition("[")[0] not in labels:
         return Verdict.WRONG_LABEL
     if isinstance(field, MoneyField):
-        printed = [_currencies_at(text, start, end, document) for text, start, end in places]
+        printed = [_currencies_at(document, *place) for place in places]
         if printed and all(codes and field.currency not in codes for codes in printed):
             return Verdict.WRONG_CURRENCY
     return Verdict.OK
-
-
-def _places(field: AnyField, document: ParsedDocument) -> list[tuple[str, int, int]]:
-    """Each place on the quoted page that prints the value: the page's text, start and end.
-
-    A name can be printed twice, in the letterhead and after "Supplier:". It's one fact, so every
-    place its quote fits counts.
-    """
-    value = value_text(field)
-    if value is None or field.evidence is None:
-        return []
-    found = locate(document.pages, field.evidence.page, field.evidence.quote)
-    if isinstance(found, Verdict):
-        return []
-    text = document.pages[found[0] - 1]
-    return [
-        (text, *place)
-        for span in find_quotes(text, field.evidence.quote)
-        for place in find_value(value, text, span)
-    ]
 
 
 def _labels_in(line: str) -> Iterator[tuple[int, str]]:
@@ -215,8 +206,9 @@ def _label_of(text: str, start: int) -> str | None:
     return field
 
 
-def _currencies_at(text: str, start: int, end: int, document: ParsedDocument) -> frozenset[str]:
+def _currencies_at(document: ParsedDocument, page: int, start: int, end: int) -> frozenset[str]:
     """The currency printed for an amount: beside it, else in its heading, else the document's."""
+    text = document.pages[page - 1]
     before = _CURRENCY_BEFORE.search(text[max(0, start - 20) : start])
     if beside := before or _CURRENCY_AFTER.match(text, end):
         return _codes([beside[1]])

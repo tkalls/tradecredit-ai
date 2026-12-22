@@ -32,6 +32,7 @@ class Verdict(StrEnum):
     WRONG_LABEL = "WRONG_LABEL"
     WRONG_CURRENCY = "WRONG_CURRENCY"
     MISSED = "MISSED"
+    MISSING_MONTH = "MISSING_MONTH"
     STITCHED = "STITCHED"
     SHARED_QUOTE = "SHARED_QUOTE"
     AMBIGUOUS_QUOTE = "AMBIGUOUS_QUOTE"
@@ -241,6 +242,27 @@ def find_value(value: str, text: str, span: tuple[int, int]) -> list[tuple[int, 
         for spelling in _date_spellings(value)
         for match in _whole_words(spelling).finditer(text)
         if start <= match.start() and match.end() <= end
+    ]
+
+
+def printed_places(field: AnyField, document: ParsedDocument) -> list[tuple[int, int, int]]:
+    """Each place on the quoted page that prints the value: the page, the start and the end.
+
+    A name can be printed twice, in the letterhead and after "Supplier:". It's one fact, so every
+    place its quote fits counts.
+    """
+    value = value_text(field)
+    if value is None or field.evidence is None:
+        return []
+    found = locate(document.pages, field.evidence.page, field.evidence.quote)
+    if isinstance(found, Verdict):
+        return []
+    page, _ = found
+    text = document.pages[page - 1]
+    return [
+        (page, *place)
+        for span in find_quotes(text, field.evidence.quote)
+        for place in find_value(value, text, span)
     ]
 
 

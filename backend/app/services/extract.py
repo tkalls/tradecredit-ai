@@ -26,6 +26,7 @@ from app.domain.extraction import (
     ExtractedApplication,
 )
 from app.domain.ports import ExtractionRecord, ExtractionStore, LLMProvider, ParsedStore
+from app.domain.statement import with_every_month
 from app.services.pipeline import Route, Step
 
 # A constant, so the prompt-cache prefix stays the same from call to call.
@@ -80,7 +81,8 @@ def extract_application(
     """One LLM call to fill the schema, two checks on every field, a scan of the pages."""
     answer = llm.extract(documents, ExtractedApplication, INSTRUCTIONS)
     by_name = {document.name: document for document in documents}
-    fields = list(_fields(answer.value))
+    result = with_every_month(answer.value, documents)
+    fields = list(_fields(result))
     checks = flag_shared_quotes(
         [check(name, value_text(field), field.evidence, by_name) for name, field in fields],
         [field.evidence for _, field in fields],
@@ -88,7 +90,7 @@ def extract_application(
     checks = crosscheck(fields, checks, documents) + flag_addressed_text(documents)
     parser = ",".join(sorted({document.parser for document in documents}))
     recipe = fingerprint(answer.usage.model, answer.usage.effort, parser, INSTRUCTIONS)
-    return ExtractionRecord(app_id, answer.value, checks, answer.usage, recipe)
+    return ExtractionRecord(app_id, result, checks, answer.usage, recipe)
 
 
 def extract_step(

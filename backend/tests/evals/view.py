@@ -70,6 +70,7 @@ VERDICTS = {
     Verdict.WRONG_LABEL: ("⇆", "The page prints this under a different name"),
     Verdict.WRONG_CURRENCY: ("¤", "The page prints a different currency"),
     Verdict.MISSED: ("○", "Left blank, but the documents do say"),
+    Verdict.MISSING_MONTH: ("◌", "The statement prints this month, but it wasn't read"),
     Verdict.STITCHED: ("⋯", "Joins two separate places"),
     Verdict.SHARED_QUOTE: ("⇄", "This same line is also used for {others}: "
                                 "a person must decide which it answers"),
