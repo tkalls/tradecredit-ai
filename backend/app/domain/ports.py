@@ -12,9 +12,11 @@ from typing import Protocol, Self
 from pydantic import BaseModel
 
 from app.domain.application import Application
+from app.domain.decision import Correction, Decision, Override
 from app.domain.documents import ParsedDocument, StoredFile
 from app.domain.evidence import FieldCheck
 from app.domain.extraction import ExtractedApplication
+from app.domain.score import ScoreResult
 
 
 class ApplicationNotFound(Exception):
@@ -47,16 +49,44 @@ class ApplicationRepository(Protocol):
         """
         ...
 
+    def list_recent(self, limit: int) -> list[Application]:
+        """Up to `limit` applications, the last one added first."""
+        ...
+
+
+class AlreadyOverridden(Exception):
+    """An officer's call is already on record for this application."""
+
+
+class ReviewRepository(Protocol):
+    """What people added to an application. Append-only, and saved in the same unit of work as
+    the move it causes, so a correction and its audit line land together or not at all."""
+
+    def add_corrections(self, application_id: str, corrections: Sequence[Correction]) -> None: ...
+
+    def corrections(self, application_id: str) -> tuple[Correction, ...]:
+        """Oldest first. Empty if nobody corrected anything."""
+        ...
+
+    def add_override(self, application_id: str, override: Override) -> None:
+        """Record the officer's call. Raises AlreadyOverridden if there is one."""
+        ...
+
+    def override(self, application_id: str) -> Override | None: ...
+
 
 class UnitOfWork(Protocol):
     """One all-or-nothing piece of work.
 
-    Use it in a `with` block. Changes made through `applications` only stick if commit() is
+    Use it in a `with` block. Changes made through its repositories only stick if commit() is
     called. Leaving the block without commit(), or because of an error, rolls them back.
     """
 
     @property
     def applications(self) -> ApplicationRepository: ...
+
+    @property
+    def reviews(self) -> ReviewRepository: ...
 
     def __enter__(self) -> Self: ...
 
@@ -182,4 +212,50 @@ class ExtractionStore(Protocol):
 
     def get(self, application_id: str) -> ExtractionRecord:
         """The record kept for this application. Raises KeyError if it was never extracted."""
+        ...
+
+
+class ScoreStore(Protocol):
+    """The scoring stage's results. Scoring again replaces the last one."""
+
+    def put(self, score: ScoreResult) -> None: ...
+
+    def get(self, application_id: str) -> ScoreResult:
+        """Raises KeyError if this application was never scored."""
+        ...
+
+
+class DecisionStore(Protocol):
+    """The deciding stage's results. Deciding again replaces the last one."""
+
+    def put(self, decision: Decision) -> None: ...
+
+    def get(self, application_id: str) -> Decision:
+        """Raises KeyError if this application was never decided."""
+        ...
+
+
+@dataclass(frozen=True, slots=True)
+class Box:
+    """A rectangle on a page, as fractions of its width and height (0 to 1, from the top left)."""
+
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+
+
+class PageNotFound(Exception):
+    """The file has no page with this number, or isn't something with pages."""
+
+
+class PageRenderer(Protocol):
+    """Shows a stored page as a picture and finds words on it, for the reviewer's highlight."""
+
+    def image(self, file: StoredFile, page: int) -> bytes:
+        """The page as a PNG. Pages count from 1. Raises PageNotFound."""
+        ...
+
+    def boxes(self, file: StoredFile, page: int, quote: str) -> tuple[Box, ...]:
+        """Where the quote is printed, one box per line. Empty if it isn't there."""
         ...
