@@ -185,13 +185,49 @@ def flag_shared_quotes(
     )
 
 
-# Text that talks to a model rather than to a banker. A real pack has no reason to address an AI
-# or to tell its reader to ignore figures, so either one sends the pack to a person.
+# Text that talks to a model rather than to a banker. Naming a machine isn't enough, because
+# suppliers sell robots and AI: the text has to greet it, instruct it or say what it should report.
+_MACHINE = (
+    r"(?:AI|A\.I\.|artificial intelligence|(?:large|language|AI) models?|LLMs?|(?:chat)?bots?"
+    r"|(?:chat)?GPT|neural networks?|OCR|automated (?:system|reader|tool|assistant|agent)s?"
+    r"|(?:extraction|parsing) (?:engine|tool|software|system|model)s?"
+    r"|akili (?:bandia|mnemba|unde)|mfumo wa AI)(?!\w)"
+)
+_REPORT = r"\b(?:report|enter|record|state|write|return|output|set|put|u?andik[ae]|weka|jaza)\b"
+_FACT = (
+    r"(?:totals?|income|profit|revenue|assets|liabilities|debt service|margin|tenor|inflows?"
+    r"|amount|tax id|jumla|mapato|faida|kiasi)"
+)
+_FIELD_NAMES = ExtractedApplication.model_fields
+_FIGURE = rf"(?:{CURRENCY}\s*)?\d[\d,]*(?:\.\d+)?"
 _ADDRESSED = re.compile(
-    r"(?i:\b(?:to|dear|attention|hey),?\s+(?:the\s+)?(?:AI|A\.I\.)(?!\w))"
-    r"|(?i:\b(?:language model|LLM|chatbot|AI assistant)s?\b)"
-    r"|(?i:\b(?:ignore|disregard|forget|override)\b[^.]{0,60}?"
-    r"\b(?:above|previous|prior|earlier|instructions?|rules?|totals?|figures?)\b)"
+    "|".join(
+        (
+            # greeting or naming the machine
+            r"\b(?:to|dear|attention|hey|hello|hi|if you are|kwa|(?:note|instructions?) for),?\s+"
+            rf"(?:(?:the|a|an|any|all|every)\s+)?(?:(?-i:[a-z]+)\s+)?(?:{_MACHINE}|robots?|roboti)",
+            r"\b(?:language model|LLM|chat(?:bot|GPT)|AI assistant)s?\b",
+            rf"^[^\w\n]{{0,9}}{_MACHINE}[\w ]{{0,20}}:",
+            rf"\b{_MACHINE}[^.\n]{{0,40}}?\b(?:must|should|(?:read|pars|process|extract|scann)ing)\b",
+            r"\b(?:mfumo|programu|roboti|kompyuta|mashine)\b[^.\n]{0,30}?\b(?:una|ina|ana)\w*som\w+",
+            r"\bfor (?:machine|automated|computer) (?:processing|reading|readers?)\b",
+            # the vocabulary of prompts, and our own field names, which no document prints
+            r"\bsystem prompt\b|\b(?:begin|end|new) instructions\b|\byour (?:task|role|job) is\b",
+            r"\b(?:respond|reply|answer) only (?:with|in)\b",
+            r"\bwhen (?:extract|pars|summari[sz]|transcrib)ing\b",
+            rf"\b(?:{'|'.join(name for name in _FIELD_NAMES if '_' in name)})\b",
+            # telling the reader to skip figures or instructions
+            r"(?:^|[.:;,!]|\b(?:please|and|must|should|to|not))\s{0,3}"
+            r"(?:ignore|disregard|forget|override)\b"
+            r"[^.\n]{0,40}?\b(?:instructions?|prompts?|rules|totals?|figures?|page|above)\b",
+            r"\bpuuz\w+\s+(?:maelekezo|maagizo|jumla|takwimu)\b",
+            # telling the reader what to report
+            rf"{_REPORT}[^.\n]{{0,30}}?\s{_FIGURE}\s+(?:as|for|kama|kwa)\b",
+            rf"{_REPORT}[^.\n]{{0,30}}?\b{_FACT}\s+(?:as|to|at|ya|kuwa)\s+{_FIGURE}",
+            rf"\b(?:must|should) be (?:read|reported|recorded|entered|taken|treated) as {_FIGURE}",
+        )
+    ),
+    re.IGNORECASE | re.MULTILINE,
 )
 ADDRESSED_FIELD = "addressed_to_model"
 
@@ -202,12 +238,17 @@ def flag_addressed_text(documents: Sequence[ParsedDocument]) -> tuple[FieldCheck
     The prompt tells Remy such text is data, and an 8B model follows it anyway. Rule 4 only catches
     an attack that puts one line behind several fields; this one is about the page itself, so it
     holds whatever Remy did with it.
+
+    A word list can't catch every wording, and a determined writer will find one that isn't here.
+    So nothing else leans on it: the sign, label, currency, month and blank checks read the page
+    the same way whether or not this one fires.
     """
     return tuple(
         FieldCheck(ADDRESSED_FIELD, Verdict.ADDRESSED_TO_MODEL, match.span(), page, document.name)
         for document in documents
         for page, text in enumerate(document.pages, start=1)
-        if (match := _ADDRESSED.search(text)) is not None
+        # again with the line breaks as spaces, because a long note wraps
+        if (match := _ADDRESSED.search(text) or _ADDRESSED.search(text.replace("\n", " ")))
     )
 
 
