@@ -1,0 +1,7 @@
+{
+ "items": [
+  {"id": "app-refer", "state": "NEEDS_REVIEW_DECISION", "applicant_name": "Kesimvu Hardware Imports Ltd (synthetic)", "requested": {"amount": "48000.00", "currency": "USD"}, "outcome": "REFER", "updated_at": "2026-12-22T09:01:59Z"},
+  {"id": "app-review", "state": "NEEDS_REVIEW_EXTRACTION", "applicant_name": "Kesimvu Hardware Imports Ltd (synthetic)", "requested": {"amount": "48000.00", "currency": "USD"}, "outcome": null, "updated_at": "2026-12-22T09:01:58Z"},
+  {"id": "app-new", "state": "PARSING", "applicant_name": null, "requested": null, "outcome": null, "updated_at": "2026-12-22T09:00:01Z"}
+ ]
+}

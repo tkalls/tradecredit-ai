@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Kesimvu Hardware Imports Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Kesimvu Hardware Imports Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-418-227-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-418-227-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-40718-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-40718-Z"
+    },
+    "supplier_name": {
+      "value": "Lindqvale Tools Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Lindqvale Tools Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Norvania (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Norvania (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "42000.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 42,000.00"
+    },
+    "requested_amount": {
+      "amount": "48000.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: USD 48,000.00"
+    },
+    "registration_date": {
+      "value": "2016-05-12",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 12/05/2016"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "21400.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,400.00"
+      },
+      {
+        "amount": "24150.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,150.00"
+      },
+      {
+        "amount": "19800.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,800.00"
+      },
+      {
+        "amount": "20650.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,650.00"
+      },
+      {
+        "amount": "22900.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,900.00"
+      },
+      {
+        "amount": "23300.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "23,300.00"
+      },
+      {
+        "amount": "21750.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,750.00"
+      },
+      {
+        "amount": "25100.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "25,100.00"
+      },
+      {
+        "amount": "24600.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,600.00"
+      },
+      {
+        "amount": "22050.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,050.00"
+      },
+      {
+        "amount": "23850.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "23,850.00"
+      },
+      {
+        "amount": "24400.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,400.00"
+      }
+    ],
+    "operating_income": {
+      "amount": "39500.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Operating income: USD 39,500.00"
+    },
+    "annual_debt_service": {
+      "amount": "19800.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Annual debt service: USD 19,800.00"
+    },
+    "current_assets": {
+      "amount": "96400.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current assets: USD 96,400.00"
+    },
+    "current_liabilities": {
+      "amount": "58100.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current liabilities: USD 58,100.00"
+    },
+    "cash_margin": {
+      "amount": "9600.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: USD 9,600.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Import loan"
+    },
+    "tenor_days": {
+      "value": 90,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 90 days"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: CIF"
+    }
+  }
+}

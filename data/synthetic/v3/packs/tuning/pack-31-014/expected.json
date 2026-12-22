@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Nupizvela Medical Supplies Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Nupizvela Medical Supplies Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-960-295-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-960-295-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-47337-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-47337-Z"
+    },
+    "supplier_name": {
+      "value": "Tavridrask Clinic Goods Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Tavridrask Clinic Goods Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Tovenne (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Tovenne (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "56500.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 56,500.00"
+    },
+    "requested_amount": {
+      "amount": "53700.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 53.7k"
+    },
+    "registration_date": {
+      "value": "2003-03-02",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 2 Mar 2003"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "19420.72",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,420.72"
+      },
+      {
+        "amount": "20556.33",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,556.33"
+      },
+      {
+        "amount": "21922.83",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,922.83"
+      },
+      {
+        "amount": "24160.43",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,160.43"
+      },
+      {
+        "amount": "21593.72",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,593.72"
+      },
+      {
+        "amount": "21836.40",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,836.40"
+      },
+      {
+        "amount": "19451.75",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,451.75"
+      },
+      {
+        "amount": "18242.82",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "18,242.82"
+      },
+      {
+        "amount": "17259.31",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "17,259.31"
+      },
+      {
+        "amount": "15504.17",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "15,504.17"
+      },
+      {
+        "amount": "16373.51",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "16,373.51"
+      },
+      {
+        "amount": "17457.07",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "17,457.07"
+      }
+    ],
+    "operating_income": {
+      "amount": "54150.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 54,150.00"
+    },
+    "annual_debt_service": {
+      "amount": "12120.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 12,120.00"
+    },
+    "current_assets": {
+      "amount": "101870.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 101,870.00"
+    },
+    "current_liabilities": {
+      "amount": "92120.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 92,120.00"
+    },
+    "cash_margin": {
+      "amount": "13425.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 13,425.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 30,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "30 days"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: CFR"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Yorugruma Medical Supplies Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Yorugruma Medical Supplies Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-881-730-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-881-730-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-70719-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-70719-Z"
+    },
+    "supplier_name": {
+      "value": "Tavridrask Clinic Goods Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tavridrask Clinic Goods Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Tovenne (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tovenne (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "103300.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 103,300.00"
+    },
+    "requested_amount": {
+      "amount": "87800.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 87,800.00"
+    },
+    "registration_date": {
+      "value": "2018-07-05",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "05/07/2018"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "98908.18",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "98,908.18"
+      },
+      {
+        "amount": "99412.31",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "99,412.31"
+      },
+      {
+        "amount": "102935.19",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "102,935.19"
+      },
+      {
+        "amount": "107442.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "107,442.00"
+      },
+      {
+        "amount": "120546.35",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "120,546.35"
+      },
+      {
+        "amount": "122099.44",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "122,099.44"
+      },
+      {
+        "amount": "125016.25",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "125,016.25"
+      },
+      {
+        "amount": "120120.07",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "120,120.07"
+      },
+      {
+        "amount": "126209.34",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "126,209.34"
+      },
+      {
+        "amount": "114802.22",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "114,802.22"
+      },
+      {
+        "amount": "115373.28",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "115,373.28"
+      },
+      {
+        "amount": "62834.73",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "62,834.73"
+      }
+    ],
+    "operating_income": {
+      "amount": "301640.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 301,640.00"
+    },
+    "annual_debt_service": {
+      "amount": "59600.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 59,600.00"
+    },
+    "current_assets": {
+      "amount": "488050.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 488,050.00"
+    },
+    "current_liabilities": {
+      "amount": "383250.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 383,250.00"
+    },
+    "cash_margin": {
+      "amount": "8780.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 8,780.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Letter of credit"
+    },
+    "tenor_days": {
+      "value": 60,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "60 days"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "FOB"
+    }
+  }
+}
