@@ -11,7 +11,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "1"  # bump on any field change; it goes into the eval fingerprint
+SCHEMA_VERSION = "2"  # bump on any field change; it goes into the eval fingerprint
 
 _FROZEN = ConfigDict(frozen=True, extra="forbid")
 
@@ -79,11 +79,12 @@ class MoneyField(_Extracted):
         return self
 
 
-# Your turn: type ExtractedApplication below (brief 04, "Tobi types this").
 class ExtractedApplication(BaseModel):
     """What the scorecard will read. Raw facts only; code computes every ratio."""
 
     model_config = _FROZEN
+
+    applicant_name: TextField
 
     # hard stops
     tax_id: TextField
