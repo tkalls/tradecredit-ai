@@ -1,0 +1,17 @@
+{
+  "case": "refer",
+  "split": "demo",
+  "story": "Healthy, but the form asks for more than the invoice totals.",
+  "application_id": "demo-refer",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Kesimvu Hardware Imports Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

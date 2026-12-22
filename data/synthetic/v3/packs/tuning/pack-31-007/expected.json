@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Gavuzvela Electrical Supplies Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Gavuzvela Electrical Supplies Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-378-324-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-378-324-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-69836-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-69836-Z"
+    },
+    "supplier_name": {
+      "value": "Vinterovna Cable Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Vinterovna Cable Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Drasvia (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Drasvia (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "100700.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 100,700.00"
+    },
+    "requested_amount": {
+      "amount": "100700.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 100,700.00"
+    },
+    "registration_date": {
+      "value": "2023-01-20",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 20/01/2023"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "96479.02",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "96,479.02"
+      },
+      {
+        "amount": "108469.02",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "108,469.02"
+      },
+      {
+        "amount": "114736.66",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "114,736.66"
+      },
+      {
+        "amount": "115552.47",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "115,552.47"
+      },
+      {
+        "amount": "121357.84",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "121,357.84"
+      },
+      {
+        "amount": "110371.81",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "110,371.81"
+      },
+      {
+        "amount": "96840.70",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "96,840.70"
+      },
+      {
+        "amount": "93899.67",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "93,899.67"
+      },
+      {
+        "amount": "82032.47",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "82,032.47"
+      },
+      {
+        "amount": "79878.80",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "79,878.80"
+      },
+      {
+        "amount": "66364.78",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "66,364.78"
+      },
+      {
+        "amount": "76853.40",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "76,853.40"
+      }
+    ],
+    "operating_income": {
+      "amount": "45090.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Operating income: USD 45,090.00"
+    },
+    "annual_debt_service": {
+      "amount": "89400.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Annual debt service: USD 89,400.00"
+    },
+    "current_assets": {
+      "amount": "624150.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current assets: USD 624,150.00"
+    },
+    "current_liabilities": {
+      "amount": "1002650.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current liabilities: USD 1,002,650.00"
+    },
+    "cash_margin": {
+      "amount": "15105.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 15,105.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Letter of credit"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "120 days"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CFR"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Dovilquen Auto Parts Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Dovilquen Auto Parts Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-871-528-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-871-528-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-30745-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-30745-Z"
+    },
+    "supplier_name": {
+      "value": "Olmavrik Motor Spares Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Olmavrik Motor Spares Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Drasvia (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Drasvia (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "11600.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 11,600.00"
+    },
+    "requested_amount": {
+      "amount": "11600.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 11,600.00"
+    },
+    "registration_date": {
+      "value": "2022-03-14",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "14/03/2022"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "12960.47",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "12,960.47"
+      },
+      {
+        "amount": "14512.56",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "14,512.56"
+      },
+      {
+        "amount": "14769.05",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "14,769.05"
+      },
+      {
+        "amount": "14510.27",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "14,510.27"
+      },
+      {
+        "amount": "14300.22",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "14,300.22"
+      },
+      {
+        "amount": "15530.53",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "15,530.53"
+      },
+      {
+        "amount": "14537.74",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "14,537.74"
+      },
+      {
+        "amount": "13905.18",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "13,905.18"
+      },
+      {
+        "amount": "12807.45",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "12,807.45"
+      },
+      {
+        "amount": "7126.25",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "7,126.25"
+      },
+      {
+        "amount": "11852.37",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "11,852.37"
+      },
+      {
+        "amount": "10879.26",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "10,879.26"
+      }
+    ],
+    "operating_income": {
+      "amount": "5920.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Operating income: USD 5,920.00"
+    },
+    "annual_debt_service": {
+      "amount": "11610.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Annual debt service: USD 11,610.00"
+    },
+    "current_assets": {
+      "amount": "40400.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current assets: USD 40,400.00"
+    },
+    "current_liabilities": {
+      "amount": "26190.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current liabilities: USD 26,190.00"
+    },
+    "cash_margin": {
+      "amount": "2320.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 2,320.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 180,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "180 days"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CFR"
+    }
+  }
+}

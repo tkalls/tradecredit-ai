@@ -1,0 +1,17 @@
+{
+  "case": "decline",
+  "split": "demo",
+  "story": "Weak on every measure: debt cover, falling inflows, liquidity, history and margin.",
+  "application_id": "demo-decline",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Pelumtra Homeware Imports Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

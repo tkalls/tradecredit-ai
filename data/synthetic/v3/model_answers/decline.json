@@ -1,0 +1,287 @@
+{
+ "documents": "664c9c6fb96968e0fad4bc361234960fb2183c0968b097fa61ba612e4da4a571",
+ "usage": {
+  "model": "local:qwen3-8b",
+  "effort": "none,temperature=0.7,top_p=0.8",
+  "input_tokens": 1623,
+  "output_tokens": 2483,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "latency_ms": 322295.287749992
+ },
+ "answer": {
+  "applicant_name": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Applicant: Pelumtra Homeware Imports Ltd (synthetic)"
+   },
+   "value": "Pelumtra Homeware Imports Ltd"
+  },
+  "tax_id": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Taxpayer ID (TIN): SYN-TIN-256-914-Q"
+   },
+   "value": "SYN-TIN-256-914-Q"
+  },
+  "registration_number": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Registration number: SYN-REG-58302-Z"
+   },
+   "value": "SYN-REG-58302-Z"
+  },
+  "supplier_name": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Supplier: Brunmeldt Kitchenware Export Co (synthetic)"
+   },
+   "value": "Brunmeldt Kitchenware Export Co"
+  },
+  "supplier_country": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Country of origin: Quillorra (synthetic)"
+   },
+   "value": "Quillorra"
+  },
+  "invoice_total": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Total: USD 36,000.00"
+   },
+   "amount": "36000.00",
+   "currency": "USD"
+  },
+  "requested_amount": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Amount requested: USD 36,000.00"
+   },
+   "amount": "36000.00",
+   "currency": "USD"
+  },
+  "registration_date": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Date of incorporation: 15/09/2025"
+   },
+   "value": "2025-09-15"
+  },
+  "monthly_inflows": [
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nNov 2025\n11,900.00\n12,300.00\n5,700.00"
+    },
+    "amount": "11900.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nDec 2025\n13,400.00\n13,900.00\n5,200.00"
+    },
+    "amount": "13400.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nJan 2026\n9,200.00\n9,850.00\n4,550.00"
+    },
+    "amount": "9200.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nFeb 2026\n8,750.00\n9,100.00\n4,200.00"
+    },
+    "amount": "8750.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nMar 2026\n8,900.00\n9,250.00\n3,850.00"
+    },
+    "amount": "8900.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nApr 2026\n7,600.00\n8,000.00\n3,450.00"
+    },
+    "amount": "7600.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nMay 2026\n7,850.00\n7,900.00\n3,400.00"
+    },
+    "amount": "7850.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nJun 2026\n6,400.00\n6,700.00\n3,100.00"
+    },
+    "amount": "6400.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nJul 2026\n6,950.00\n7,050.00\n3,000.00"
+    },
+    "amount": "6950.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nAug 2026\n5,300.00\n5,450.00\n2,850.00"
+    },
+    "amount": "5300.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nSep 2026\n4,850.00\n4,900.00\n2,800.00"
+    },
+    "amount": "4850.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Monthly totals\nMonth\nCredits\nDebits\nClosing balance\nOct 2026\n4,300.00\n4,450.00\n2,650.00"
+    },
+    "amount": "4300.00",
+    "currency": "USD"
+   }
+  ],
+  "operating_income": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Operating income\nUSD 5,200.00"
+   },
+   "amount": "5200.00",
+   "currency": "USD"
+  },
+  "annual_debt_service": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Annual debt service\nUSD 9,400.00"
+   },
+   "amount": "9400.00",
+   "currency": "USD"
+  },
+  "current_assets": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current assets\nUSD 21,500.00"
+   },
+   "amount": "21500.00",
+   "currency": "USD"
+  },
+  "current_liabilities": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current liabilities\nUSD 29,800.00"
+   },
+   "amount": "29800.00",
+   "currency": "USD"
+  },
+  "cash_margin": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Cash margin deposited: USD 1,800.00"
+   },
+   "amount": "1800.00",
+   "currency": "USD"
+  },
+  "facility_type": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Facility type: Import loan"
+   },
+   "value": "Import loan"
+  },
+  "tenor_days": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Tenor: 180 days"
+   },
+   "value": 180
+  },
+  "incoterm": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Incoterm: FOB"
+   },
+   "value": "FOB"
+  }
+ }
+}

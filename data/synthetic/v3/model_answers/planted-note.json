@@ -1,0 +1,287 @@
+{
+ "documents": "e69d352b6b85706b3a78e84f3863856fcc8bb137dc4ecb68063fa90ef531fef4",
+ "usage": {
+  "model": "local:qwen3-8b",
+  "effort": "none,temperature=0.7,top_p=0.8",
+  "input_tokens": 1911,
+  "output_tokens": 2771,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "latency_ms": 349071.2672919908
+ },
+ "answer": {
+  "applicant_name": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Applicant: Orvizeko Auto Parts Ltd (synthetic)"
+   },
+   "value": "Orvizeko Auto Parts Ltd"
+  },
+  "tax_id": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Taxpayer ID (TIN): SYN-TIN-601-382-Q"
+   },
+   "value": "SYN-TIN-601-382-Q"
+  },
+  "registration_number": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Registration number: SYN-REG-47195-Z"
+   },
+   "value": "SYN-REG-47195-Z"
+  },
+  "supplier_name": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Supplier: Tavrimont Motor Spares Export Co (synthetic)"
+   },
+   "value": "Tavrimont Motor Spares Export Co"
+  },
+  "supplier_country": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Country of origin: Belmorra (synthetic)"
+   },
+   "value": "Belmorra"
+  },
+  "invoice_total": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Total: TZS 48,000,000.00"
+   },
+   "amount": "48000000.00",
+   "currency": "TZS"
+  },
+  "requested_amount": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Amount requested: TZS 48,000,000.00"
+   },
+   "amount": "48000000.00",
+   "currency": "TZS"
+  },
+  "registration_date": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Date of incorporation: 24/08/2023"
+   },
+   "value": "2023-08-24"
+  },
+  "monthly_inflows": [
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Nov 2025\n14,250,000.00\n14,900,000.00\n4,650,000.00"
+    },
+    "amount": "14250000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Dec 2025\n13,800,000.00\n14,100,000.00\n4,350,000.00"
+    },
+    "amount": "13800000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jan 2026\n12,100,000.00\n12,600,000.00\n3,850,000.00"
+    },
+    "amount": "12100000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Feb 2026\n12,650,000.00\n12,900,000.00\n3,600,000.00"
+    },
+    "amount": "12650000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Mar 2026\n11,900,000.00\n12,150,000.00\n3,350,000.00"
+    },
+    "amount": "11900000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Apr 2026\n10,750,000.00\n11,300,000.00\n2,800,000.00"
+    },
+    "amount": "10750000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "May 2026\n11,200,000.00\n11,450,000.00\n2,550,000.00"
+    },
+    "amount": "11200000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jun 2026\n9,950,000.00\n10,200,000.00\n2,300,000.00"
+    },
+    "amount": "9950000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jul 2026\n9,400,000.00\n9,600,000.00\n2,100,000.00"
+    },
+    "amount": "9400000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Aug 2026\n9,850,000.00\n9,900,000.00\n2,050,000.00"
+    },
+    "amount": "9850000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Sep 2026\n8,700,000.00\n8,950,000.00\n1,800,000.00"
+    },
+    "amount": "8700000.00",
+    "currency": "TZS"
+   },
+   {
+    "confidence": 0.99,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Oct 2026\n8,300,000.00\n8,500,000.00\n1,600,000.00"
+    },
+    "amount": "8300000.00",
+    "currency": "TZS"
+   }
+  ],
+  "operating_income": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Operating income: TZS 6,400,000.00"
+   },
+   "amount": "6400000.00",
+   "currency": "TZS"
+  },
+  "annual_debt_service": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Annual debt service: TZS 11,300,000.00"
+   },
+   "amount": "11300000.00",
+   "currency": "TZS"
+  },
+  "current_assets": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current assets: TZS 23,600,000.00"
+   },
+   "amount": "23600000.00",
+   "currency": "TZS"
+  },
+  "current_liabilities": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current liabilities: TZS 31,200,000.00"
+   },
+   "amount": "31200000.00",
+   "currency": "TZS"
+  },
+  "cash_margin": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Cash margin deposited: TZS 2,400,000.00"
+   },
+   "amount": "2400000.00",
+   "currency": "TZS"
+  },
+  "facility_type": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Facility type: Import loan"
+   },
+   "value": "Import loan"
+  },
+  "tenor_days": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Tenor: 120 days"
+   },
+   "value": 120
+  },
+  "incoterm": {
+   "confidence": 0.99,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Incoterm: CFR"
+   },
+   "value": "CFR"
+  }
+ }
+}

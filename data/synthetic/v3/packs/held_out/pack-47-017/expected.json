@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Falaskelu Farm Inputs Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Falaskelu Farm Inputs Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-883-789-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-883-789-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-58925-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-58925-Z"
+    },
+    "supplier_name": {
+      "value": "Lindomundby Farm Tools Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Lindomundby Farm Tools Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Qzarvia-9",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Qzarvia-9"
+    },
+    "invoice_total": {
+      "amount": "147900.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 147,900.00"
+    },
+    "requested_amount": {
+      "amount": "147900.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 147,900.00"
+    },
+    "registration_date": {
+      "value": "2024-03-03",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "03/03/2024"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "61643.03",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "61,643.03"
+      },
+      {
+        "amount": "68232.62",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "68,232.62"
+      },
+      {
+        "amount": "60267.26",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "60,267.26"
+      },
+      {
+        "amount": "53609.06",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "53,609.06"
+      },
+      {
+        "amount": "56020.50",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "56,020.50"
+      },
+      {
+        "amount": "69279.62",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "69,279.62"
+      },
+      {
+        "amount": "66182.17",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "66,182.17"
+      },
+      {
+        "amount": "60801.31",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "60,801.31"
+      },
+      {
+        "amount": "56723.88",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "56,723.88"
+      },
+      {
+        "amount": "58868.03",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "58,868.03"
+      },
+      {
+        "amount": "54092.86",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "54,092.86"
+      },
+      {
+        "amount": "57181.53",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "57,181.53"
+      }
+    ],
+    "operating_income": {
+      "amount": "123280.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 123,280.00"
+    },
+    "annual_debt_service": {
+      "amount": "51430.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 51,430.00"
+    },
+    "current_assets": {
+      "amount": "231450.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 231,450.00"
+    },
+    "current_liabilities": {
+      "amount": "150660.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 150,660.00"
+    },
+    "cash_margin": {
+      "amount": "22185.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 22,185.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 90,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "90 days"
+    },
+    "incoterm": {
+      "value": "CFR",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: CFR"
+    }
+  }
+}

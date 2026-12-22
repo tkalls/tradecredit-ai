@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "tax_id_missing",
+  "split": "tuning",
+  "application_id": "app-31-0721",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Faletvano Farm Inputs Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

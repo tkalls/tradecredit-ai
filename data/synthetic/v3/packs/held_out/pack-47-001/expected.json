@@ -1,0 +1,191 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Chelibrova Water Systems Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Chelibrova Water Systems Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": null
+    },
+    "registration_number": {
+      "value": "SYN-REG-16189-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-16189-Z"
+    },
+    "supplier_name": {
+      "value": "Tavrimeldt Pumps Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tavrimeldt Pumps Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Tovenne (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tovenne (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "29900.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 2,
+      "quote": "USD 29,900.00"
+    },
+    "requested_amount": {
+      "amount": "25400.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 2,
+      "quote": "USD 25,400.00"
+    },
+    "registration_date": {
+      "value": "2025-02-26",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "26/02/2025"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "16712.45",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "16,712.45"
+      },
+      {
+        "amount": "19588.64",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,588.64"
+      },
+      {
+        "amount": "21044.39",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "21,044.39"
+      },
+      {
+        "amount": "19705.15",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,705.15"
+      },
+      {
+        "amount": "20360.66",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,360.66"
+      },
+      {
+        "amount": "22285.73",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,285.73"
+      },
+      {
+        "amount": "22634.19",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,634.19"
+      },
+      {
+        "amount": "22614.96",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "22,614.96"
+      },
+      {
+        "amount": "20723.77",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,723.77"
+      },
+      {
+        "amount": "19338.97",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "19,338.97"
+      },
+      {
+        "amount": "18538.81",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "18,538.81"
+      },
+      {
+        "amount": "18379.59",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "18,379.59"
+      }
+    ],
+    "operating_income": {
+      "amount": "45570.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Operating income: USD 45,570.00"
+    },
+    "annual_debt_service": {
+      "amount": "22210.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Annual debt service: USD 22,210.00"
+    },
+    "current_assets": {
+      "amount": "139970.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current assets: USD 139,970.00"
+    },
+    "current_liabilities": {
+      "amount": "93010.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "Current liabilities: USD 93,010.00"
+    },
+    "cash_margin": {
+      "amount": "3810.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 2,
+      "quote": "USD 3,810.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 2,
+      "quote": "Letter of credit"
+    },
+    "tenor_days": {
+      "value": 60,
+      "document": "application_form.pdf",
+      "page": 2,
+      "quote": "60 days"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CIF"
+    }
+  }
+}
