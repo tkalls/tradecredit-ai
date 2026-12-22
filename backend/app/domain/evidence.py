@@ -11,7 +11,16 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.domain.documents import ParsedDocument
-from app.domain.extraction import Evidence, ExtractedApplication, MoneyField
+from app.domain.extraction import (
+    DateField,
+    Evidence,
+    ExtractedApplication,
+    IntField,
+    MoneyField,
+    TextField,
+)
+
+type AnyField = TextField | IntField | DateField | MoneyField
 
 
 class Verdict(StrEnum):
@@ -20,6 +29,9 @@ class Verdict(StrEnum):
     QUOTE_NOT_FOUND = "QUOTE_NOT_FOUND"
     VALUE_NOT_IN_QUOTE = "VALUE_NOT_IN_QUOTE"
     WRONG_SIGN = "WRONG_SIGN"
+    WRONG_LABEL = "WRONG_LABEL"
+    WRONG_CURRENCY = "WRONG_CURRENCY"
+    MISSED = "MISSED"
     STITCHED = "STITCHED"
     SHARED_QUOTE = "SHARED_QUOTE"
     AMBIGUOUS_QUOTE = "AMBIGUOUS_QUOTE"
@@ -38,7 +50,7 @@ class FieldCheck:
 _NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)([km]?)(?![a-z])", re.IGNORECASE)
 _SCALE = {"": Decimal(1), "k": Decimal(1_000), "m": Decimal(1_000_000)}
 _PLAIN_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
-_MONEY = frozenset(
+MONEY_FIELDS = frozenset(
     name
     for name, field in ExtractedApplication.model_fields.items()
     if field.annotation in (MoneyField, list[MoneyField])
@@ -107,7 +119,7 @@ def check_field(
     document = documents.get(evidence.document)
     if document is None:
         return FieldCheck(name, Verdict.QUOTE_NOT_FOUND)
-    found = _locate(document.pages, evidence.page, evidence.quote)
+    found = locate(document.pages, evidence.page, evidence.quote)
     if isinstance(found, Verdict):
         return FieldCheck(name, found)
     page, span = found
@@ -117,14 +129,14 @@ def check_field(
         return FieldCheck(name, Verdict.VALUE_NOT_IN_QUOTE, page=page)
     if "..." in evidence.quote or "…" in evidence.quote:
         return FieldCheck(name, Verdict.STITCHED, page=page)
-    is_money = name.partition("[")[0] in _MONEY  # "ninety (90) days" isn't a negative tenor
+    is_money = name.partition("[")[0] in MONEY_FIELDS  # "ninety (90) days" isn't a negative tenor
     signs = {is_money and _is_negative(text, place) for place in places}
     if value_text.startswith("-") not in signs:
         return FieldCheck(name, Verdict.WRONG_SIGN, span, page)
     return FieldCheck(name, Verdict.OK, span, page)
 
 
-def _locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[int, int]] | Verdict:
+def locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[int, int]] | Verdict:
     """The one place the quote points at: its page and span, or why there isn't one.
 
     Rule 1: the quote is on the named page. A wrong page number alone isn't a wrong claim: if the
@@ -141,7 +153,7 @@ def _locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[in
     elsewhere = [number for number, text in enumerate(pages, start=1) if find_quotes(text, quote)]
     if len(elsewhere) != 1:
         return Verdict.QUOTE_NOT_FOUND
-    return _locate(pages, elsewhere[0], quote)
+    return locate(pages, elsewhere[0], quote)
 
 
 def flag_shared_quotes(
@@ -196,6 +208,16 @@ def flag_addressed_text(documents: Sequence[ParsedDocument]) -> tuple[FieldCheck
         for page, text in enumerate(document.pages, start=1)
         if (match := _ADDRESSED.search(text)) is not None
     )
+
+
+def value_text(field: AnyField) -> str | None:
+    """A field's value in the form check_field compares with the quote."""
+    if isinstance(field, MoneyField):
+        return None if field.amount is None else format(field.amount, "f")
+    if isinstance(field, DateField):
+        # find_value also tries the written-out spellings ("20 Mar 2019") from this form.
+        return None if field.value is None else f"{field.value:%d/%m/%Y}"
+    return None if field.value is None else str(field.value)
 
 
 def find_value(value: str, text: str, span: tuple[int, int]) -> list[tuple[int, int]]:
