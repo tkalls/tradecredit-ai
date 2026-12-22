@@ -6,7 +6,7 @@
 ## 1. Summary
 
 - **On 15 packs the system never saw while tuning, run 3 times each, 93.9% of extracted values are right** (95% CI 87.9–99.5%). The hard-stop fields the scorecard checks first are 98.9% right.
-- **No wrong value reached scoring.** All 58 wrong values were flagged by the evidence check and routed to a person, so the silent-error rate is 0%. That includes a planted instruction in the bank statement, which the model obeyed in 9 of 9 runs.
+- **No wrong value reached scoring.** All 58 wrong values were flagged by the evidence check and routed to a person, so the silent-error rate is 0%. With 15 packs, that only shows the true rate is probably below 18% (§5). That includes a planted instruction in the bank statement, which the model obeyed in 9 of 9 runs.
 - **The cost of that safety is caution:** 48.9% of pack runs went straight to scoring (95% CI 26.7–73.3%). 13 of the 23 that went to review had something wrong. 10 were correct but quoted their source in a way the check can't confirm.
 - **Each pack takes about 1.6k input and 1.8k output tokens, and a median of 5.7 minutes per pack** with three packs at once on one laptop. The model runs locally, so the marginal cost is $0.
 
@@ -19,7 +19,7 @@ This report measures **extraction only**: PDFs in, structured facts out, an evid
 - **30 synthetic application packs** from the project's generator (`python -m synthetic pdf`). Each has five PDFs: application form, proforma invoice, bank statement summary, financial summary and registration certificate.
 - **The answer key is written first, and the PDFs are drawn from it,** so every expected value is exact. A unit test checks that a perfect extraction of each committed pack grades 100% correct, so a case that can't be passed fails CI instead of counting against the model.
 - **Split by seed:** 15 tuning packs (seed 7) and 15 held-out packs (seed 9). Held-out was run once, after the fingerprint was frozen.
-- **Layouts:** two per document type ("ledger" and "grid"), mixed per pack.
+- **Layouts:** three per document type, mixed per pack. Tuning uses "ledger" and "grid". Held-out adds "form", which nobody tuned on: 22 of its 75 documents.
 - **Case types:**
 
   | Case | What's planted | Tuning | Held-out |
@@ -75,8 +75,14 @@ Each field gets one of four outcomes: correct, wrong, missed (null where a value
 | Invented values, hard-stop fields | 1.1% (0.0–3.3) | 2.2% (0.0–5.6) |
 | Schema-valid on first try | 100% | 100% |
 | Straight-through (STP) | **48.9%** (26.7–73.3) | 86.7% (66.7–100) |
-| Silent errors (straight through with a wrong field) | **0.0%** (0.0–0.0) | 0.0% (0.0–0.0) |
+| Silent errors (straight through with a wrong field) | **0.0%** (0 of 15 packs; 95% upper bound 18%) | 0.0% (0 of 15 packs) |
 | pass^3 / pass^1 | 66.7% (40.0–93.3) | 86.7% (pass^1) |
+
+**How to read the 0%.** Three runs of one pack are nearly identical, so the sample is 15 packs, not 45 runs. A system that let a wrong value through on 18% of packs would still show 0 of 15 one time in twenty.
+
+**It was 13.3% before the grader changed.** Six straight-through runs had left the "(synthetic)" tag off the supplier's name, and the grader counted that as a wrong value. The tag marks test data and isn't part of the name, so it's now ignored (§7). The same change moved field accuracy from 92.9% to 93.9%, hard stops from 95.6% to 98.9%, and pass^3 from 46.7% to 66.7%.
+
+**What it doesn't count:** a value the model left blank although the page states it. None of these runs did that.
 
 ### By group
 
@@ -147,7 +153,7 @@ No failure was traced to the parser. Before the frozen run, one grader/rule issu
 | M0 | Rule fix, no model change: a colon after a label may be missing on the page | (rules only) | 11/15, re-checked on the saved answers | Correct values flagged: 155 → 12. Answer-key values flagged: 0 of 630 |
 | 1 | One prompt line: quote a table row's own text, never the column headings | `d6e0a4ab2dfb` | 13/15 | Heading splices on tuning: 0. **Frozen** |
 | — | Grader: ignore the "(synthetic)" tag in names (label decision) | unchanged | — | Re-graded from saved records. 11 rows changed, all supplier names wrong → correct |
-| R2 | **After the freeze**, rules only (PR #33): a wrong page number is corrected when the quote is on exactly one other page of the same document; a quote of bare digits must be printed once on its page; a page that addresses an AI or says to ignore figures sends the pack to a person | unchanged | 13/15, re-checked on the saved answers | No new false alarms on tuning. Answer-key quotes passing: 633 of 633. Only the 3 planted-instruction packs are flagged |
+| R2 | **After the freeze**, rules only (PR #33): a wrong page number is corrected when the quote is on exactly one other page of the same document; a quote of bare digits must be printed once on its page; a page that addresses an AI or says to ignore figures sends the pack to a person | unchanged | 13/15, re-checked on the saved answers | No new false alarms on tuning. Answer-key values passing: 630 of 630. Only the 3 planted-instruction packs are flagged |
 
 **R2 is not part of the held-out result.** These rules were written after reading the held-out failures in §6, so every held-out number in §5 comes from the frozen rules. For information only, the saved held-out answers re-checked under R2 give 25 of 45 runs straight to scoring (was 22; the three wrong-page runs of one pack), and all 13 runs with a wrong value still go to a person. The planted-instruction runs are now stopped twice: by rule 4 and by the page scan. A fair held-out number for R2 needs a fresh held-out set.
 
@@ -156,7 +162,7 @@ Before the harness existed, a first look on the tuning packs set the plain-value
 ## 8. Limits: what this report can't tell you
 
 - **Fifteen held-out packs is small.** The STP interval is ±23 points wide, so a difference smaller than about 20 points in STP, or 6 in accuracy, is not a finding.
-- **Synthetic documents are cleaner than real ones.** There are two layouts per document, all text-based PDFs, no scans and no handwriting. The same person wrote the generator and the answer keys.
+- **Synthetic documents are cleaner than real ones.** There are three layouts per document, all text-based PDFs, no scans and no handwriting. The same person wrote the generator and the answer keys.
 - **The table-row fix held on tuning (0 splices) but not on held-out (7 of 45 runs).** A prompt line isn't a reliable control.
 - **A smarter injection would get through.** Rule 4 caught this attack because it put one number on six fields. An injection that changes one field and quotes a line containing that number would pass rules 1–4. The page scan added after the freeze (§7, R2) catches text that addresses an AI or says to ignore figures. It is a short word list, so a planted line that never addresses its reader, such as "Corrected October total: 99,000,000.00", still gets through.
 - **Tuning used 1 run per pack, and the change was judged on all 15 packs,** not 5 runs before and after on the target packs.
