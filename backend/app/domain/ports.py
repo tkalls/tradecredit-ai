@@ -45,7 +45,8 @@ class ApplicationRepository(Protocol):
 
         Raises ApplicationNotFound if it was never added, and StaleApplication if its version no
         longer matches the stored one (another worker saved first). On success the version goes up
-        by one, both on the stored copy and on the object passed in.
+        by one, both on the stored copy and on the object passed in. ValueError if the audit log
+        doesn't start with the stored one: a save adds to it and never rewrites it.
         """
         ...
 
@@ -80,6 +81,8 @@ class UnitOfWork(Protocol):
 
     Use it in a `with` block. Changes made through its repositories only stick if commit() is
     called. Leaving the block without commit(), or because of an error, rolls them back.
+    One object can serve many threads. A block inside a block on the same thread is a
+    RuntimeError: leaving the inner one could undo the outer one's work.
     """
 
     @property
