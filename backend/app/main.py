@@ -10,17 +10,22 @@ from app.adapters.anthropic_llm import AnthropicLLM
 from app.adapters.fake_llm import FakeLLM
 from app.adapters.local_llm import LocalLLM
 from app.adapters.memory import (
+    InMemoryDecisionStore,
     InMemoryExtractionStore,
     InMemoryFileStorage,
     InMemoryJobQueue,
     InMemoryParsedStore,
+    InMemoryScoreStore,
     InMemoryUnitOfWork,
 )
 from app.adapters.pymupdf_parser import PyMuPDFParser
 from app.api.applications import create_app
+from app.api.dependencies import Dependencies
 from app.config import Settings
 from app.domain.application import ApplicationState
+from app.domain.policy import Policy
 from app.domain.ports import LLMProvider
+from app.services.decide import decide_step
 from app.services.extract import extract_step
 from app.services.pipeline import RetryPolicy, parse_step
 from app.workers.loop import Worker
@@ -47,10 +52,15 @@ queue = InMemoryJobQueue()
 storage = InMemoryFileStorage()
 parsed = InMemoryParsedStore()
 extractions = InMemoryExtractionStore()
+scores = InMemoryScoreStore()
+decisions = InMemoryDecisionStore()
+policy: Policy = {}
 llm = build_llm(Settings.from_env())
 steps = {
     ApplicationState.PARSING: parse_step(storage, PyMuPDFParser(), parsed),
     ApplicationState.EXTRACTING: extract_step(parsed, llm, extractions),
+    # SCORING has no step yet, so an application stops there until the scorecard is wired in.
+    ApplicationState.DECIDING: decide_step(scores, decisions, policy),
 }
 
 
@@ -65,4 +75,6 @@ async def lifespan(api: FastAPI) -> AsyncIterator[None]:
     worker.join(timeout=5)
 
 
-app = create_app(uow, queue, storage, lifespan)
+app = create_app(
+    Dependencies(uow=uow, queue=queue, storage=storage, extractions=extractions), lifespan
+)

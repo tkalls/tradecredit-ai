@@ -9,6 +9,8 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
 from app.adapters.fake_llm import FakeLLM
 from app.adapters.memory import (
     InMemoryDecisionStore,
@@ -20,6 +22,8 @@ from app.adapters.memory import (
     InMemoryUnitOfWork,
 )
 from app.adapters.pymupdf_parser import PyMuPDFParser
+from app.api.applications import create_app
+from app.api.dependencies import Dependencies
 from app.domain.application import Application, ApplicationState
 from app.domain.documents import StoredFile
 from app.domain.evidence import FieldCheck, Verdict
@@ -127,6 +131,18 @@ class Desk:
     def refer(self) -> None:
         self.scores.put(REFER)
         self.decisions.put(decide(REFER, POLICY))
+
+    def client(self) -> TestClient:
+        return TestClient(
+            create_app(
+                Dependencies(
+                    uow=self.uow,
+                    queue=self.queue,
+                    storage=self.storage,
+                    extractions=self.extractions,
+                )
+            )
+        )
 
     def stored(self, id: str = "app-1") -> Application:
         with self.uow:
