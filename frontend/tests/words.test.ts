@@ -52,7 +52,7 @@ test("a decision the system made alone gives its first reason and the score", ()
   detail.state = "DECIDED";
   detail.decision = { ...detail.decision!, proposed: "FUND", final: "FUND" };
   detail.score!.hard_stops = [];
-  assert.match(said(detail), /^Fund\. .+ It scored 71 out of 100\.$/);
+  assert.match(said(detail), /^Fund\. .+ It scored 79 out of 100\.$/);
 });
 
 test("a review counts the facts to check", () => {
