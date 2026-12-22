@@ -1,0 +1,4 @@
+# Too big for Git; dataset.json has their checksums. To write them, from backend/:
+#   uv run python -m synthetic v3 --book-only --out ../data/synthetic/v3
+applications.jsonl
+outcomes.jsonl

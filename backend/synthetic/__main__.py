@@ -2,6 +2,7 @@
 
 PDF packs: python -m synthetic pdf --seed 7 --count 15 --out PATH [--held-out].
 Dataset v3: python -m synthetic v3 --out PATH (a new folder; the seeds are fixed).
+Its two big files aren't in Git: python -m synthetic v3 --book-only --out ../data/synthetic/v3
 """
 
 import argparse
@@ -10,7 +11,7 @@ from pathlib import Path
 
 from synthetic import generate
 from synthetic.pdf_packs import generate_pdf_packs
-from synthetic.v3.demo import write_demo_packs
+from synthetic.v3.dataset import write_book, write_dataset
 
 
 def pdf_main(argv: list[str]) -> None:
@@ -31,9 +32,12 @@ def pdf_main(argv: list[str]) -> None:
 def v3_main(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(prog="synthetic v3", description="Write dataset v3.")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--book-only", action="store_true", help="only applications.jsonl and outcomes.jsonl"
+    )
     args = parser.parse_args(argv)
     try:
-        write_demo_packs(args.out / "packs" / "demo")
+        (write_book if args.book_only else write_dataset)(args.out)
     except OSError as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
 
