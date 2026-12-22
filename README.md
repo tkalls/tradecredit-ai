@@ -19,7 +19,7 @@ You need [uv](https://docs.astral.sh/uv/) and Node 24. No API key and no model: 
 the answers a local model (Qwen3-8B) gave, and everything after the model runs for real.
 
 1. In `backend/`: `uv sync`, then `TC_LLM_PROVIDER=saved uv run uvicorn app.main:app`
-2. In `frontend/`: `npm ci`, then `npm run dev`
+2. In `frontend/`: `npm ci`, `npm run build`, then `npm start` (`npm run dev` while changing it)
 3. Open <http://localhost:3100> and upload the five PDFs of a pack in `data/synthetic/v3/packs/demo/`
 
 For any other pack, set up a model first. `.env.example` lists the settings.
