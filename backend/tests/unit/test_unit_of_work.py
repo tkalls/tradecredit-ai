@@ -4,13 +4,20 @@ Like the repository tests, they only use the Protocol, so the SQLAlchemy unit of
 the same tests later by joining the `uow` fixture's params.
 """
 
+from datetime import UTC, datetime
+
 import pytest
 
 from app.adapters.memory import InMemoryUnitOfWork
 from app.domain.application import Application, ApplicationState
-from app.domain.ports import ApplicationNotFound, UnitOfWork
+from app.domain.decision import Correction, Override
+from app.domain.ports import AlreadyOverridden, ApplicationNotFound, UnitOfWork
+from app.domain.score import Outcome
 
 S = ApplicationState
+NOW = datetime(2026, 12, 22, 9, 0, tzinfo=UTC)
+FIXED = Correction("tax_id", "SYN-1", None, "officer-1", "read it on page 1", NOW)
+CALL = Override(Outcome.FUND, "officer-1", "the bank confirmed the total", NOW)
 
 
 @pytest.fixture(params=[InMemoryUnitOfWork])
@@ -82,3 +89,33 @@ def test_rollback_undoes_work_since_the_last_commit(uow: UnitOfWork) -> None:
         uow.rollback()
         with pytest.raises(ApplicationNotFound):
             uow.applications.get("app-1")
+
+
+def test_what_an_officer_adds_lands_with_the_move_or_not_at_all(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        uow.commit()
+
+    with pytest.raises(RuntimeError), uow:
+        uow.reviews.add_corrections("app-1", [FIXED])
+        uow.reviews.add_override("app-1", CALL)
+        raise RuntimeError("crash before commit")
+
+    with uow:
+        assert uow.reviews.corrections("app-1") == (), "the correction went with the rollback"
+        assert uow.reviews.override("app-1") is None, "so did the officer's call"
+
+
+def test_corrections_append_and_the_officers_call_is_recorded_once(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        uow.reviews.add_corrections("app-1", [FIXED])
+        uow.reviews.add_corrections("app-1", [FIXED])
+        uow.reviews.add_override("app-1", CALL)
+        uow.commit()
+
+    with uow:
+        assert uow.reviews.corrections("app-1") == (FIXED, FIXED), "oldest first, none replaced"
+        assert uow.reviews.override("app-1") == CALL
+        with pytest.raises(AlreadyOverridden):
+            uow.reviews.add_override("app-1", CALL)

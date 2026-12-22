@@ -1,10 +1,10 @@
 from collections.abc import Callable
 from contextlib import AbstractAsyncContextManager
-from datetime import datetime
 
 from fastapi import FastAPI, HTTPException, UploadFile, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
+from app.api.schemas import SubmitResponse, TransitionOut
 from app.domain.documents import (
     MAX_FILE_BYTES,
     BadFileCount,
@@ -14,19 +14,6 @@ from app.domain.documents import (
 )
 from app.domain.ports import ApplicationNotFound, FileStorage, JobQueue, UnitOfWork
 from app.services.applications import get_application, submit_application
-
-
-class SubmitResponse(BaseModel):
-    application_id: str
-    job_id: str
-
-
-class TransitionOut(BaseModel):
-    from_: str = Field(serialization_alias="from")
-    to: str
-    actor: str
-    reason: str
-    at: datetime
 
 
 class ApplicationOut(BaseModel):

@@ -110,7 +110,7 @@ def test_a_span_across_a_line_break_highlights_exactly_the_quote() -> None:
 
 def test_every_field_of_a_record_appears_once(record: dict[str, Any]) -> None:
     html = pack_page(record)
-    assert len(record["checks"]) == 21, "16 fields, six of them bank months"
+    assert len(record["checks"]) == 22, "16 fields and six bank months"
     for check in record["checks"]:
         name = view.label(check["field"])
         assert html.count(f'<span class="label">{name}</span>') == 1, name
@@ -119,10 +119,10 @@ def test_every_field_of_a_record_appears_once(record: dict[str, Any]) -> None:
 def test_the_page_leads_with_the_verdict_sentence_and_the_route(record: dict[str, Any]) -> None:
     page = Page(pack_page(record))
     first = page.text.split("All runs", 1)[1]
-    assert first.index("20 of 21 answers point to text that says the same thing") < first.index(
+    assert first.index("20 of 22 answers point to text that says the same thing") < first.index(
         "Tax ID"
     ), "the sentence comes before the rows"
-    assert "1 is left blank because the documents don't say: Tax ID." in page.text
+    assert "2 are left blank because the documents don't say: Applicant, Tax ID." in page.text
     assert "None need a person." in page.text
     assert "This application goes straight to scoring." in page.text
     assert "TZS 67,800,000.00" in page.text and "registration certificate, page 1" in page.text

@@ -9,6 +9,27 @@ Living document. v1 due Week 3 (Gate 1).
 ## 3. User flows
 ## 4. Architecture (C4: context, containers)
 ## 5. Data model and entities
+
+Each stage writes one record and never edits an earlier one, so a decision can be traced back to the page it came from.
+
+| Record | Written by | What it holds |
+|---|---|---|
+| `Application` | every stage | id, state, version, and the append-only audit log |
+| `StoredFile` | upload | the file as it arrived |
+| `ParsedDocument` | parse | the text of each page |
+| `ExtractionRecord` | extract | each value with its quote, each field's check, the model and what it cost |
+| `Correction` | a person | a field they confirmed or fixed, with their name and reason |
+| `CreditFacts` | built when needed | extracted values with corrections on top. The only thing the scorecard reads |
+| `ScoreResult` | score | outcome, points per factor, hard stops, missing facts, scorecard version |
+| `Decision` | decide | the proposed outcome, reasons that cite policy clauses, the memo |
+| `Override` | a credit officer | their call on a Refer, beside the machine's answer and never on top of it |
+
+What a machine writes can be made again by running the stage again, so each kind has its own store and a new result
+replaces the last. What a person writes can't, so `Correction` and `Override` are append-only and saved in the same unit
+of work as the move they cause.
+
+Some answers are refused when the object is built, whatever the rules or a model say: `ScoreResult` can't be a Fund with
+a hard stop or a missing fact, and a missing fact can't earn points.
 ## 6. Application state machine
 
 An application is always in exactly one of nine states. Every move it's allowed to make is in one table,
@@ -101,7 +122,25 @@ ways. A waiting state goes wrong when nobody ever comes for it. A working state 
   in the Week 8 evals. If it's too low: one field per review card, flag only fields the scorecard uses, and improve the
   prompt using reviewers' corrections.
 
-## 7. API contract (OpenAPI draft)
+## 7. API contract
+
+Shapes are in `backend/app/api/schemas.py`, with example responses in `backend/tests/examples/`.
+
+| Endpoint | Does | Answers |
+|---|---|---|
+| `POST /applications` | Saves the files and queues a job | `202` with the ids, `422` for a bad file |
+| `GET /applications` | The queue, last added first | `200` |
+| `GET /applications/{id}` | Everything a reviewer needs on one screen | `200`, `404` |
+| `GET /applications/{id}/documents/{name}/pages/{page}` | One page as a PNG | `200`, `404` |
+| `POST /applications/{id}/extraction-review` | An officer confirms or corrects every flagged field, then it goes to scoring | `202`, `404`, `409`, `422` |
+| `POST /applications/{id}/decision` | A credit officer decides a Refer | `200`, `404`, `409`, `422` |
+
+- Both officer actions carry the `version` they were looking at. If the application moved on since, or isn't waiting for
+  that action, the answer is `409` and nothing changes.
+- Both need an `X-Officer` header naming who is acting (`401` without it). It stands in for a login until there is one,
+  and it proves nothing by itself.
+- An officer can't change the score or the scorecard's proposal. They fix a fact, which is scored again, or they decide a
+  Refer with a reason.
 ## 8. Sync vs async boundary
 ## 9. AI components (extraction, scoring, RAG, evals)
 ## 10. Risks and open questions
@@ -109,3 +148,5 @@ ways. A waiting state goes wrong when nobody ever comes for it. A working state 
 
 - **2026-11-05:** §6 written. 9 states, not 8: review split into `NEEDS_REVIEW_EXTRACTION` and
   `NEEDS_REVIEW_DECISION` so each review has one way in and one way out ([ADR-0001](adr/0001-application-state-machine.md)).
+- **2026-12-22:** §5 and §7 written: one record per stage, people's changes kept apart from the machine's, and the
+  endpoints the review desk needs.
