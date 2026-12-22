@@ -19,6 +19,7 @@ from synthetic.v3.book import (
 from synthetic.v3.demo import write_demo_packs
 from synthetic.v3.loan import Fact, Money
 from synthetic.v3.measure import measure
+from synthetic.v3.splits import SPLITS, write_split
 
 
 def _plain(value: Fact) -> object:
@@ -88,3 +89,5 @@ def write_dataset(out: Path) -> None:
     summary = write_book(out)
     (out / "dataset.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     write_demo_packs(out / "packs" / "demo")
+    for split in SPLITS:
+        write_split(split, out / "packs" / split)

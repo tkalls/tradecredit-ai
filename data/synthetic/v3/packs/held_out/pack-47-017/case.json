@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "sanctioned_country",
+  "split": "held_out",
+  "application_id": "app-47-0239",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "form",
+    "registration.pdf": "form"
+  },
+  "names": {
+    "applicant": "Kovuzvela Textile Imports Ltd (synthetic)",
+    "bank": "Jandrexa Savings Bank (synthetic)"
+  }
+}

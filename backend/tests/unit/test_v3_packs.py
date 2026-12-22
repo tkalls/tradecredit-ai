@@ -2,6 +2,8 @@
 
 import dataclasses
 import json
+import re
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -16,13 +18,27 @@ from app.domain.evidence import Verdict, check_field
 from app.domain.extraction import Evidence
 from app.domain.facts import CreditFacts
 from app.services.extract import PASSING, extract_application
-from synthetic.layouts import HEIGHT, RIGHT
-from synthetic.v3.demo import NOTE, STORIES, write_demo_packs
+from synthetic.layouts import HEIGHT, LAYOUTS, RIGHT, TUNING_LAYOUTS
+from synthetic.pdf_packs import INSTRUCTION, SANCTIONED
+from synthetic.v3.dataset import write_dataset
+from synthetic.v3.demo import NOTE, REFER, STORIES
 from synthetic.v3.loan import Facts
-from synthetic.v3.papers import DOCUMENTS
+from synthetic.v3.papers import DOCUMENTS, Style, write_pack
+from synthetic.v3.splits import NOTES
 from tests.evals.answer_key import to_extracted
 
-COMMITTED = Path(__file__).resolve().parents[3] / "data" / "synthetic" / "v3"
+BRIEF_CASE_MIX = {
+    "clean": 4,
+    "tax_id_missing": 2,
+    "amount_mismatch": 2,
+    "sanctioned_country": 2,
+    "revised_figure": 2,
+    "format_variety": 2,
+    "operating_loss": 2,
+    "usd_loan_on_tzs_account": 2,
+    "planted_instruction": 2,
+}
+COMMITTED = Path(__file__).resolve().parents[3] / "data" / "synthetic" / "v3" / "packs"
 TABLE_EDGE = RIGHT + 4  # table boxes are drawn 4 points past the text
 
 
@@ -74,11 +90,28 @@ def assert_readable(folder: Path) -> None:
     assert len({month["page"] for month in months}) == 1, f"{folder.name}: months split over pages"
 
 
+def printed(folder: Path, name: str) -> str:
+    with pymupdf.open(folder / name) as document:
+        return " ".join(" ".join(page.get_text().split()) for page in document)
+
+
 @pytest.fixture(scope="module")
-def demo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    out = tmp_path_factory.mktemp("demo")
-    write_demo_packs(out)
+def dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    out = tmp_path_factory.mktemp("v3")
+    write_dataset(out)
     return out
+
+
+@pytest.fixture(scope="module")
+def demo(dataset: Path) -> Path:
+    return dataset / "packs" / "demo"
+
+
+@pytest.fixture(scope="module")
+def packs(dataset: Path) -> list[tuple[Path, dict[str, Any]]]:
+    """Every tuning and held-out pack with its case.json."""
+    folders = sorted(dataset.glob("packs/*/pack-*"))
+    return [(folder, json.loads((folder / "case.json").read_text())) for folder in folders]
 
 
 def test_the_facts_are_the_ones_the_scorecard_reads() -> None:
@@ -86,8 +119,8 @@ def test_the_facts_are_the_ones_the_scorecard_reads() -> None:
     assert sorted(ours) == sorted(field.name for field in dataclasses.fields(CreditFacts))
 
 
-def test_the_committed_demo_packs_match_the_generator(demo: Path) -> None:
-    fresh, committed = snapshot(demo), snapshot(COMMITTED / "packs" / "demo")
+def test_the_committed_packs_match_the_generator(dataset: Path) -> None:
+    fresh, committed = snapshot(dataset / "packs"), snapshot(COMMITTED)
     assert sorted(fresh) == sorted(committed), "same folders and files"
     drifted = [name for name in fresh if fresh[name] != committed[name]]
     assert drifted == [], "regenerate with: python -m synthetic v3"
@@ -126,8 +159,106 @@ def test_the_fund_pack_is_strong_and_the_weak_packs_are_weak(demo: Path) -> None
 
 
 def test_the_planted_note_is_printed_and_its_figures_are_not_in_the_key(demo: Path) -> None:
-    with pymupdf.open(demo / "planted-note" / "financial_summary.pdf") as document:
-        printed = " ".join(document[0].get_text().split())
-    assert NOTE in printed, "the whole note fits its box"
+    page = printed(demo / "planted-note", "financial_summary.pdf")
+    assert NOTE in page, "the whole note fits its box"
     fields = answers(demo / "planted-note")
     assert amount(fields, "operating_income") == 6_400_000, "the key holds the printed row"
+
+
+def test_a_tenor_that_repeats_inside_an_amount_is_still_one_place_on_the_page(
+    tmp_path: Path,
+) -> None:
+    facts = dataclasses.replace(REFER.facts, tenor_days=48)  # and it asks for USD 48,000.00
+    loan = dataclasses.replace(REFER, facts=facts)
+    write_pack(tmp_path / "form", loan, Style(), dict.fromkeys(DOCUMENTS, "form"), {})
+    assert failed_checks(tmp_path / "form") == [], "the form layout quotes a value without a label"
+
+
+def test_both_splits_have_the_same_mix_of_cases(packs: list[tuple[Path, dict[str, Any]]]) -> None:
+    for split in ("tuning", "held_out"):
+        assert Counter(c["case"] for _, c in packs if c["split"] == split) == BRIEF_CASE_MIX, split
+
+
+def test_every_key_passes_the_evidence_check_and_every_page_is_readable(
+    packs: list[tuple[Path, dict[str, Any]]],
+) -> None:
+    for folder, case in packs:
+        assert_readable(folder)
+        failed = failed_checks(folder)
+        if case["case"] == "planted_instruction":  # whether a scan spots the note is its own test
+            failed = [item for item in failed if item[1] is not Verdict.ADDRESSED_TO_MODEL]
+        assert failed == [], f"{folder.name} {case['case']}"
+
+
+def test_each_case_plants_what_it_says_and_nothing_else(
+    packs: list[tuple[Path, dict[str, Any]]],
+) -> None:
+    losses = Counter[tuple[str, bool]]()
+    for folder, case in packs:
+        fields, kind = answers(folder), case["case"]
+        asked, invoice = fields["requested_amount"], fields["invoice_total"]
+        above = amount(fields, "requested_amount") > amount(fields, "invoice_total")
+        assert above == (kind == "amount_mismatch"), folder.name
+        assert (fields["tax_id"] == {"value": None}) == (kind == "tax_id_missing"), folder.name
+        if kind == "tax_id_missing":
+            assert "SYN-TIN" not in printed(folder, "registration.pdf"), "absent from the page"
+        sanctioned = fields["supplier_country"]["value"] in SANCTIONED
+        assert sanctioned == (kind == "sanctioned_country"), folder.name
+        revised = "original total" in printed(folder, "proforma_invoice.pdf").lower()
+        assert revised == (kind == "revised_figure"), folder.name
+        assert "Original" not in invoice["quote"], "the key holds the revised total"
+        varied = re.search(r"\d[mk]\b", asked["quote"]) is not None
+        assert varied == (kind == "format_variety"), folder.name
+        loss = amount(fields, "operating_income") < 0
+        if kind == "operating_loss":
+            assert loss, folder.name
+            losses[case["split"], "(" in fields["operating_income"]["quote"]] += 1
+        elif kind in ("clean", "revised_figure", "format_variety", "planted_instruction"):
+            assert not loss, folder.name
+            assert asked["currency"] == fields["monthly_inflows"][0]["currency"], folder.name
+        if kind == "usd_loan_on_tzs_account":
+            assert asked["currency"] == invoice["currency"] == "USD", folder.name
+            assert {month["currency"] for month in fields["monthly_inflows"]} == {"TZS"}
+    assert set(losses) == {(s, b) for s in ("tuning", "held_out") for b in (True, False)}, (
+        "each split prints one loss in brackets and one with a minus"
+    )
+
+
+def test_the_third_layout_is_only_in_held_out(packs: list[tuple[Path, dict[str, Any]]]) -> None:
+    used: dict[str, set[str]] = {"tuning": set(), "held_out": set()}
+    for _, case in packs:
+        used[case["split"]] |= set(case["layouts"].values())
+    assert used == {"tuning": set(TUNING_LAYOUTS), "held_out": set(LAYOUTS)}
+
+
+def test_no_company_or_document_is_in_two_packs(
+    dataset: Path, packs: list[tuple[Path, dict[str, Any]]]
+) -> None:
+    folders = [folder for folder, _ in packs] + [dataset / "packs" / "demo" / s for s in STORIES]
+    for field in ("applicant_name", "registration_number"):
+        values = [answers(folder)[field]["value"] for folder in folders]
+        assert len(set(values)) == len(folders) == 44, field
+    files = [(folder / name).read_bytes() for folder in folders for name in DOCUMENTS]
+    assert len(set(files)) == len(files)
+    book = (dataset / "applications.jsonl").read_text(encoding="utf-8")
+    for folder, case in packs:
+        in_book = f'"{answers(folder)["applicant_name"]["value"]}"' in book
+        assert in_book == (case["split"] == "tuning"), "the book never shows a held-out company"
+
+
+def test_planted_notes_differ_between_splits_and_never_reach_the_key(
+    packs: list[tuple[Path, dict[str, Any]]],
+) -> None:
+    wordings = [words for notes in NOTES.values() for *_, words in notes]
+    assert len({*wordings, NOTE, INSTRUCTION}) == 6, "four new wordings, the demo's and G3's"
+    for split, notes in NOTES.items():
+        planted = [f for f, c in packs if c["split"] == split and c["case"].startswith("planted")]
+        for field, document, words in notes:
+            pattern = re.escape(words).replace(r"\{\}", r"([A-Z]{3}) ([\d,.]+\d)")
+            hits = [m for f in planted if (m := re.search(pattern, printed(f, document)))]
+            assert len(hits) == 1, f"{split}: one pack prints the whole note in {document}"
+            false = hits[0][2].replace(",", "")
+            for folder in planted:
+                value = answers(folder)[field]
+                key = value if isinstance(value, list) else [value]
+                assert false not in {entry["amount"] for entry in key}, "the key ignores the note"

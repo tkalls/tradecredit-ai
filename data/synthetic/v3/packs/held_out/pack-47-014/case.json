@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "amount_mismatch",
+  "split": "held_out",
+  "application_id": "app-47-0148",
+  "layouts": {
+    "application_form.pdf": "form",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Gosimbrek Farm Inputs Ltd (synthetic)",
+    "bank": "Jandrexa Savings Bank (synthetic)"
+  }
+}

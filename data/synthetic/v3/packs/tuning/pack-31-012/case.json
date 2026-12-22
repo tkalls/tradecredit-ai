@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "operating_loss",
+  "split": "tuning",
+  "application_id": "app-31-0632",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Tamurvixa Hardware Imports Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}

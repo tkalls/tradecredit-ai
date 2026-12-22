@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "tax_id_missing",
+  "split": "held_out",
+  "application_id": "app-47-0331",
+  "layouts": {
+    "application_form.pdf": "form",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "form"
+  },
+  "names": {
+    "applicant": "Chelibrova Water Systems Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

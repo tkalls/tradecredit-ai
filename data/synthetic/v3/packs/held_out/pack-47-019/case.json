@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "revised_figure",
+  "split": "held_out",
+  "application_id": "app-47-0340",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Havebrova Electrical Supplies Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

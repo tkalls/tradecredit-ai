@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "revised_figure",
+  "split": "tuning",
+  "application_id": "app-31-0523",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Lumobrova Medical Supplies Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

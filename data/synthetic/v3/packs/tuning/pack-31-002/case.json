@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "sanctioned_country",
+  "split": "tuning",
+  "application_id": "app-31-1144",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Ulbugruma Auto Parts Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}

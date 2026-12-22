@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "operating_loss",
+  "split": "held_out",
+  "application_id": "app-47-0184",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Sefubrova Homeware Imports Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}
