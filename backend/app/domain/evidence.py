@@ -11,7 +11,16 @@ from decimal import Decimal
 from enum import StrEnum
 
 from app.domain.documents import ParsedDocument
-from app.domain.extraction import Evidence
+from app.domain.extraction import (
+    DateField,
+    Evidence,
+    ExtractedApplication,
+    IntField,
+    MoneyField,
+    TextField,
+)
+
+type AnyField = TextField | IntField | DateField | MoneyField
 
 
 class Verdict(StrEnum):
@@ -19,6 +28,10 @@ class Verdict(StrEnum):
     ABSENT = "ABSENT"
     QUOTE_NOT_FOUND = "QUOTE_NOT_FOUND"
     VALUE_NOT_IN_QUOTE = "VALUE_NOT_IN_QUOTE"
+    WRONG_SIGN = "WRONG_SIGN"
+    WRONG_LABEL = "WRONG_LABEL"
+    WRONG_CURRENCY = "WRONG_CURRENCY"
+    MISSED = "MISSED"
     STITCHED = "STITCHED"
     SHARED_QUOTE = "SHARED_QUOTE"
     AMBIGUOUS_QUOTE = "AMBIGUOUS_QUOTE"
@@ -36,6 +49,27 @@ class FieldCheck:
 
 _NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)([km]?)(?![a-z])", re.IGNORECASE)
 _SCALE = {"": Decimal(1), "k": Decimal(1_000), "m": Decimal(1_000_000)}
+_PLAIN_NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
+MONEY_FIELDS = frozenset(
+    name
+    for name, field in ExtractedApplication.model_fields.items()
+    if field.annotation in (MoneyField, list[MoneyField])
+)
+
+_CODES = (
+    "TZS|USD|EUR|GBP|KES|UGX|RWF|BIF|ZAR|ZMW|MWK|MZN|ETB|NGN|GHS|EGP|AED|SAR|INR|PKR|CNY|JPY|CHF"
+)
+CURRENCY = rf"(?:(?<![A-Za-z])(?:US\$|TShs?|KShs?|{_CODES})(?![A-Za-z])|[$€£])\.?"
+MINUS = "[-\u2212\u2013]"  # hyphen, the Unicode minus, en dash
+# "Total - 5,000.00" uses the dash as a separator. A minus touches its number or currency, stands
+# between the two, or starts the line.
+_MINUS_BEFORE = re.compile(
+    rf"(?:(?<!\w){MINUS}(?:{CURRENCY}[ \t]*)?|{CURRENCY}[ \t]*{MINUS}[ \t]*"
+    rf"|^[ \t]*{MINUS}[ \t]+(?:{CURRENCY}[ \t]*)?)\Z"
+)
+_MINUS_AFTER = re.compile(rf"{MINUS}(?!\w)")
+_BRACKET_BEFORE = re.compile(rf"\([ \t]*(?:{CURRENCY}[ \t]*)?\Z")
+_BRACKET_AFTER = re.compile(rf"[ \t]*(?:{CURRENCY}[ \t]*)?\)")
 
 
 def find_quote(text: str, quote: str) -> tuple[int, int] | None:
@@ -85,18 +119,24 @@ def check_field(
     document = documents.get(evidence.document)
     if document is None:
         return FieldCheck(name, Verdict.QUOTE_NOT_FOUND)
-    found = _locate(document.pages, evidence.page, evidence.quote)
+    found = locate(document.pages, evidence.page, evidence.quote)
     if isinstance(found, Verdict):
         return FieldCheck(name, found)
     page, span = found
-    if not _value_in_quote(value_text, evidence.quote):
+    text = document.pages[page - 1]
+    places = find_value(value_text, text, span)
+    if not places:
         return FieldCheck(name, Verdict.VALUE_NOT_IN_QUOTE, page=page)
     if "..." in evidence.quote or "…" in evidence.quote:
         return FieldCheck(name, Verdict.STITCHED, page=page)
+    is_money = name.partition("[")[0] in MONEY_FIELDS  # "ninety (90) days" isn't a negative tenor
+    signs = {is_money and _is_negative(text, place) for place in places}
+    if value_text.startswith("-") not in signs:
+        return FieldCheck(name, Verdict.WRONG_SIGN, span, page)
     return FieldCheck(name, Verdict.OK, span, page)
 
 
-def _locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[int, int]] | Verdict:
+def locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[int, int]] | Verdict:
     """The one place the quote points at: its page and span, or why there isn't one.
 
     Rule 1: the quote is on the named page. A wrong page number alone isn't a wrong claim: if the
@@ -113,7 +153,7 @@ def _locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[in
     elsewhere = [number for number, text in enumerate(pages, start=1) if find_quotes(text, quote)]
     if len(elsewhere) != 1:
         return Verdict.QUOTE_NOT_FOUND
-    return _locate(pages, elsewhere[0], quote)
+    return locate(pages, elsewhere[0], quote)
 
 
 def flag_shared_quotes(
@@ -170,19 +210,47 @@ def flag_addressed_text(documents: Sequence[ParsedDocument]) -> tuple[FieldCheck
     )
 
 
-def _value_in_quote(value: str, quote: str) -> bool:
-    """A number matches a whole number in the quote; text matches whole words, case folded."""
-    if re.fullmatch(r"\d+(?:\.\d+)?", value):
-        return any(amount == Decimal(value) for amount in _printed_numbers(quote))
-    return any(_has_words(spelling, quote) for spelling in _date_spellings(value))
+def value_text(field: AnyField) -> str | None:
+    """A field's value in the form check_field compares with the quote."""
+    if isinstance(field, MoneyField):
+        return None if field.amount is None else format(field.amount, "f")
+    if isinstance(field, DateField):
+        # find_value also tries the written-out spellings ("20 Mar 2019") from this form.
+        return None if field.value is None else f"{field.value:%d/%m/%Y}"
+    return None if field.value is None else str(field.value)
 
 
-def _printed_numbers(quote: str) -> list[Decimal]:
-    """Every number in the quote as printed, commas dropped, "38.3k" and "49m" scaled out."""
+def find_value(value: str, text: str, span: tuple[int, int]) -> list[tuple[int, int]]:
+    """Every place in the quoted stretch of the page that prints this value, whatever its sign.
+
+    A number matches a whole printed number, commas dropped and "38.3k" or "49m" scaled out; text
+    matches whole words, case ignored. Reading the page and not the quote means a quote that cuts
+    a number short can't pass the short one off as the amount.
+    """
+    start, end = span
+    if _PLAIN_NUMBER.fullmatch(value):
+        size = abs(Decimal(value))
+        return [
+            match.span()
+            for match in _NUMBER.finditer(text)
+            if start <= match.start() < end
+            and Decimal(match[1].replace(",", "")) * _SCALE[match[2].lower()] == size
+        ]
     return [
-        Decimal(digits.replace(",", "")) * _SCALE[suffix.lower()]
-        for digits, suffix in _NUMBER.findall(quote)
+        match.span()
+        for spelling in _date_spellings(value)
+        for match in _whole_words(spelling).finditer(text)
+        if start <= match.start() and match.end() <= end
     ]
+
+
+def _is_negative(text: str, place: tuple[int, int]) -> bool:
+    """Whether the number printed here is a loss: a minus sign, or accounting brackets."""
+    start, end = place
+    before = text[text.rfind("\n", 0, start) + 1 : start]
+    if _MINUS_BEFORE.search(before) or _MINUS_AFTER.match(text, end):
+        return True
+    return bool(_BRACKET_BEFORE.search(before) and _BRACKET_AFTER.match(text, end))
 
 
 def _date_spellings(value: str) -> list[str]:
@@ -194,6 +262,6 @@ def _date_spellings(value: str) -> list[str]:
     return [value, f"{day.day} {day:%b %Y}", f"{day:%d %b %Y}", f"{day.day} {day:%B %Y}", str(day)]
 
 
-def _has_words(value: str, quote: str) -> bool:
-    words = r"\s+".join(re.escape(word) for word in value.casefold().split())
-    return re.search(rf"(?<![\w-]){words}(?![\w-])", quote.casefold()) is not None
+def _whole_words(value: str) -> re.Pattern[str]:
+    words = r"\s+".join(re.escape(word) for word in value.split())
+    return re.compile(rf"(?<![\w-]){words}(?![\w-])", re.IGNORECASE)
