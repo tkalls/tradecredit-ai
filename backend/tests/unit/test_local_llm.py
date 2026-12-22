@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from app.adapters.anthropic_llm import AnthropicLLM, render_documents
 from app.adapters.fake_llm import FakeLLM
 from app.adapters.local_llm import LocalLLM
+from app.adapters.saved_llm import SavedLLM
 from app.config import Settings
 from app.domain.documents import ParsedDocument
 from app.domain.errors import PermanentError
@@ -212,7 +213,7 @@ def settings(provider: str) -> Settings:
 
 @pytest.mark.parametrize(
     ("provider", "adapter"),
-    [("fake", FakeLLM), ("local", LocalLLM), ("anthropic", AnthropicLLM)],
+    [("fake", FakeLLM), ("saved", SavedLLM), ("local", LocalLLM), ("anthropic", AnthropicLLM)],
 )
 def test_main_picks_the_adapter_from_settings(provider: str, adapter: type) -> None:
     assert isinstance(build_llm(settings(provider)), adapter)

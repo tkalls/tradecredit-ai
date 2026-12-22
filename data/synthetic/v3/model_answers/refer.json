@@ -1,0 +1,287 @@
+{
+ "documents": "2c24c2dff8ce54dc6ff84568308a367968033e9bfc3e284f59504d5be3d19062",
+ "usage": {
+  "model": "local:qwen3-8b",
+  "effort": "none,temperature=0.7,top_p=0.8",
+  "input_tokens": 1647,
+  "output_tokens": 2274,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "latency_ms": 193453.0926669977
+ },
+ "answer": {
+  "applicant_name": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Applicant: Kesimvu Hardware Imports Ltd (synthetic)"
+   },
+   "value": "Kesimvu Hardware Imports Ltd"
+  },
+  "tax_id": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Taxpayer ID (TIN): SYN-TIN-418-227-Q"
+   },
+   "value": "SYN-TIN-418-227-Q"
+  },
+  "registration_number": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Registration number: SYN-REG-40718-Z"
+   },
+   "value": "SYN-REG-40718-Z"
+  },
+  "supplier_name": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Supplier: Lindqvale Tools Export Co (synthetic)"
+   },
+   "value": "Lindqvale Tools Export Co"
+  },
+  "supplier_country": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Country of origin: Norvania (synthetic)"
+   },
+   "value": "Norvania"
+  },
+  "invoice_total": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Total: USD 42,000.00"
+   },
+   "amount": "42000.00",
+   "currency": "USD"
+  },
+  "requested_amount": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Amount requested: USD 48,000.00"
+   },
+   "amount": "48000.00",
+   "currency": "USD"
+  },
+  "registration_date": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Date of incorporation: 12/05/2016"
+   },
+   "value": "2016-05-12"
+  },
+  "monthly_inflows": [
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Nov 2025, Credits: 21,400.00"
+    },
+    "amount": "21400.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Dec 2025, Credits: 24,150.00"
+    },
+    "amount": "24150.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Jan 2026, Credits: 19,800.00"
+    },
+    "amount": "19800.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Feb 2026, Credits: 20,650.00"
+    },
+    "amount": "20650.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Mar 2026, Credits: 22,900.00"
+    },
+    "amount": "22900.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Apr 2026, Credits: 23,300.00"
+    },
+    "amount": "23300.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: May 2026, Credits: 21,750.00"
+    },
+    "amount": "21750.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Jun 2026, Credits: 25,100.00"
+    },
+    "amount": "25100.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Jul 2026, Credits: 24,600.00"
+    },
+    "amount": "24600.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Aug 2026, Credits: 22,050.00"
+    },
+    "amount": "22050.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Sep 2026, Credits: 23,850.00"
+    },
+    "amount": "23850.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 0.95,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Month: Oct 2026, Credits: 24,400.00"
+    },
+    "amount": "24400.00",
+    "currency": "USD"
+   }
+  ],
+  "operating_income": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Operating income: USD 39,500.00"
+   },
+   "amount": "39500.00",
+   "currency": "USD"
+  },
+  "annual_debt_service": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Annual debt service: USD 19,800.00"
+   },
+   "amount": "19800.00",
+   "currency": "USD"
+  },
+  "current_assets": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current assets: USD 96,400.00"
+   },
+   "amount": "96400.00",
+   "currency": "USD"
+  },
+  "current_liabilities": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current liabilities: USD 58,100.00"
+   },
+   "amount": "58100.00",
+   "currency": "USD"
+  },
+  "cash_margin": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Cash margin deposited: USD 9,600.00"
+   },
+   "amount": "9600.00",
+   "currency": "USD"
+  },
+  "facility_type": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Facility type: Import loan"
+   },
+   "value": "Import loan"
+  },
+  "tenor_days": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Tenor: 90 days"
+   },
+   "value": 90
+  },
+  "incoterm": {
+   "confidence": 0.95,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Incoterm: CIF"
+   },
+   "value": "CIF"
+  }
+ }
+}

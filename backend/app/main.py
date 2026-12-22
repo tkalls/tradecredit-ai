@@ -3,6 +3,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import date
+from pathlib import Path
 
 import anthropic
 from fastapi import FastAPI
@@ -13,6 +14,7 @@ from app.adapters.local_llm import LocalLLM
 from app.adapters.policy_file import load_policy
 from app.adapters.pymupdf_pages import PyMuPDFPages
 from app.adapters.pymupdf_parser import PyMuPDFParser
+from app.adapters.saved_llm import SavedLLM
 from app.adapters.stores import open_stores
 from app.api.applications import create_app
 from app.api.dependencies import Dependencies
@@ -25,9 +27,12 @@ from app.services.pipeline import RetryPolicy, parse_step
 from app.services.score import score_step
 from app.workers.loop import Worker
 
+_DATASET = Path(__file__).parents[2] / "data" / "synthetic" / "v3"
+DEMO_PACKS, MODEL_ANSWERS = _DATASET / "packs" / "demo", _DATASET / "model_answers"
+
 
 def build_llm(settings: Settings) -> LLMProvider:
-    """The LLMProvider that TC_LLM_PROVIDER names: anthropic, local or fake."""
+    """The LLMProvider that TC_LLM_PROVIDER names: anthropic, local, saved or fake."""
     match settings.llm_provider:
         case "anthropic":
             client = anthropic.Anthropic(api_key=settings.anthropic_api_key, max_retries=2)
@@ -36,10 +41,14 @@ def build_llm(settings: Settings) -> LLMProvider:
             return LocalLLM(
                 settings.local_url, settings.local_model, sampling=settings.local_sampling
             )
+        case "saved":
+            return SavedLLM(MODEL_ANSWERS)
         case "fake":
             return FakeLLM({})
         case other:
-            raise ValueError(f"TC_LLM_PROVIDER must be anthropic, local or fake, not {other!r}")
+            raise ValueError(
+                f"TC_LLM_PROVIDER must be anthropic, local, saved or fake, not {other!r}"
+            )
 
 
 settings = Settings.from_env()

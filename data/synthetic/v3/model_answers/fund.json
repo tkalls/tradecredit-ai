@@ -1,0 +1,287 @@
+{
+ "documents": "908127a822dcd32a895ae4c2dd3c5748aa04b437616ec073b8d059c64c55c962",
+ "usage": {
+  "model": "local:qwen3-8b",
+  "effort": "none,temperature=0.7,top_p=0.8",
+  "input_tokens": 1687,
+  "output_tokens": 2416,
+  "cache_read_tokens": 0,
+  "cache_write_tokens": 0,
+  "latency_ms": 338676.86608299846
+ },
+ "answer": {
+  "applicant_name": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Applicant: Zandrivo Water Systems Ltd (synthetic)"
+   },
+   "value": "Zandrivo Water Systems Ltd"
+  },
+  "tax_id": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Taxpayer ID (TIN): SYN-TIN-733-509-Q"
+   },
+   "value": "SYN-TIN-733-509-Q"
+  },
+  "registration_number": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Registration number: SYN-REG-21864-Z"
+   },
+   "value": "SYN-REG-21864-Z"
+  },
+  "supplier_name": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Supplier: Hestrova Pumps Export Co (synthetic)"
+   },
+   "value": "Hestrova Pumps Export Co"
+  },
+  "supplier_country": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Country of origin: Drasvia (synthetic)"
+   },
+   "value": "Drasvia"
+  },
+  "invoice_total": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Total: USD 60,000.00"
+   },
+   "amount": "60000.00",
+   "currency": "USD"
+  },
+  "requested_amount": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Amount requested: USD 60,000.00"
+   },
+   "amount": "60000.00",
+   "currency": "USD"
+  },
+  "registration_date": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "registration.pdf",
+    "page": 1,
+    "quote": "Date of incorporation: 17/03/2009"
+   },
+   "value": "2009-03-17"
+  },
+  "monthly_inflows": [
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Nov 2025\n98,200.00\n91,400.00\n93,300.00"
+    },
+    "amount": "98200.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Dec 2025\n104,650.00\n96,800.00\n101,150.00"
+    },
+    "amount": "104650.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jan 2026\n95,300.00\n93,950.00\n102,500.00"
+    },
+    "amount": "95300.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Feb 2026\n99,750.00\n92,100.00\n110,150.00"
+    },
+    "amount": "99750.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Mar 2026\n108,400.00\n99,600.00\n118,950.00"
+    },
+    "amount": "108400.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Apr 2026\n112,900.00\n103,750.00\n128,100.00"
+    },
+    "amount": "112900.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "May 2026\n118,350.00\n107,200.00\n139,250.00"
+    },
+    "amount": "118350.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jun 2026\n121,700.00\n110,450.00\n150,500.00"
+    },
+    "amount": "121700.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Jul 2026\n116,050.00\n108,300.00\n158,250.00"
+    },
+    "amount": "116050.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Aug 2026\n109,800.00\n104,900.00\n163,150.00"
+    },
+    "amount": "109800.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Sep 2026\n113,250.00\n105,650.00\n170,750.00"
+    },
+    "amount": "113250.00",
+    "currency": "USD"
+   },
+   {
+    "confidence": 1.0,
+    "evidence": {
+     "document": "bank_statement.pdf",
+     "page": 1,
+     "quote": "Oct 2026\n119,600.00\n109,200.00\n181,150.00"
+    },
+    "amount": "119600.00",
+    "currency": "USD"
+   }
+  ],
+  "operating_income": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Operating income\nUSD 187,400.00"
+   },
+   "amount": "187400.00",
+   "currency": "USD"
+  },
+  "annual_debt_service": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Annual debt service\nUSD 51,200.00"
+   },
+   "amount": "51200.00",
+   "currency": "USD"
+  },
+  "current_assets": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current assets\nUSD 542,300.00"
+   },
+   "amount": "542300.00",
+   "currency": "USD"
+  },
+  "current_liabilities": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "financial_summary.pdf",
+    "page": 1,
+    "quote": "Current liabilities\nUSD 214,700.00"
+   },
+   "amount": "214700.00",
+   "currency": "USD"
+  },
+  "cash_margin": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Cash margin deposited: USD 18,000.00"
+   },
+   "amount": "18000.00",
+   "currency": "USD"
+  },
+  "facility_type": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Facility type: Letter of credit"
+   },
+   "value": "Letter of credit"
+  },
+  "tenor_days": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "application_form.pdf",
+    "page": 1,
+    "quote": "Tenor: 90 days"
+   },
+   "value": 90
+  },
+  "incoterm": {
+   "confidence": 1.0,
+   "evidence": {
+    "document": "proforma_invoice.pdf",
+    "page": 1,
+    "quote": "Incoterm: CIF"
+   },
+   "value": "CIF"
+  }
+ }
+}

@@ -4,7 +4,7 @@ A web app that reads a (synthetic) import-finance loan application, extracts its
 scores the borrower with a deterministic scorecard and recommends **Fund, Refer or Decline** with a
 credit memo that cites the lending policy. A human reviewer can override every decision.
 
-> Status: Week 0, scaffolding. Built over a 16-week systems design internship (Oct 2026 to Jan 2027).
+> Status: the path from upload to decision runs from end to end. Built over a 16-week systems design internship (Oct 2026 to Jan 2027).
 
 ## Architecture
 
@@ -15,7 +15,14 @@ behind a port and only extracts: plain code checks what it read, scores it and d
 
 ## Run locally
 
-From `backend/`: `uv sync`, then `uv run uvicorn app.main:app`. `.env.example` lists the settings.
+You need [uv](https://docs.astral.sh/uv/) and Node 24. No API key and no model: the four demo packs come with
+the answers a local model (Qwen3-8B) gave, and everything after the model runs for real.
+
+1. In `backend/`: `uv sync`, then `TC_LLM_PROVIDER=saved uv run uvicorn app.main:app`
+2. In `frontend/`: `npm ci`, then `npm run dev`
+3. Open <http://localhost:3100> and upload the five PDFs of a pack in `data/synthetic/v3/packs/demo/`
+
+For any other pack, set up a model first. `.env.example` lists the settings.
 
 ## Docs
 
