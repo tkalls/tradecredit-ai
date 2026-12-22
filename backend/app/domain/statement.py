@@ -32,8 +32,6 @@ _COLUMN = re.compile(
     re.IGNORECASE,
 )
 _MONTH_HEADING = re.compile(r"month|mwezi|period|date|tarehe", re.IGNORECASE)
-# What a model adds to a row's quote, though the page prints it only above the table.
-_ADDED = re.compile(rf"{_INFLOW.pattern}|\b(?:month|mwezi)\b|[:,|]+(?!\d)", re.IGNORECASE)
 _NOT_READ = MoneyField(amount=None, currency=None, confidence=0, evidence=None)
 
 
@@ -121,10 +119,11 @@ def with_every_month(
 def _quoted_as_printed(
     month: MoneyField, rows: Sequence[MonthRow], documents: Mapping[str, ParsedDocument]
 ) -> MoneyField:
-    """The month with its row's own words as the quote, if the model only added the headings.
+    """The month with its row's own words as the quote, if the model only added headings to them.
 
     "Month: Nov 2025, Credits: 21,400.00" is on no page: the headings are printed once, at the top.
-    Without them it has to be exactly one row's month and inflow. Anything else keeps its quote.
+    Without them it has to be exactly one row, up to its inflow or past it, or just that row's
+    month and inflow. Anything else keeps its quote.
     """
     evidence = month.evidence
     document = documents.get(evidence.document) if evidence else None
@@ -132,20 +131,34 @@ def _quoted_as_printed(
         return month
     if any(find_quotes(text, evidence.quote) for text in document.pages):
         return month
-    claimed = _ADDED.sub(" ", evidence.quote).split()
+    claimed = [word for part in evidence.quote.split() if (word := part.strip(",:;|"))]
+    headings = [_heading_words(text) for text in document.pages]
     printed = []
     for row in rows:
-        if row.document == document.name and row.inflow:
-            text = document.pages[row.page - 1]
-            name = _ROW.match(text, row.start)
-            if name and claimed == (name["month"] + " " + text[slice(*row.inflow)]).split():
-                printed.append((row.page, " ".join(text[row.start : row.inflow[1]].split())))
+        text = document.pages[row.page - 1] if row.document == document.name else ""
+        if not row.inflow or not text or text[slice(*row.inflow)] not in evidence.quote:
+            continue
+        whole = text[row.start : row.end].split()
+        up_to = text[row.start : row.inflow[1]].split()
+        name = match["month"].split() if (match := _ROW.match(text, row.start)) else []
+        added = headings[row.page - 1] - {word.casefold() for word in whole}
+        said = [word for word in claimed if word.casefold() not in added]
+        if said == name + text[slice(*row.inflow)].split() or (
+            len(said) >= len(up_to) and said == whole[: len(said)]
+        ):
+            printed.append((row.page, " ".join(up_to)))
     if len(printed) != 1:
         return month
     page, quote = printed[0]
     return month.model_copy(
         update={"evidence": evidence.model_copy(update={"page": page, "quote": quote})}
     )
+
+
+def _heading_words(text: str) -> set[str]:
+    """The words on lines without a digit: what a page prints around its figures."""
+    lines = (line for line in text.splitlines() if not any(char.isdigit() for char in line))
+    return {word.strip(",:;|").casefold() for line in lines for word in line.split()}
 
 
 def row_at(rows: Sequence[MonthRow], document: str, page: int, at: int) -> MonthRow | None:

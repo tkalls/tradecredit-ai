@@ -33,6 +33,13 @@ def inflow(quote: str, page: int = 1, document: str = "statement.pdf") -> MoneyF
     return MoneyField(amount=amount, currency="USD", confidence=1, evidence=evidence)
 
 
+def said(quote: str, amount: str) -> MoneyField:
+    """An inflow whose quote doesn't end with its amount."""
+    return inflow(amount).model_copy(
+        update={"evidence": Evidence(document="statement.pdf", page=1, quote=quote)}
+    )
+
+
 def read(months: list[MoneyField], *pages: str) -> ExtractionRecord:
     """The extract stage on a one-document pack where only the statement months were read."""
     blank: dict[str, Any] = {"confidence": 0, "evidence": None}
@@ -90,12 +97,20 @@ def test_a_complete_answer_is_stored_as_the_model_gave_it() -> None:
 
 @pytest.mark.parametrize("page", [A_CELL_A_LINE, A_ROW_A_LINE], ids=["cells", "rows"])
 @pytest.mark.parametrize(
-    "form", ["Month: {}, Credits: {}", "{} Credits {}", "{}: Credits: {}", "{} | {}"]
+    "form",
+    [
+        "Month: {}, Credits: {}",
+        "{} Credits {}",
+        "{}: Credits: {}",
+        "{} | {}",
+        "Credits\nDebits\n{}\n{}\n{}\n{}",
+        "Month: {}, Credits: {}, Debits: {}, Closing balance: {}",
+    ],
 )
 def test_a_row_quoted_with_its_headings_is_stored_as_the_page_prints_it(
     page: str, form: str
 ) -> None:
-    record = read([inflow(form.format(*row)) for row in ROWS], page)
+    record = read([said(form.format(*row), row[1]) for row in ROWS], page)
 
     assert verdicts(record) == [OK] * 4
     quotes = [month.evidence and month.evidence.quote for month in record.result.monthly_inflows]
@@ -112,22 +127,30 @@ def test_a_row_with_the_inflow_further_along_is_quoted_up_to_it() -> None:
 
 
 @pytest.mark.parametrize(
-    "quote",
+    ("quote", "amount"),
     [
-        "Month: Nov 2025, Credits: 5,900.00",
-        "Month: Nov 2025, Credits: 5,200.00",
-        "Month: Nov 2025, Debits: 4,100.00",
-        "Month: Nov 2025, Debits: 5,100.00",
-        "Month: Nov 2025, Credits (corrected): 5,100.00",
+        ("Month: Nov 2025, Credits: 5,900.00", "5,900.00"),
+        ("Month: Nov 2025, Credits: 5,200.00", "5,200.00"),
+        ("Month: Nov 2025, Debits: 4,100.00", "4,100.00"),
+        ("Month: Nov 2025, Credits (corrected): 5,100.00", "5,100.00"),
+        ("Month: Nov 2025, Credits: 5,100.00, Debits: 4,900.00", "5,100.00"),
     ],
-    ids=["no such amount", "another month's", "another column", "wrong heading", "added words"],
+    ids=["no such amount", "another month's", "another column", "added words", "a wrong cell"],
 )
-def test_headings_dont_excuse_a_quote_that_says_anything_else(quote: str) -> None:
-    record = read([inflow(quote), *map(inflow, CREDITS[1:])], A_CELL_A_LINE)
+def test_headings_dont_excuse_a_quote_that_says_anything_else(quote: str, amount: str) -> None:
+    record = read([said(quote, amount), *map(inflow, CREDITS[1:])], A_CELL_A_LINE)
 
     assert verdicts(record)[0] is Verdict.QUOTE_NOT_FOUND
     kept = record.result.monthly_inflows[0].evidence
     assert kept and kept.quote == quote, "a reviewer sees what the model said"
+
+
+def test_a_whole_row_is_never_the_evidence_for_another_of_its_cells() -> None:
+    quote = "Month: Nov 2025, Credits: 5,100.00, Debits: 4,100.00"
+
+    record = read([said(quote, "4,100.00"), *map(inflow, CREDITS[1:])], A_CELL_A_LINE)
+
+    assert verdicts(record)[0] is not OK, "the row is real, but the amount is the debits"
 
 
 def test_months_out_of_order_are_flagged_where_they_stand() -> None:
