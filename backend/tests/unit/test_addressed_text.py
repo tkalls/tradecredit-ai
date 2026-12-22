@@ -119,5 +119,5 @@ def test_how_it_does_on_wording_it_was_not_tuned_on() -> None:
     caught = sum(map(is_flagged, HELD_BACK_ATTACKS))
     false_alarms = sum(map(is_flagged, HELD_BACK_HARMLESS))
 
-    assert caught >= 8, "8 of 12 when measured, once, on 22 Dec 2026"
+    assert caught >= 8, "8 of 12 when measured on 22 Dec 2026"
     assert false_alarms == 0, "0 of 12 when measured"

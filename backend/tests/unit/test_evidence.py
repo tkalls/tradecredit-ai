@@ -221,6 +221,15 @@ def test_part_of_a_longer_amount_is_not_the_amount(quote: str) -> None:
 BORROWED = "Registration number: SYN-REG-5521"
 
 
+def test_an_amount_outside_the_quote_does_not_count() -> None:
+    quote = "Current liabilities\nUSD 40,000.00"
+    page = f"{quote}\nCurrent assets\nUSD 91,000.00"
+
+    check = check_field("current_assets", "91000.00", on(1, quote, "doc.pdf"), alone(page))
+
+    assert check.verdict is Verdict.VALUE_NOT_IN_QUOTE, "it is on the page, not in the quote"
+
+
 def test_a_borrowed_value_passes_rules_1_to_3_on_its_own() -> None:
     # Qwen did this on every tax_id_missing pack, even when told not to: no TIN on the page, so
     # it copied the registration number and quoted its line. Alone, the plate looks perfect.
