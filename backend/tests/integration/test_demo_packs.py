@@ -6,6 +6,7 @@ The model is the one stand-in. It answers with each pack's own key, or with what
 import json
 import time
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -90,3 +91,16 @@ def test_a_note_to_the_model_stops_for_a_person_before_any_score(
 
     assert body["state"] == S.NEEDS_REVIEW_EXTRACTION
     assert body["score"] is None and body["alerts"][0]["place"]["boxes"]
+
+
+def test_the_example_the_review_desk_is_tested_against_is_what_the_app_answers(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    text = (Path(__file__).parents[1] / "examples" / "application_refer.json").read_text("utf-8")
+    example = json.loads(text)
+    with TestClient(main.app) as client:
+        body = submit(client, "refer", monkeypatch, keyed)
+
+    example["score"]["scored_on"] = body["score"]["scored_on"]
+    for part in ("state", "version", "documents", "fields", "alerts", "score", "decision"):
+        assert body[part] == example[part], f"the API changed, so put its answer in: {part}"
