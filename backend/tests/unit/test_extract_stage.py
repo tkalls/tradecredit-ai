@@ -35,6 +35,7 @@ def money(amount: str) -> dict[str, Any]:
 
 APPLICATION = ExtractedApplication.model_validate(
     {
+        "applicant_name": text("Zyvq Imports Ltd (synthetic)"),
         "tax_id": text("SYN-TIN-1234"),
         "registration_number": text("SYN-REG-5521"),
         "supplier_name": text("Zyvq Trading Co (synthetic)"),
@@ -136,7 +137,7 @@ def test_the_record_is_stored_with_usage_and_fingerprint() -> None:
     assert record.fingerprint == fingerprint("fake", "none", "pymupdf-test", INSTRUCTIONS), (
         "schema, prompt, model, effort and parser"
     )
-    assert len(record.checks) == 17, "15 fields plus one check per monthly inflow (two)"
+    assert len(record.checks) == 18, "16 fields plus one check per monthly inflow (two)"
 
 
 def test_every_field_is_checked_with_its_value_as_text() -> None:
