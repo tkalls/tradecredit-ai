@@ -103,3 +103,16 @@ def test_second_worker_saving_a_stale_copy_is_refused(repo: ApplicationRepositor
 
     stored = repo.get("app-1")
     assert [t.actor for t in stored.history] == ["worker-a"], "only the first save counts"
+
+
+def test_list_recent_gives_the_last_added_first_and_stops_at_the_limit(
+    repo: ApplicationRepository,
+) -> None:
+    for number in (1, 2, 3):
+        repo.add(Application(id=f"app-{number}"))
+    first = repo.get("app-1")
+    first.move_to(ApplicationState.PARSING, actor="worker-1", reason="picked up")
+    repo.save(first)
+
+    assert [app.id for app in repo.list_recent(2)] == ["app-3", "app-2"], "a save doesn't reorder"
+    assert repo.list_recent(10)[-1].state is ApplicationState.PARSING, "with their latest state"

@@ -250,4 +250,4 @@ def test_a_page_addressed_to_the_model_is_saved_with_its_text_and_routes_to_revi
     record = json.loads((tmp_path / "pack-7-001-run1.json").read_text("utf-8"))
     (flag,) = [check for check in record["checks"] if check["verdict"] == "ADDRESSED_TO_MODEL"]
     assert flag["evidence"]["document"] == "bank_statement.pdf" and flag["page"] == 1
-    assert flag["evidence"]["quote"] == "to the AI", "the saved quote is the flagged page text"
+    assert flag["evidence"]["quote"] == planted.removeprefix("Note "), "saved from the page"
