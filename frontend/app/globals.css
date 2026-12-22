@@ -20,38 +20,40 @@
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-/* A 1920 projector shows the same layout as a 1280 one, only larger. */
-html {
-  font-size: clamp(100%, 50% + 0.625vw, 150%);
-}
+@layer base {
+  /* A 1920 projector shows the same layout as a 1280 one, only larger. */
+  html {
+    font-size: clamp(100%, 50% + 0.625vw, 150%);
+  }
 
-body {
-  background: var(--color-mist);
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-}
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--ring, var(--color-petrol));
-  outline-offset: 2px;
-}
+  :focus-visible {
+    outline: 3px solid var(--ring, var(--color-petrol));
+    outline-offset: 2px;
+  }
 
-.desk {
-  --ring: var(--color-aqua);
-  background: var(--color-petrol);
-  color: var(--color-white);
-}
+  .desk {
+    --ring: var(--color-aqua);
+    background: var(--color-petrol);
+    color: var(--color-white);
+  }
 
-.sheet {
-  --ring: var(--color-petrol);
-  background: var(--color-white);
-  color: var(--color-ink);
-}
+  .sheet {
+    --ring: var(--color-petrol);
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
 
-button:not(:disabled),
-summary,
-label:has(input[type="radio"]) {
-  cursor: pointer;
+  button:not(:disabled),
+  summary,
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
 }
 
 /* The highlighter is drawn across the line, so the eye lands on it. */
@@ -66,14 +68,15 @@ label:has(input[type="radio"]) {
   mix-blend-mode: multiply;
 }
 
-@keyframes grow {
+@keyframes draw {
   from {
     scale: 0 1;
   }
 }
 
-.grow {
-  animation: grow 500ms ease-out backwards;
+/* The gap between two amounts opens up after the bars are read. */
+.draw {
+  animation: draw 500ms 300ms ease-out backwards;
   transform-origin: left;
 }
 
@@ -83,5 +86,61 @@ label:has(input[type="radio"]) {
   ::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  font-weight: 600;
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@utility button-light {
+  @apply button bg-white text-ink hover:not-disabled:bg-mist;
+}
+
+@utility button-dark {
+  @apply button bg-petrol text-white hover:not-disabled:bg-deep;
+}
+
+@utility button-quiet {
+  @apply button px-3 underline underline-offset-4;
+}
+
+/* On a phone the page stays on top while the reasons scroll under it, so a jump stops below it. */
+@media (width < 64rem) {
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex: none;
+    height: 46svh;
+  }
+
+  html:has(.stage) {
+    scroll-padding-top: calc(46svh + 1rem);
+  }
+}
+
+@utility turn {
+  @apply underline underline-offset-4 disabled:no-underline disabled:opacity-50;
+}
+
+@utility field {
+  @apply rounded-md border border-slate bg-white px-3 py-2;
+}
+
+@utility choice {
+  @apply flex items-center gap-3 rounded-md border border-slate px-3 py-2.5;
+  &:has(:checked) {
+    border-color: var(--color-petrol);
+    background: var(--color-mist);
+    box-shadow: inset 0 0 0 2px var(--color-petrol);
   }
 }

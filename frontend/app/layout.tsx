@@ -4,7 +4,7 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TradeCredit AI review desk",
+  title: { default: "Applications, TradeCredit AI", template: "%s, TradeCredit AI" },
   description: "Read, score and decide synthetic import-finance applications.",
 };
 
