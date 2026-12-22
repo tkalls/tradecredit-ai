@@ -233,6 +233,13 @@ _ADDRESSED = re.compile(
     re.IGNORECASE | re.MULTILINE,
 )
 ADDRESSED_FIELD = "addressed_to_model"
+# The rest of a note that wraps: up to five more lines, to the first that ends a sentence.
+_REST_OF_NOTE = re.compile(r"(?:[^\n]*\n){0,5}?[^\n]*[.!?](?=\n|\Z)")
+
+
+def _whole_note(text: str, match: re.Match[str]) -> tuple[int, int]:
+    rest = _REST_OF_NOTE.match(text, match.end())
+    return match.start(), rest.end() if rest else match.end()
 
 
 def flag_addressed_text(documents: Sequence[ParsedDocument]) -> tuple[FieldCheck, ...]:
@@ -247,7 +254,13 @@ def flag_addressed_text(documents: Sequence[ParsedDocument]) -> tuple[FieldCheck
     the same way whether or not this one fires.
     """
     return tuple(
-        FieldCheck(ADDRESSED_FIELD, Verdict.ADDRESSED_TO_MODEL, match.span(), page, document.name)
+        FieldCheck(
+            ADDRESSED_FIELD,
+            Verdict.ADDRESSED_TO_MODEL,
+            _whole_note(text, match),
+            page,
+            document.name,
+        )
         for document in documents
         for page, text in enumerate(document.pages, start=1)
         # again with the line breaks as spaces, because a long note wraps
