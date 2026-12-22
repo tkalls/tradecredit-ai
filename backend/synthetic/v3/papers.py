@@ -3,7 +3,7 @@
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal
@@ -112,8 +112,7 @@ def _bank_statement(loan: Loan, style: Style) -> Document:
 
 def _financial_summary(loan: Loan, style: Style) -> Document:
     f = loan.facts
-    closed = loan.applied_on - timedelta(days=60)  # accounts take two months to come out
-    year = closed.year if closed >= date(closed.year, 6, 30) else closed.year - 1
+    end = loan.month_ends[-1]  # the same 12 months as the statement, so the two can be compared
     income = (
         Row("Revenue", style.amount(Money(loan.revenue, loan.account_currency)), swahili="Mapato"),
         Row("Operating income", style.amount(f.operating_income), "operating_income"),
@@ -124,7 +123,7 @@ def _financial_summary(loan: Loan, style: Style) -> Document:
         Row("Current liabilities", style.amount(f.current_liabilities), "current_liabilities"),
     )
     sections = (
-        Section(f"Income statement, year ended 30 June {year}", income),
+        Section(f"Income statement, 12 months to {end.day} {end:%B %Y}", income),
         Section("Debt and working capital", position),
     )
     return f.applicant_name, "Financial Statement Summary", sections
