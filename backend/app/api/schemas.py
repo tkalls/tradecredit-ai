@@ -167,7 +167,8 @@ class _OfficerAction(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
     version: int
-    reason: str = Field(min_length=1, max_length=1000)
+    # Postgres text can't hold a NUL, so refuse it here with a 422.
+    reason: str = Field(min_length=1, max_length=1000, pattern=r"^[^\x00]*$")
 
 
 class CorrectionIn(BaseModel):

@@ -56,8 +56,12 @@ def settle_fields(
     Raises BadCorrection, naming the field, for a bad value or a flagged field with no answer.
     """
     with uow:
+        _waiting(uow, action, ApplicationState.NEEDS_REVIEW_EXTRACTION)
+    # Between the two blocks, because inside one it needs a second database connection, and a burst
+    # of officers would each hold one and wait for another. The second check covers the gap.
+    record = extractions.get(action.application_id)
+    with uow:
         application = _waiting(uow, action, ApplicationState.NEEDS_REVIEW_EXTRACTION)
-        record = extractions.get(application.id)
         earlier = uow.reviews.corrections(application.id)
         before = facts_by_name(record, earlier)
         after = _read(answers, before)

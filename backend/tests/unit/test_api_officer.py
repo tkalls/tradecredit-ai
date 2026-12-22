@@ -118,11 +118,14 @@ def test_a_bad_answer_is_422_and_names_the_field(change: dict[str, Any]) -> None
     assert desk.stored().state is S.NEEDS_REVIEW_EXTRACTION, "nothing happened"
 
 
+@pytest.mark.parametrize("reason", [" ", "read it\x00"], ids=["blank", "a NUL"])
 @each_endpoint
-def test_a_reason_is_required(path: str, state: ApplicationState, body: dict[str, Any]) -> None:
+def test_a_usable_reason_is_required(
+    path: str, state: ApplicationState, body: dict[str, Any], reason: str
+) -> None:
     desk, version = desk_in(state)
 
-    response = post(desk, f"app-1/{path}", {**body, "version": version, "reason": " "})
+    response = post(desk, f"app-1/{path}", {**body, "version": version, "reason": reason})
 
     assert response.status_code == 422
     assert desk.stored().state is state, "nothing happened"

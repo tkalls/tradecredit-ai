@@ -3,15 +3,16 @@
 import threading
 from collections.abc import Callable
 from dataclasses import replace
+from typing import Self
 
 import pytest
 
-from app.adapters.memory import InMemoryApplicationRepository
+from app.adapters.memory import InMemoryApplicationRepository, InMemoryUnitOfWork
 from app.domain.application import Application, ApplicationState
 from app.domain.decision import Correction
 from app.domain.evidence import FieldCheck, Verdict
 from app.domain.facts import BadCorrection, facts_from
-from app.domain.ports import ApplicationNotFound, Job, StaleApplication
+from app.domain.ports import ApplicationNotFound, ExtractionRecord, Job, StaleApplication
 from app.domain.score import Outcome
 from app.services.fields import fields_to_review
 from app.services.pipeline import RetryPolicy, run_job
@@ -67,6 +68,34 @@ def test_settled_fields_go_to_scoring_with_what_changed_in_the_audit_log() -> No
     assert facts.current_assets is not None and facts.current_assets.amount == 190_000
     assert (facts.tax_id, facts.incoterm) == (TAX_ID, "CIF"), "what the scorecard will read"
     assert desk.queue.jobs == [(job_id, "app-1")], "a worker is asked to carry on"
+
+
+class WatchedUnitOfWork(InMemoryUnitOfWork):
+    is_open = False
+
+    def __enter__(self) -> Self:
+        self.is_open = True
+        return super().__enter__()
+
+    def __exit__(self, *args: object) -> None:
+        super().__exit__(*args)
+        self.is_open = False
+
+
+def test_no_record_is_read_while_a_unit_of_work_is_open(monkeypatch: pytest.MonkeyPatch) -> None:
+    """In Postgres that takes a second connection, and a burst of officers would lock up."""
+    uow = WatchedUnitOfWork()
+    desk = Desk(uow=uow)
+    desk.extract("tax_id")
+    version = desk.add(S.NEEDS_REVIEW_EXTRACTION)
+    read = desk.extractions.get
+
+    def get(application_id: str) -> ExtractionRecord:
+        assert not uow.is_open
+        return read(application_id)
+
+    monkeypatch.setattr(desk.extractions, "get", get)
+    settle(desk, action(version), Answer("tax_id", TAX_ID))
 
 
 def test_the_worker_carries_on_from_scoring() -> None:
