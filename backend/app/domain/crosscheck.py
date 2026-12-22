@@ -83,7 +83,8 @@ _ONLY_MARKS = re.compile(_MARKS)
 
 # What has to follow a field's label before a blank counts as missed. Brackets and a second
 # language may come first: "Tenor (days):", "Total / Jumla".
-_GAP = r"(?:[ \t]*\([^()\n]*\))?(?:[ \t]*/[^:\n\d]*)?[ \t]*:?"
+# The limits and the *+ keep a page of labels or spaces from being read once per label or space.
+_GAP = r"(?:[ \t]*\([^()\n]{0,60}\))?(?:[ \t]*/[^:\n\d]{0,60})?[ \t]*+:?"
 _NUMBER_NEXT = re.compile(rf"{_GAP}{_MARKS}\d[\d,.]*(?![\d,.]|/\d|\s?%)")
 _ID_NEXT = re.compile(rf"{_GAP}\s*(?:[a-z.]{{1,5}}[ \t]+)?(?:[^\s\d:]*\d){{4}}", re.IGNORECASE)
 _DATE_NEXT = re.compile(

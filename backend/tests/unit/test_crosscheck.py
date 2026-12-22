@@ -1,5 +1,6 @@
 """crosscheck: the label, the currency and the blanks around a value that is really on the page."""
 
+import time
 from datetime import date
 from decimal import Decimal
 
@@ -259,3 +260,17 @@ def test_a_failed_check_is_never_softened() -> None:
     for failed in set(Verdict) - {Verdict.OK, Verdict.ABSENT}:
         before = [FieldCheck("current_assets", failed)]
         assert crosscheck(fields, before, documents) == tuple(before), "it keeps its own reason"
+
+
+@pytest.mark.parametrize(
+    "page",
+    ["Total / " * 25_000, "Tenor (" * 25_000, "TIN" + " " * 200_000, "Supplier" + "\n" * 200_000],
+    ids=["slashes", "brackets", "spaces", "line breaks"],
+)
+def test_a_hostile_page_cannot_hold_up_the_worker(page: str) -> None:
+    began = time.perf_counter()
+
+    for name in ("invoice_total", "tenor_days", "tax_id", "supplier_name"):
+        verdict(name, BLANK, page)
+
+    assert time.perf_counter() - began < 5, "under a second on a laptop; minutes if it backtracks"

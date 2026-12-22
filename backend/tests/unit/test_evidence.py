@@ -5,6 +5,7 @@ import pytest
 from app.domain.documents import ParsedDocument
 from app.domain.evidence import (
     ADDRESSED_FIELD,
+    MAX_REPEATS,
     FieldCheck,
     Verdict,
     check_field,
@@ -350,6 +351,18 @@ def test_a_name_printed_twice_on_the_page_passes() -> None:
     check = check_field("supplier_name", "Qevz Export Co", evidence, documents)
 
     assert check.verdict is Verdict.OK, "letterhead and sender line are the same fact"
+
+
+def test_a_line_printed_over_and_over_goes_to_a_person() -> None:
+    line = "Tenor: 90 days"
+
+    def verdict(times: int) -> Verdict:
+        page = "\n".join([line] * times)
+        documents = {"form.pdf": ParsedDocument("form.pdf", (page,), parser="test")}
+        return check_field("tenor_days", "90", on(1, line, document="form.pdf"), documents).verdict
+
+    assert verdict(MAX_REPEATS) is Verdict.OK
+    assert verdict(MAX_REPEATS + 1) is Verdict.AMBIGUOUS_QUOTE
 
 
 def test_no_value_and_no_evidence_is_absent() -> None:

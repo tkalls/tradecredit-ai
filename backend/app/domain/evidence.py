@@ -61,6 +61,7 @@ _CODES = (
     "TZS|USD|EUR|GBP|KES|UGX|RWF|BIF|ZAR|ZMW|MWK|MZN|ETB|NGN|GHS|EGP|AED|SAR|INR|PKR|CNY|JPY|CHF"
 )
 CURRENCY = rf"(?:(?<![A-Za-z])(?:US\$|TShs?|KShs?|{_CODES})(?![A-Za-z])|[$€£])\.?"
+MAX_REPEATS = 50  # every repeat is read again, so a page of nothing else would hold up the worker
 MINUS = "[-\u2212\u2013]"  # hyphen, the Unicode minus, en dash
 # "Total - 5,000.00" uses the dash as a separator. A minus touches its number or currency, stands
 # between the two, or starts the line.
@@ -144,10 +145,12 @@ def locate(pages: Sequence[str], named: int, quote: str) -> tuple[int, tuple[int
     quote is on exactly one other page of the same document, that page is the evidence.
     Repeats: a quote of bare digits ("2026", "30") must be printed once on its page. Printed twice,
     it could be two different facts. A name printed twice (letterhead and "From:") is one fact.
+    Printed more than MAX_REPEATS times, no honest page looks like that.
     """
     if 1 <= named <= len(pages):
         spans = find_quotes(pages[named - 1], quote)
-        if len(spans) > 1 and not any(char.isalpha() for char in quote):
+        bare_digits = not any(char.isalpha() for char in quote)
+        if len(spans) > (1 if bare_digits else MAX_REPEATS):
             return Verdict.AMBIGUOUS_QUOTE
         if spans:
             return named, spans[0]
