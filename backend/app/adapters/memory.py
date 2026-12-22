@@ -38,6 +38,8 @@ class InMemoryApplicationRepository:
             raise ApplicationNotFound(application.id)
         if stored.version != application.version:
             raise StaleApplication(application.id)
+        if application.history[: len(stored.history)] != stored.history:
+            raise ValueError(f"{application.id}: a save can only add to the audit log")
         application.version += 1
         self._items[application.id] = copy.deepcopy(application)
 
@@ -74,15 +76,21 @@ class InMemoryUnitOfWork:
         # The API threads and the worker thread share one unit of work, so one `with` block at a
         # time: otherwise one block's rollback could throw away another's uncommitted add.
         self._lock = threading.RLock()
+        self._inside = False
 
     def __enter__(self) -> Self:
         self._lock.acquire()
+        if self._inside:
+            self._lock.release()
+            raise RuntimeError("this thread is already inside a unit of work")
+        self._inside = True
         return self
 
     def __exit__(self, *args: object) -> None:
         try:
             self.rollback()
         finally:
+            self._inside = False
             self._lock.release()
 
     def commit(self) -> None:
@@ -111,6 +119,9 @@ class InMemoryJobQueue:
         except IndexError:
             return None
         return Job(id=job_id, application_id=application_id)
+
+    def done(self, job: Job) -> None:
+        """take() already removed it. No leases: a dead process takes this queue with it."""
 
 
 class InMemoryFileStorage:

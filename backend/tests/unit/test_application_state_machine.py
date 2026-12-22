@@ -244,6 +244,32 @@ def test_a_refused_move_says_what_was_asked() -> None:
 # Data coming in from outside (the database, an API body) ---------------------------------------
 
 
+def test_a_stored_application_comes_back_with_its_history_and_carries_on() -> None:
+    saved = Application(id="app-1")
+    saved.move_to(S.PARSING, actor="worker", reason="picked up")
+    saved.move_to(S.EXTRACTING, actor="worker", reason="text saved")
+
+    loaded = Application.restore("app-1", S.EXTRACTING, 2, saved.history)
+
+    assert (loaded.state, loaded.version) == (S.EXTRACTING, 2)
+    assert loaded.history == saved.history, "the same moves, by the same people, at the same times"
+    loaded.move_to(S.SCORING, actor="worker", reason="fields saved")
+    assert len(loaded.history) == 3, "a new move goes on the end"
+    assert len(saved.history) == 2, "and only on the loaded copy"
+
+
+@pytest.mark.parametrize("kept", [(0, 1), (0, 2), (1, 0, 2)], ids=["no end", "gap", "shuffled"])
+def test_a_log_that_does_not_lead_to_the_state_is_refused(kept: tuple[int, ...]) -> None:
+    saved = Application(id="app-1")
+    saved.move_to(S.PARSING, actor="worker", reason="picked up")
+    saved.move_to(S.EXTRACTING, actor="worker", reason="text saved")
+    saved.move_to(S.SCORING, actor="worker", reason="fields saved")
+    entries = [saved.history[index] for index in kept]
+
+    with pytest.raises(ValueError, match="audit log"):
+        Application.restore("app-1", S.SCORING, 3, entries)
+
+
 def test_plain_strings_become_real_states() -> None:
     application = Application(id="app-1", state="EXTRACTING")  # type: ignore[arg-type]
 

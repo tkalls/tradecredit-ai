@@ -45,7 +45,8 @@ class ApplicationRepository(Protocol):
 
         Raises ApplicationNotFound if it was never added, and StaleApplication if its version no
         longer matches the stored one (another worker saved first). On success the version goes up
-        by one, both on the stored copy and on the object passed in.
+        by one, both on the stored copy and on the object passed in. ValueError if the audit log
+        doesn't start with the stored one: a save adds to it and never rewrites it.
         """
         ...
 
@@ -80,6 +81,8 @@ class UnitOfWork(Protocol):
 
     Use it in a `with` block. Changes made through its repositories only stick if commit() is
     called. Leaving the block without commit(), or because of an error, rolls them back.
+    One object can serve many threads. A block inside a block on the same thread is a
+    RuntimeError: leaving the inner one could undo the outer one's work.
     """
 
     @property
@@ -107,6 +110,7 @@ class Job:
 
     id: str
     application_id: str
+    attempt: int = 1  # how many times it has been taken, this one included
 
 
 class JobQueue(Protocol):
@@ -117,7 +121,16 @@ class JobQueue(Protocol):
         ...
 
     def take(self) -> Job | None:
-        """The oldest job, removed from the rail. None if the rail is empty."""
+        """The oldest job nobody is working on, now leased to the caller. None if there is none.
+
+        A queue that outlives its workers gives the job out again if done() isn't called before
+        the lease runs out, with `attempt` one higher, however many times that happens.
+        """
+        ...
+
+    def done(self, job: Job) -> None:
+        """Take a finished job off the rail. Does nothing if its lease ran out and another worker
+        has it now."""
         ...
 
 
