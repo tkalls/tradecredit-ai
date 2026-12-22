@@ -25,6 +25,8 @@ class Settings:
     local_model: str = DEFAULT_LOCAL_MODEL
     local_temperature: float = DEFAULT_LOCAL_TEMPERATURE
     local_top_p: float = DEFAULT_LOCAL_TOP_P
+    # Empty means in memory. repr=False because the URL holds the password.
+    database_url: str = field(default="", repr=False)
 
     @property
     def local_sampling(self) -> dict[str, float]:
@@ -44,4 +46,5 @@ class Settings:
                 os.environ.get("TC_LOCAL_TEMPERATURE") or DEFAULT_LOCAL_TEMPERATURE
             ),
             local_top_p=float(os.environ.get("TC_LOCAL_TOP_P") or DEFAULT_LOCAL_TOP_P),
+            database_url=os.environ.get("TC_DATABASE_URL", ""),
         )

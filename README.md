@@ -6,15 +6,16 @@ credit memo that cites the lending policy. A human reviewer can override every d
 
 > Status: Week 0, scaffolding. Built over a 16-week systems design internship (Oct 2026 to Jan 2027).
 
-## Architecture (planned)
+## Architecture
 
-Next.js frontend -> FastAPI (validates, enqueues, returns 202 + job id) -> Redis queue -> Celery worker
-running Parse -> Extract -> Score -> Decide. Postgres + pgvector for data and embeddings, S3 for raw PDFs.
-Claude (extraction, memo) and Voyage AI (embeddings) sit behind adapter ports.
+FastAPI validates an upload, queues a job and answers 202. A worker runs Parse -> Extract -> Score -> Decide, and
+stops for a person when a check fails or the answer is Refer. Everything is kept in memory, or in Postgres when
+`TC_DATABASE_URL` is set, the job queue included ([ADR-0002](docs/adr/0002-jobs-in-postgres.md)). The model sits
+behind a port and only extracts: plain code checks what it read, scores it and decides.
 
 ## Run locally
 
-Coming in Week 2 (`docker compose up`).
+From `backend/`: `uv sync`, then `uv run uvicorn app.main:app`. `.env.example` lists the settings.
 
 ## Docs
 

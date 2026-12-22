@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Cheluvrimo Auto Parts Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cheluvrimo Auto Parts Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-563-380-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-563-380-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-36301-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-36301-Z"
+    },
+    "supplier_name": {
+      "value": "Hestavrik Motor Spares Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Hestavrik Motor Spares Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Ustrelle (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Ustrelle (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "13800.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 13,800.00"
+    },
+    "requested_amount": {
+      "amount": "13800.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 13.8k"
+    },
+    "registration_date": {
+      "value": "2022-09-16",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 16 Sep 2022"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "8730.18",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,730.18"
+      },
+      {
+        "amount": "8605.87",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,605.87"
+      },
+      {
+        "amount": "8008.61",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,008.61"
+      },
+      {
+        "amount": "8810.26",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,810.26"
+      },
+      {
+        "amount": "8298.02",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,298.02"
+      },
+      {
+        "amount": "9805.21",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "9,805.21"
+      },
+      {
+        "amount": "9275.21",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "9,275.21"
+      },
+      {
+        "amount": "10142.92",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "10,142.92"
+      },
+      {
+        "amount": "8860.94",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,860.94"
+      },
+      {
+        "amount": "8982.45",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,982.45"
+      },
+      {
+        "amount": "9091.66",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "9,091.66"
+      },
+      {
+        "amount": "8662.61",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "8,662.61"
+      }
+    ],
+    "operating_income": {
+      "amount": "20460.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 20,460.00"
+    },
+    "annual_debt_service": {
+      "amount": "8090.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 8,090.00"
+    },
+    "current_assets": {
+      "amount": "42010.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 42,010.00"
+    },
+    "current_liabilities": {
+      "amount": "38880.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 2,
+      "quote": "USD 38,880.00"
+    },
+    "cash_margin": {
+      "amount": "2760.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 2,760.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "120 days"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "FOB"
+    }
+  }
+}

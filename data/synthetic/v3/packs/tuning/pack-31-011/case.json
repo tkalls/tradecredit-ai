@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "clean",
+  "split": "tuning",
+  "application_id": "app-31-0815",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "ledger",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Nupervixa Medical Supplies Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}

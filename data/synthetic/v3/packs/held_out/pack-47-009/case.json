@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "clean",
+  "split": "held_out",
+  "application_id": "app-47-0381",
+  "layouts": {
+    "application_form.pdf": "form",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "form",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Yorimbrek Hardware Imports Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

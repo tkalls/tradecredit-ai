@@ -7,11 +7,12 @@ audit log) with who made it, why, and when.
 The three decisions behind the table (5 Nov 2026) are in docs/design.md section 6 and ADR-0001.
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 from types import MappingProxyType
+from typing import Self
 
 
 class ApplicationState(StrEnum):
@@ -81,6 +82,23 @@ class Application:
         self._state = ApplicationState(state)
         self._history: list[Transition] = []
         self.version = version
+
+    @classmethod
+    def restore(
+        cls, id: str, state: ApplicationState, version: int, history: Iterable[Transition]
+    ) -> Self:
+        """For repositories: an application as it was saved, with its audit log.
+
+        Raises ValueError if the log has a gap or doesn't end in `state`. The moves aren't checked
+        against today's ALLOWED_TRANSITIONS: they happened, whatever the table says now.
+        """
+        application = cls(id, state, version)
+        application._history = list(history)
+        ends = [entry.to_state for entry in application._history]
+        next_starts = [entry.from_state for entry in application._history[1:]]
+        if ends and ends != [*next_starts, application.state]:
+            raise ValueError(f"{id}: the audit log doesn't lead to {application.state}")
+        return application
 
     @property
     def state(self) -> ApplicationState:
