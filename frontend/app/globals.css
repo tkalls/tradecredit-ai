@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-petrol: #12424f; /* the desk the documents lie on, and what you can press */
+  --color-deep: #0c313b;
+  --color-tide: #3a6b78;
+  --color-foam: #bdd3d8;
+  --color-mist: #eef2f2;
+  --color-rule: #c6d2d5;
+  --color-ink: #0b2730;
+  --color-slate: #465f67;
+  --color-aqua: #86dfea; /* the highlighter: this is the line that was read */
+  --color-amber: #ffb31f; /* a person is needed, and nothing else */
+  --color-amber-wash: #fff1cf;
+  --color-amber-ink: #6b4100;
+  --color-fund: #146c47;
+  --color-decline: #a2322a;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* A 1920 projector shows the same layout as a 1280 one, only larger. */
+html {
+  font-size: clamp(100%, 50% + 0.625vw, 150%);
+}
+
+body {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring, var(--color-petrol));
+  outline-offset: 2px;
+}
+
+.desk {
+  --ring: var(--color-aqua);
+  background: var(--color-petrol);
+  color: var(--color-white);
+}
+
+.sheet {
+  --ring: var(--color-petrol);
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+button:not(:disabled),
+summary,
+label:has(input[type="radio"]) {
+  cursor: pointer;
+}
+
+/* The highlighter is drawn across the line, so the eye lands on it. */
+@keyframes mark {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.mark {
+  animation: mark 450ms ease-out backwards;
+  mix-blend-mode: multiply;
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+.grow {
+  animation: grow 500ms ease-out backwards;
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
