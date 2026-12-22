@@ -34,7 +34,7 @@ from synthetic.v3.book import BOOK_SEED, BOOK_SIZE, Application, draw
 from synthetic.v3.measure import auc
 from tests.evals.answer_key import to_extracted
 
-SCORED_ON = date(2026, 12, 22)  # fixed, so a rerun on another day gives the same table
+SCORED_ON = date(2026, 12, 22)  # for packs: fixed, so a rerun on another day gives the same table
 RESAMPLES = 400
 
 
@@ -58,7 +58,8 @@ def credit_facts(facts: book_shapes.Facts) -> CreditFacts:
 def score_book(book: Sequence[Application], reference: ReferenceData) -> list[Scored]:
     return [
         Scored(
-            score(f"book-{i}", credit_facts(app.loan.facts), reference, SCORED_ON), app.defaulted
+            score(f"book-{i}", credit_facts(app.loan.facts), reference, app.loan.applied_on),
+            app.defaulted,
         )
         for i, app in enumerate(book)
     ]
