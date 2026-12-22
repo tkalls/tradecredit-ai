@@ -66,6 +66,11 @@ VERDICTS = {
     Verdict.OK: ("✓", "Matches the document"),
     Verdict.QUOTE_NOT_FOUND: ("?", "Can't find these words on that page"),
     Verdict.VALUE_NOT_IN_QUOTE: ("≠", "The text says something else"),
+    Verdict.WRONG_SIGN: ("±", "One is a loss and the other isn't"),
+    Verdict.WRONG_LABEL: ("⇆", "The page prints this under a different name"),
+    Verdict.WRONG_CURRENCY: ("¤", "The page prints a different currency"),
+    Verdict.MISSED: ("○", "Left blank, but the documents do say"),
+    Verdict.MISSING_MONTH: ("◌", "The statement prints this month, but it wasn't read"),
     Verdict.STITCHED: ("⋯", "Joins two separate places"),
     Verdict.SHARED_QUOTE: ("⇄", "This same line is also used for {others}: "
                                 "a person must decide which it answers"),
