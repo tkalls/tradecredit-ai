@@ -1,17 +1,21 @@
 import copy
 import threading
 import uuid
+from collections.abc import Sequence
 from typing import Self
 
 from app.domain.application import Application
+from app.domain.decision import Correction, Decision, Override
 from app.domain.documents import ParsedDocument, StoredFile, check_file, check_file_name
 from app.domain.ports import (
+    AlreadyOverridden,
     ApplicationAlreadyExists,
     ApplicationNotFound,
     ExtractionRecord,
     Job,
     StaleApplication,
 )
+from app.domain.score import ScoreResult
 
 
 class InMemoryApplicationRepository:
@@ -34,33 +38,70 @@ class InMemoryApplicationRepository:
             raise ApplicationNotFound(application.id)
         if stored.version != application.version:
             raise StaleApplication(application.id)
+        if application.history[: len(stored.history)] != stored.history:
+            raise ValueError(f"{application.id}: a save can only add to the audit log")
         application.version += 1
         self._items[application.id] = copy.deepcopy(application)
+
+    def list_recent(self, limit: int) -> list[Application]:
+        return [copy.deepcopy(item) for item in list(self._items.values())[::-1][:limit]]
+
+
+class InMemoryReviewRepository:
+    # Tuples of frozen records, so a shallow copy of each dict is a full snapshot.
+    def __init__(self) -> None:
+        self._corrections: dict[str, tuple[Correction, ...]] = {}
+        self._overrides: dict[str, Override] = {}
+
+    def add_corrections(self, application_id: str, corrections: Sequence[Correction]) -> None:
+        self._corrections[application_id] = (*self.corrections(application_id), *corrections)
+
+    def corrections(self, application_id: str) -> tuple[Correction, ...]:
+        return self._corrections.get(application_id, ())
+
+    def add_override(self, application_id: str, override: Override) -> None:
+        if application_id in self._overrides:
+            raise AlreadyOverridden(application_id)
+        self._overrides[application_id] = override
+
+    def override(self, application_id: str) -> Override | None:
+        return self._overrides.get(application_id)
 
 
 class InMemoryUnitOfWork:
     def __init__(self) -> None:
         self.applications = InMemoryApplicationRepository()
-        self._snapshot: dict[str, Application] = {}
+        self.reviews = InMemoryReviewRepository()
+        self.commit()
         # The API threads and the worker thread share one unit of work, so one `with` block at a
         # time: otherwise one block's rollback could throw away another's uncommitted add.
         self._lock = threading.RLock()
+        self._inside = False
 
     def __enter__(self) -> Self:
         self._lock.acquire()
+        if self._inside:
+            self._lock.release()
+            raise RuntimeError("this thread is already inside a unit of work")
+        self._inside = True
         return self
 
     def __exit__(self, *args: object) -> None:
         try:
             self.rollback()
         finally:
+            self._inside = False
             self._lock.release()
 
     def commit(self) -> None:
-        self._snapshot = copy.deepcopy(self.applications._items)
+        self._applications = copy.deepcopy(self.applications._items)
+        self._corrections = dict(self.reviews._corrections)
+        self._overrides = dict(self.reviews._overrides)
 
     def rollback(self) -> None:
-        self.applications._items = copy.deepcopy(self._snapshot)
+        self.applications._items = copy.deepcopy(self._applications)
+        self.reviews._corrections = dict(self._corrections)
+        self.reviews._overrides = dict(self._overrides)
 
 
 class InMemoryJobQueue:
@@ -119,3 +160,25 @@ class InMemoryExtractionStore:
 
     def get(self, application_id: str) -> ExtractionRecord:
         return self._records[application_id]
+
+
+class InMemoryScoreStore:
+    def __init__(self) -> None:
+        self._scores: dict[str, ScoreResult] = {}
+
+    def put(self, score: ScoreResult) -> None:
+        self._scores[score.application_id] = score
+
+    def get(self, application_id: str) -> ScoreResult:
+        return self._scores[application_id]
+
+
+class InMemoryDecisionStore:
+    def __init__(self) -> None:
+        self._decisions: dict[str, Decision] = {}
+
+    def put(self, decision: Decision) -> None:
+        self._decisions[decision.application_id] = decision
+
+    def get(self, application_id: str) -> Decision:
+        return self._decisions[application_id]

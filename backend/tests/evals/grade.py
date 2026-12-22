@@ -26,6 +26,7 @@ class Outcome(StrEnum):
 
 
 FIELDS: dict[str, tuple[Kind, Group]] = {
+    "applicant_name": ("name", "other"),
     "tax_id": ("id", "hard_stop"),
     "registration_number": ("id", "hard_stop"),
     "supplier_name": ("name", "hard_stop"),
@@ -149,9 +150,14 @@ def grade_field(name: str, got: Any, expected: Any) -> list[Grade]:
 
 
 def grade_pack(extracted: Mapping[str, Any], expected: Mapping[str, Any]) -> list[Grade]:
-    """Grade every schema field of one extraction against an answer key's `fields`."""
+    """Grade every schema field of one extraction against an answer key's `fields`.
+
+    applicant_name joined the schema after the G3 keys were written. A key without it says nothing
+    about it, so it isn't graded there; every other field a key leaves out counts as absent.
+    """
     return [
         grade
         for name in FIELDS
+        if name in expected or name != "applicant_name"
         for grade in grade_field(name, extracted.get(name), expected.get(name, ABSENT))
     ]

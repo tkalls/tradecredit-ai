@@ -1,22 +1,33 @@
-"""Contract tests for UnitOfWork: a `with` block is all or nothing.
+"""Contract tests for UnitOfWork: a `with` block is all or nothing, in memory and in Postgres."""
 
-Like the repository tests, they only use the Protocol, so the SQLAlchemy unit of work can run
-the same tests later by joining the `uow` fixture's params.
-"""
+from datetime import UTC, datetime
 
 import pytest
 
 from app.adapters.memory import InMemoryUnitOfWork
+from app.adapters.postgres.unit_of_work import PostgresUnitOfWork
 from app.domain.application import Application, ApplicationState
-from app.domain.ports import ApplicationNotFound, UnitOfWork
+from app.domain.decision import Correction, Override
+from app.domain.ports import (
+    AlreadyOverridden,
+    ApplicationAlreadyExists,
+    ApplicationNotFound,
+    UnitOfWork,
+)
+from app.domain.score import Outcome
 
 S = ApplicationState
+NOW = datetime(2026, 12, 22, 9, 0, tzinfo=UTC)
+FIXED = Correction("tax_id", "SYN-1", None, "officer-1", "read it on page 1", NOW)
+BLANK = Correction("cash_margin", None, None, "officer-1", "the form leaves it out", NOW)
+CALL = Override(Outcome.FUND, "officer-1", "the bank confirmed the total", NOW)
 
 
-@pytest.fixture(params=[InMemoryUnitOfWork])
+@pytest.fixture(params=["memory", "postgres"])
 def uow(request: pytest.FixtureRequest) -> UnitOfWork:
-    unit: UnitOfWork = request.param()
-    return unit
+    if request.param == "memory":
+        return InMemoryUnitOfWork()
+    return PostgresUnitOfWork(request.getfixturevalue("engine"))
 
 
 def test_committed_work_is_kept(uow: UnitOfWork) -> None:
@@ -82,3 +93,61 @@ def test_rollback_undoes_work_since_the_last_commit(uow: UnitOfWork) -> None:
         uow.rollback()
         with pytest.raises(ApplicationNotFound):
             uow.applications.get("app-1")
+
+
+def test_what_an_officer_adds_lands_with_the_move_or_not_at_all(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        uow.commit()
+
+    with pytest.raises(RuntimeError), uow:
+        uow.reviews.add_corrections("app-1", [FIXED])
+        uow.reviews.add_override("app-1", CALL)
+        raise RuntimeError("crash before commit")
+
+    with uow:
+        assert uow.reviews.corrections("app-1") == (), "the correction went with the rollback"
+        assert uow.reviews.override("app-1") is None, "so did the officer's call"
+
+
+def test_a_refused_change_does_not_spoil_the_rest_of_the_block(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        uow.reviews.add_override("app-1", CALL)
+        with pytest.raises(ApplicationAlreadyExists):
+            uow.applications.add(Application(id="app-1"))
+        with pytest.raises(AlreadyOverridden):
+            uow.reviews.add_override("app-1", CALL)
+        uow.applications.add(Application(id="app-2"))
+        uow.commit()
+
+    with uow:
+        assert [app.id for app in uow.applications.list_recent(5)] == ["app-2", "app-1"]
+
+
+def test_a_block_inside_a_block_is_refused(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        with pytest.raises(RuntimeError, match="already inside"), uow:
+            pass
+        uow.commit()
+
+    with uow:
+        assert uow.applications.get("app-1").id == "app-1", "the outer block carried on unharmed"
+
+
+def test_corrections_append_and_the_officers_call_is_recorded_once(uow: UnitOfWork) -> None:
+    with uow:
+        uow.applications.add(Application(id="app-1"))
+        uow.reviews.add_corrections("app-1", [FIXED, BLANK])
+        uow.reviews.add_corrections("app-1", [])
+        uow.reviews.add_corrections("app-1", [BLANK])
+        uow.reviews.add_override("app-1", CALL)
+        uow.commit()
+
+    with uow:
+        kept = uow.reviews.corrections("app-1")
+        assert kept == (FIXED, BLANK, BLANK), "oldest first, none replaced"
+        assert uow.reviews.override("app-1") == CALL
+        with pytest.raises(AlreadyOverridden):
+            uow.reviews.add_override("app-1", CALL)

@@ -19,6 +19,7 @@ QUOTE = Evidence(document="proforma_invoice.pdf", page=1, quote="Total: TZS 12,5
 EVIDENCE = QUOTE.model_dump()
 
 SCORECARD_FIELDS = {
+    "applicant_name",
     "tax_id",
     "registration_number",
     "supplier_name",
