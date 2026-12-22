@@ -35,6 +35,7 @@ GROUPS = {
     "other": "Other details",
 }
 LABELS = {
+    "applicant_name": "Applicant",
     "tax_id": "Tax ID",
     "registration_number": "Registration number",
     "supplier_name": "Supplier name",
