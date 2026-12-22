@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Pelumtra Homeware Imports Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Pelumtra Homeware Imports Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-256-914-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-256-914-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-58302-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-58302-Z"
+    },
+    "supplier_name": {
+      "value": "Brunmeldt Kitchenware Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Brunmeldt Kitchenware Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Quillorra (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Quillorra (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "36000.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 36,000.00"
+    },
+    "requested_amount": {
+      "amount": "36000.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: USD 36,000.00"
+    },
+    "registration_date": {
+      "value": "2025-02-11",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 11/02/2025"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "11900.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "11,900.00"
+      },
+      {
+        "amount": "13400.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "13,400.00"
+      },
+      {
+        "amount": "9200.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "9,200.00"
+      },
+      {
+        "amount": "8750.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "8,750.00"
+      },
+      {
+        "amount": "8900.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "8,900.00"
+      },
+      {
+        "amount": "7600.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "7,600.00"
+      },
+      {
+        "amount": "7850.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "7,850.00"
+      },
+      {
+        "amount": "6400.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "6,400.00"
+      },
+      {
+        "amount": "6950.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "6,950.00"
+      },
+      {
+        "amount": "5300.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "5,300.00"
+      },
+      {
+        "amount": "4850.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "4,850.00"
+      },
+      {
+        "amount": "4300.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "4,300.00"
+      }
+    ],
+    "operating_income": {
+      "amount": "5200.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 5,200.00"
+    },
+    "annual_debt_service": {
+      "amount": "9400.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 9,400.00"
+    },
+    "current_assets": {
+      "amount": "21500.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 21,500.00"
+    },
+    "current_liabilities": {
+      "amount": "29800.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 29,800.00"
+    },
+    "cash_margin": {
+      "amount": "1800.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: USD 1,800.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Import loan"
+    },
+    "tenor_days": {
+      "value": 180,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 180 days"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: FOB"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Run with python -m synthetic --seed 7 --count 20 --fault-rate 0.3 --out PATH.
 
 PDF packs: python -m synthetic pdf --seed 7 --count 15 --out PATH [--held-out].
+Dataset v3: python -m synthetic v3 --out PATH (a new folder; the seeds are fixed).
 """
 
 import argparse
@@ -9,6 +10,7 @@ from pathlib import Path
 
 from synthetic import generate
 from synthetic.pdf_packs import generate_pdf_packs
+from synthetic.v3.demo import write_demo_packs
 
 
 def pdf_main(argv: list[str]) -> None:
@@ -26,8 +28,21 @@ def pdf_main(argv: list[str]) -> None:
         parser.exit(2, f"{parser.prog}: {error}\n")
 
 
+def v3_main(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(prog="synthetic v3", description="Write dataset v3.")
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        write_demo_packs(args.out / "packs" / "demo")
+    except OSError as error:
+        parser.exit(2, f"{parser.prog}: {error}\n")
+
+
 def main(argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["v3"]:
+        v3_main(argv[1:])
+        return
     if argv[:1] == ["pdf"]:
         pdf_main(argv[1:])
         return

@@ -1,0 +1,17 @@
+{
+  "case": "decline",
+  "split": "demo",
+  "story": "Debt cover below 1, thin and falling inflows, a small cash margin.",
+  "application_id": "demo-decline",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Pelumtra Homeware Imports Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

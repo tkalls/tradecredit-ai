@@ -1,0 +1,17 @@
+{
+  "case": "fund",
+  "split": "demo",
+  "story": "Strong on every factor, and the request equals the invoice.",
+  "application_id": "demo-fund",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Zandrivo Water Systems Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

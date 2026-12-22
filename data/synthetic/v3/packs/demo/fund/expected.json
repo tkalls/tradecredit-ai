@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Zandrivo Water Systems Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Zandrivo Water Systems Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-733-509-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-733-509-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-21864-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-21864-Z"
+    },
+    "supplier_name": {
+      "value": "Hestrova Pumps Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Supplier: Hestrova Pumps Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Drasvia (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Country of origin: Drasvia (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "60000.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Total: USD 60,000.00"
+    },
+    "requested_amount": {
+      "amount": "60000.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: USD 60,000.00"
+    },
+    "registration_date": {
+      "value": "2009-03-17",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 17/03/2009"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "98200.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "98,200.00"
+      },
+      {
+        "amount": "104650.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "104,650.00"
+      },
+      {
+        "amount": "95300.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "95,300.00"
+      },
+      {
+        "amount": "99750.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "99,750.00"
+      },
+      {
+        "amount": "108400.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "108,400.00"
+      },
+      {
+        "amount": "112900.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "112,900.00"
+      },
+      {
+        "amount": "118350.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "118,350.00"
+      },
+      {
+        "amount": "121700.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "121,700.00"
+      },
+      {
+        "amount": "116050.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "116,050.00"
+      },
+      {
+        "amount": "109800.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "109,800.00"
+      },
+      {
+        "amount": "113250.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "113,250.00"
+      },
+      {
+        "amount": "119600.00",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "119,600.00"
+      }
+    ],
+    "operating_income": {
+      "amount": "187400.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 187,400.00"
+    },
+    "annual_debt_service": {
+      "amount": "51200.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 51,200.00"
+    },
+    "current_assets": {
+      "amount": "542300.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 542,300.00"
+    },
+    "current_liabilities": {
+      "amount": "214700.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 214,700.00"
+    },
+    "cash_margin": {
+      "amount": "18000.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: USD 18,000.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Letter of credit"
+    },
+    "tenor_days": {
+      "value": 90,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 90 days"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Incoterm: CIF"
+    }
+  }
+}
