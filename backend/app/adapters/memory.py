@@ -120,6 +120,9 @@ class InMemoryJobQueue:
             return None
         return Job(id=job_id, application_id=application_id)
 
+    def done(self, job: Job) -> None:
+        """take() already removed it. No leases: a dead process takes this queue with it."""
+
 
 class InMemoryFileStorage:
     def __init__(self) -> None:

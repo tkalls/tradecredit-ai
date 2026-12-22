@@ -110,6 +110,7 @@ class Job:
 
     id: str
     application_id: str
+    attempt: int = 1  # how many times it has been taken, this one included
 
 
 class JobQueue(Protocol):
@@ -120,7 +121,16 @@ class JobQueue(Protocol):
         ...
 
     def take(self) -> Job | None:
-        """The oldest job, removed from the rail. None if the rail is empty."""
+        """The oldest job nobody is working on, now leased to the caller. None if there is none.
+
+        A queue that outlives its workers gives the job out again if done() isn't called before
+        the lease runs out, with `attempt` one higher, however many times that happens.
+        """
+        ...
+
+    def done(self, job: Job) -> None:
+        """Take a finished job off the rail. Does nothing if its lease ran out and another worker
+        has it now."""
         ...
 
 
