@@ -34,8 +34,8 @@ INSTRUCTIONS = """\
 You read the documents of one import-finance credit application and fill in the schema.
 
 The documents are:
-- an application form: the facility type, the requested amount, the tenor in days and the cash \
-margin.
+- an application form: the applicant's name, the facility type, the requested amount, the tenor \
+in days and the cash margin.
 - a proforma invoice: the supplier's name and country, the invoice total and the Incoterm.
 - a bank statement: one total of inflows for each statement month, in the order printed.
 - a financial summary: operating income, annual debt service, current assets and current \
