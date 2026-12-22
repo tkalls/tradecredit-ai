@@ -18,6 +18,7 @@ from app.adapters.memory import (
     InMemoryScoreStore,
     InMemoryUnitOfWork,
 )
+from app.adapters.pymupdf_pages import PyMuPDFPages
 from app.adapters.pymupdf_parser import PyMuPDFParser
 from app.api.applications import create_app
 from app.api.dependencies import Dependencies
@@ -76,5 +77,16 @@ async def lifespan(api: FastAPI) -> AsyncIterator[None]:
 
 
 app = create_app(
-    Dependencies(uow=uow, queue=queue, storage=storage, extractions=extractions), lifespan
+    Dependencies(
+        uow=uow,
+        queue=queue,
+        storage=storage,
+        parsed=parsed,
+        extractions=extractions,
+        scores=scores,
+        decisions=decisions,
+        pages=PyMuPDFPages(),
+        policy=policy,
+    ),
+    lifespan,
 )

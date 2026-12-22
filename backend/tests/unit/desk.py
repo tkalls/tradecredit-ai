@@ -21,6 +21,7 @@ from app.adapters.memory import (
     InMemoryScoreStore,
     InMemoryUnitOfWork,
 )
+from app.adapters.pymupdf_pages import PyMuPDFPages
 from app.adapters.pymupdf_parser import PyMuPDFParser
 from app.api.applications import create_app
 from app.api.dependencies import Dependencies
@@ -46,6 +47,7 @@ KEY = to_extracted({**_FIELDS, "applicant_name": {"value": APPLICANT, **_NAMED}}
 POLICY: Policy = {
     "2.3": Clause("2.3", "Request above the invoice", "We finance up to the invoice total."),
     "3.1": Clause("3.1", "Debt cover", "Income must cover the year's debt payments."),
+    "3.7": Clause("3.7", "Facts we need", "An officer looks at a file with a fact missing."),
 }
 REFER = ScoreResult(
     "app-1",
@@ -139,7 +141,12 @@ class Desk:
                     uow=self.uow,
                     queue=self.queue,
                     storage=self.storage,
+                    parsed=self.parsed,
                     extractions=self.extractions,
+                    scores=self.scores,
+                    decisions=self.decisions,
+                    pages=PyMuPDFPages(),
+                    policy=POLICY,
                 )
             )
         )

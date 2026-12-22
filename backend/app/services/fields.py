@@ -34,9 +34,12 @@ LABELS = {
 _MONTH = re.compile(r"monthly_inflows\[(\d+)\]")
 
 
-def field_label(name: str) -> str:
-    """What a person calls this field: "Tax ID"."""
-    return LABELS.get(name, name.replace("_", " "))
+def field_label(name: str, month: str | None = None) -> str:
+    """What a person calls this field: "Tax ID", "Bank inflow, May 2026" (or "month 1")."""
+    index = _MONTH.fullmatch(name)
+    if index is None:
+        return LABELS.get(name, name.replace("_", " "))
+    return f"{LABELS['monthly_inflows']}, {month or f'month {int(index[1]) + 1}'}"
 
 
 def facts_by_name(

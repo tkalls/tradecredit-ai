@@ -2,7 +2,17 @@
 
 from dataclasses import dataclass
 
-from app.domain.ports import ExtractionStore, FileStorage, JobQueue, UnitOfWork
+from app.domain.policy import Policy
+from app.domain.ports import (
+    DecisionStore,
+    ExtractionStore,
+    FileStorage,
+    JobQueue,
+    PageRenderer,
+    ParsedStore,
+    ScoreStore,
+    UnitOfWork,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -11,4 +21,9 @@ class Dependencies:
     uow: UnitOfWork
     queue: JobQueue
     storage: FileStorage
+    parsed: ParsedStore
     extractions: ExtractionStore
+    scores: ScoreStore
+    decisions: DecisionStore
+    pages: PageRenderer
+    policy: Policy
