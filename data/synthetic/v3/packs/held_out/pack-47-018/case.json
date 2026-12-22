@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "clean",
+  "split": "held_out",
+  "application_id": "app-47-0035",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "form"
+  },
+  "names": {
+    "applicant": "Gavapstra Textile Imports Ltd (synthetic)",
+    "bank": "Taluvrek Trade Bank (synthetic)"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "operating_loss",
+  "split": "held_out",
+  "application_id": "app-47-0365",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Tamevrimo Textile Imports Ltd (synthetic)",
+    "bank": "Jandrexa Savings Bank (synthetic)"
+  }
+}

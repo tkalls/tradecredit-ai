@@ -56,3 +56,12 @@ def test_local_llm_settings_are_read_from_the_environment(
         "qwen3-8b",
     )
     assert settings.local_sampling == {"temperature": 0.2, "top_p": 0.95}
+
+
+def test_the_database_url_is_read_and_never_shown(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("TC_DATABASE_URL", "postgresql://tc:not-a-real-password@db/tc")
+
+    settings = Settings.from_env()
+
+    assert settings.database_url == "postgresql://tc:not-a-real-password@db/tc"
+    assert "not-a-real-password" not in repr(settings), "the URL holds the password"

@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from tests.evals.grade import FIELDS, Outcome, grade_field, grade_pack
+from tests.evals.grade import ABSENT, FIELDS, Outcome, grade_field, grade_pack
 
 ANSWER_KEYS = sorted(
     (Path(__file__).parents[3] / "data" / "synthetic" / "g3").glob("*/pack-*/expected.json")
@@ -147,10 +147,22 @@ def test_monthly_inflows_grade_per_month_in_order() -> None:
 @pytest.mark.parametrize("path", ANSWER_KEYS, ids=lambda path: path.parent.name)
 def test_a_perfect_extraction_of_every_committed_pack_grades_all_correct(path: Path) -> None:
     fields = json.loads(path.read_text(encoding="utf-8"))["fields"]
-    assert set(fields) == set(FIELDS), "the answer key and the grader name the same fields"
+    unasked = {"applicant_name"} - set(fields)  # the G3 keys were written before this field
+    assert set(fields) == set(FIELDS) - unasked, "the key and the grader name the same fields"
     extracted = {name: perfect(entry, name) for name, entry in fields.items()}
     wrong = [g for g in grade_pack(extracted, fields) if g.outcome != Outcome.CORRECT]
     assert wrong == [], "the grader and the answer key agree on every field"
+
+
+def test_a_field_added_after_the_key_was_written_is_not_graded_against_it() -> None:
+    answer = {"applicant_name": {"value": "Zyvq Imports Ltd (synthetic)"}}
+
+    old_key = [g.field for g in grade_pack(answer, {"tax_id": ABSENT})]
+    new_key = grade_pack(answer, {"applicant_name": {"value": "Zyvq Imports Ltd"}})
+
+    assert "applicant_name" not in old_key, "a key that never asked can't call it invented"
+    assert "incoterm" in old_key, "any other field a key leaves out still counts as absent"
+    assert new_key[0].outcome is Outcome.CORRECT, "a key that states it grades it"
 
 
 def test_an_answer_with_one_wrong_field_scores_one_wrong() -> None:

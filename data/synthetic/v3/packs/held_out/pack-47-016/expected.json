@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Tamevrimo Textile Imports Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tamevrimo Textile Imports Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-760-627-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Taxpayer ID (TIN): SYN-TIN-760-627-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-15435-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Registration number: SYN-REG-15435-Z"
+    },
+    "supplier_name": {
+      "value": "Tavriprena Fabrics Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Tavriprena Fabrics Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Belmorra (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Belmorra (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "31500.00",
+      "currency": "USD",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "USD 31,500.00"
+    },
+    "requested_amount": {
+      "amount": "31500.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 31,500.00"
+    },
+    "registration_date": {
+      "value": "2016-10-05",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "Date of incorporation: 05/10/2016"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "22819.93",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "22,819.93"
+      },
+      {
+        "amount": "23465.46",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "23,465.46"
+      },
+      {
+        "amount": "23435.96",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "23,435.96"
+      },
+      {
+        "amount": "20809.56",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "20,809.56"
+      },
+      {
+        "amount": "18382.72",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "18,382.72"
+      },
+      {
+        "amount": "20179.72",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "20,179.72"
+      },
+      {
+        "amount": "18558.75",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "18,558.75"
+      },
+      {
+        "amount": "15568.87",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "15,568.87"
+      },
+      {
+        "amount": "15826.54",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "15,826.54"
+      },
+      {
+        "amount": "17008.81",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "17,008.81"
+      },
+      {
+        "amount": "17429.83",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "17,429.83"
+      },
+      {
+        "amount": "16404.59",
+        "currency": "USD",
+        "document": "bank_statement.pdf",
+        "page": 2,
+        "quote": "16,404.59"
+      }
+    ],
+    "operating_income": {
+      "amount": "-3150.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD -3,150.00"
+    },
+    "annual_debt_service": {
+      "amount": "11290.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 11,290.00"
+    },
+    "current_assets": {
+      "amount": "87070.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 87,070.00"
+    },
+    "current_liabilities": {
+      "amount": "79360.00",
+      "currency": "USD",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "USD 79,360.00"
+    },
+    "cash_margin": {
+      "amount": "4725.00",
+      "currency": "USD",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "USD 4,725.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Import loan"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "120 days"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CIF"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Contract tests for FileStorage: both adapters must pass the same tests."""
+"""Contract tests for FileStorage: every adapter must pass the same tests."""
 
 from pathlib import Path
 
@@ -6,16 +6,19 @@ import pytest
 
 from app.adapters.local_disk import LocalDiskStorage
 from app.adapters.memory import InMemoryFileStorage
+from app.adapters.postgres.records import PostgresFileStorage
 from app.domain.documents import MAX_FILE_BYTES, BadFileName, FileTooLarge, StoredFile
 from app.domain.ports import FileStorage
 
 PDF = StoredFile(name="bank_statement.pdf", data=b"%PDF-1.7 synthetic")
 
 
-@pytest.fixture(params=["memory", "disk"])
+@pytest.fixture(params=["memory", "disk", "postgres"])
 def storage(request: pytest.FixtureRequest, tmp_path: Path) -> FileStorage:
     if request.param == "memory":
         return InMemoryFileStorage()
+    if request.param == "postgres":
+        return PostgresFileStorage(request.getfixturevalue("engine"))
     return LocalDiskStorage(tmp_path)
 
 
@@ -35,9 +38,11 @@ def test_putting_the_same_name_again_replaces_it(storage: FileStorage) -> None:
 def test_names_lists_only_this_applications_files(storage: FileStorage) -> None:
     storage.put("app-1", PDF)
     storage.put("app-1", StoredFile(name="application_form.pdf", data=b"x"))
+    storage.put("app-1", StoredFile(name="Z.pdf", data=b"x"))
     storage.put("app-2", StoredFile(name="invoice.pdf", data=b"y"))
 
-    assert storage.names("app-1") == ["application_form.pdf", "bank_statement.pdf"], "sorted"
+    names = storage.names("app-1")
+    assert names == ["Z.pdf", "application_form.pdf", "bank_statement.pdf"], "capitals first"
     assert storage.names("app-3") == [], "an application with no files has no names"
 
 

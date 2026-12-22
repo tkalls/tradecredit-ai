@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Tamurvixa Hardware Imports Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Tamurvixa Hardware Imports Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-884-484-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-884-484-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-64808-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-64808-Z"
+    },
+    "supplier_name": {
+      "value": "Bruneqvale Tools Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Bruneqvale Tools Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Drasvia (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Drasvia (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "438800000.00",
+      "currency": "TZS",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "TZS 438,800,000.00"
+    },
+    "requested_amount": {
+      "amount": "438800000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: TZS 438,800,000.00"
+    },
+    "registration_date": {
+      "value": "2010-12-02",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "02/12/2010"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "306396750.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "306,396,750.00"
+      },
+      {
+        "amount": "337435472.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "337,435,472.00"
+      },
+      {
+        "amount": "323752545.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "323,752,545.00"
+      },
+      {
+        "amount": "326706478.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "326,706,478.00"
+      },
+      {
+        "amount": "321803577.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "321,803,577.00"
+      },
+      {
+        "amount": "332077592.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "332,077,592.00"
+      },
+      {
+        "amount": "345243212.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "345,243,212.00"
+      },
+      {
+        "amount": "310347300.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "310,347,300.00"
+      },
+      {
+        "amount": "288457695.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "288,457,695.00"
+      },
+      {
+        "amount": "282311669.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "282,311,669.00"
+      },
+      {
+        "amount": "261853571.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "261,853,571.00"
+      },
+      {
+        "amount": "267657863.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "267,657,863.00"
+      }
+    ],
+    "operating_income": {
+      "amount": "-16880000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS (16,880,000.00)"
+    },
+    "annual_debt_service": {
+      "amount": "303310000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 303,310,000.00"
+    },
+    "current_assets": {
+      "amount": "1578930000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 1,578,930,000.00"
+    },
+    "current_liabilities": {
+      "amount": "1503830000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 1,503,830,000.00"
+    },
+    "cash_margin": {
+      "amount": "43880000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: TZS 43,880,000.00"
+    },
+    "facility_type": {
+      "value": "Letter of credit",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Letter of credit"
+    },
+    "tenor_days": {
+      "value": 120,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 120 days"
+    },
+    "incoterm": {
+      "value": "FOB",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "FOB"
+    }
+  }
+}

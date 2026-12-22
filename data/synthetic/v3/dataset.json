@@ -1,0 +1,94 @@
+{
+  "note": "Invented companies. The outcomes follow the rule below, which we wrote, so they can test a scorecard and say nothing about real borrowers.",
+  "schema_version": "2",
+  "seed": 31,
+  "applications": 1500,
+  "tzs_per_usd": 2500,
+  "outcome_rule": [
+    "Every loan starts at a 1% chance of default. The parts add up, to 95% at most.",
+    "debt_cover: operating income over annual debt service, adds nothing at 1.25, rising in a straight line to 25% at 0.25",
+    "loan_size: the request in average months of bank inflow, adds nothing at 2, rising in a straight line to 26% at 4",
+    "low_balance: the lowest month-end balance in average months of outflow, adds nothing at 0.2, rising in a straight line to 20% at -0.2",
+    "currency: a USD loan to a company whose account is in TZS adds 8%",
+    "shock: 4% of companies are hit by something no paper shows, like a lost shipment, which adds 50%",
+    "A random draw against that chance decides, so a safe loan can still fail."
+  ],
+  "rates": {
+    "defaulted": 0.158,
+    "no tax ID": 0.033,
+    "request above the invoice": 0.042,
+    "sanctioned supplier": 0.017,
+    "sanctioned supplier country": 0.014,
+    "USD loan on a TZS account": 0.31,
+    "operating loss": 0.03,
+    "debt cover below 1": 0.223,
+    "current ratio below 1": 0.089,
+    "account overdrawn at a month end": 0.073,
+    "trading under two years": 0.201
+  },
+  "auc": {
+    "the true chance of default": 0.838,
+    "the true chance, without the shock": 0.764,
+    "the most CreditFacts can show": 0.751,
+    "each ratio alone": {
+      "debt cover": 0.713,
+      "loan in months of inflow": 0.627,
+      "current ratio": 0.609,
+      "cash margin share": 0.503,
+      "USD loan on a TZS account": 0.519,
+      "request above the invoice": 0.51,
+      "lowest month-end balance (printed, not extracted)": 0.646
+    },
+    "each fact alone": {
+      "tax_id (missing)": 0.5,
+      "supplier_name (sanctioned)": 0.507,
+      "supplier_country (sanctioned)": 0.506,
+      "invoice_total": 0.579,
+      "requested_amount": 0.579,
+      "registration_date (years trading)": 0.521,
+      "monthly_inflows (average)": 0.51,
+      "monthly_inflows (lowest)": 0.509,
+      "operating_income": 0.632,
+      "annual_debt_service": 0.545,
+      "current_assets": 0.504,
+      "current_liabilities": 0.53,
+      "cash_margin": 0.573,
+      "facility_type (letter of credit)": 0.52,
+      "tenor_days": 0.514,
+      "incoterm (FOB)": 0.511
+    }
+  },
+  "spread": {
+    "debt cover": {
+      "p5": 0.14,
+      "p25": 1.11,
+      "p50": 1.99,
+      "p75": 3.18,
+      "p95": 6.54
+    },
+    "loan in months of inflow": {
+      "p5": 0.34,
+      "p25": 0.67,
+      "p50": 1.04,
+      "p75": 2.17,
+      "p95": 3.78
+    },
+    "current ratio": {
+      "p5": 0.89,
+      "p25": 1.19,
+      "p50": 1.4,
+      "p75": 1.59,
+      "p95": 1.86
+    }
+  },
+  "files": {
+    "applications.jsonl": {
+      "bytes": 1973715,
+      "sha256": "d188e26bf6c93d92035a10d53512e402923ab89e881a8c1d9fbb15188d59b2fd"
+    },
+    "outcomes.jsonl": {
+      "bytes": 313058,
+      "sha256": "e96ada505c7c9ed9f65cbc6df5bd2cb6594748aba08c60e61a304c25ecd2d154"
+    }
+  }
+}
