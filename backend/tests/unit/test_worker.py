@@ -229,5 +229,5 @@ def test_the_wired_app_processes_a_submitted_application(monkeypatch: pytest.Mon
 
 
 def test_the_wired_app_extracts_with_the_llm_the_environment_names() -> None:
-    assert set(main.steps) == {S.PARSING, S.EXTRACTING, S.DECIDING}, "SCORING isn't wired"
+    assert set(main.steps) == {S.PARSING, S.EXTRACTING, S.SCORING, S.DECIDING}
     assert isinstance(main.llm, FakeLLM), "tests/conftest.py keeps every test off a real model"

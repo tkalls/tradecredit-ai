@@ -2,6 +2,7 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import date
 
 import anthropic
 from fastapi import FastAPI
@@ -9,26 +10,19 @@ from fastapi import FastAPI
 from app.adapters.anthropic_llm import AnthropicLLM
 from app.adapters.fake_llm import FakeLLM
 from app.adapters.local_llm import LocalLLM
-from app.adapters.memory import (
-    InMemoryDecisionStore,
-    InMemoryExtractionStore,
-    InMemoryFileStorage,
-    InMemoryJobQueue,
-    InMemoryParsedStore,
-    InMemoryScoreStore,
-    InMemoryUnitOfWork,
-)
+from app.adapters.policy_file import load_policy
 from app.adapters.pymupdf_pages import PyMuPDFPages
 from app.adapters.pymupdf_parser import PyMuPDFParser
+from app.adapters.stores import open_stores
 from app.api.applications import create_app
 from app.api.dependencies import Dependencies
 from app.config import Settings
 from app.domain.application import ApplicationState
-from app.domain.policy import Policy
 from app.domain.ports import LLMProvider
 from app.services.decide import decide_step
 from app.services.extract import extract_step
 from app.services.pipeline import RetryPolicy, parse_step
+from app.services.score import score_step
 from app.workers.loop import Worker
 
 
@@ -48,27 +42,25 @@ def build_llm(settings: Settings) -> LLMProvider:
             raise ValueError(f"TC_LLM_PROVIDER must be anthropic, local or fake, not {other!r}")
 
 
-uow = InMemoryUnitOfWork()
-queue = InMemoryJobQueue()
-storage = InMemoryFileStorage()
-parsed = InMemoryParsedStore()
-extractions = InMemoryExtractionStore()
-scores = InMemoryScoreStore()
-decisions = InMemoryDecisionStore()
-policy: Policy = {}
-llm = build_llm(Settings.from_env())
+settings = Settings.from_env()
+stores = open_stores(settings)
+uow, queue, storage = stores.uow, stores.queue, stores.storage
+parsed, extractions = stores.parsed, stores.extractions
+scores, decisions = stores.scores, stores.decisions
+policy, reference = load_policy()
+llm = build_llm(settings)
 steps = {
     ApplicationState.PARSING: parse_step(storage, PyMuPDFParser(), parsed),
     ApplicationState.EXTRACTING: extract_step(parsed, llm, extractions),
-    # SCORING has no step yet, so an application stops there until the scorecard is wired in.
+    ApplicationState.SCORING: score_step(extractions, uow, reference, scores, date.today),
     ApplicationState.DECIDING: decide_step(scores, decisions, policy),
 }
 
 
 @asynccontextmanager
 async def lifespan(api: FastAPI) -> AsyncIterator[None]:
-    # shortcut: the worker is a thread inside the API process because every store lives in this
-    # process's memory; give it its own process (Celery) once the stores move to Postgres and Redis.
+    # shortcut: the worker is a thread inside the API process, which the in-memory stores need;
+    # give it its own process once every deployment uses Postgres.
     worker = Worker(queue, uow, steps, RetryPolicy())
     worker.start()
     yield
