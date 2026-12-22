@@ -1,7 +1,7 @@
 {
   "case": "decline",
   "split": "demo",
-  "story": "Debt cover below 1, thin and falling inflows, a small cash margin.",
+  "story": "Weak on every measure: debt cover, falling inflows, liquidity, history and margin.",
   "application_id": "demo-decline",
   "layouts": {
     "application_form.pdf": "ledger",

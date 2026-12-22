@@ -1,8 +1,8 @@
 {
   "seed": 47,
-  "case": "sanctioned_country",
+  "case": "sanctioned_supplier",
   "split": "held_out",
-  "application_id": "app-47-0075",
+  "application_id": "app-47-0018",
   "layouts": {
     "application_form.pdf": "form",
     "proforma_invoice.pdf": "grid",
@@ -11,7 +11,7 @@
     "registration.pdf": "grid"
   },
   "names": {
-    "applicant": "Falaskelu Farm Inputs Ltd (synthetic)",
+    "applicant": "Ulbobrova Electrical Supplies Ltd (synthetic)",
     "bank": "Corvimstra Merchant Bank (synthetic)"
   }
 }

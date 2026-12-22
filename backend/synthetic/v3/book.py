@@ -15,7 +15,7 @@ from synthetic.v3.names import BANKS, BOOK_WORDS, CITIES, HELD_OUT_WORDS, TRADES
 
 BOOK_SEED, HELD_OUT_SEED = 31, 47
 BOOK_SIZE, HELD_OUT_POOL = 1500, 400
-TZS_PER_USD = 2600  # one invented rate for the whole dataset
+TZS_PER_USD = 2500  # the credit policy's fixed synthetic rate
 START, MOST = 0.01, 0.95  # the chance of default before any part is added, and the ceiling
 CURRENCY, SHOCK, SHOCK_RATE = 0.08, 0.50, 0.04
 RAMPS = {  # part -> (what it adds at worst, where it starts adding, where it is at its worst)
@@ -140,7 +140,7 @@ def _loan(rng: random.Random, application_id: str, serial: int, word: str) -> Lo
         invoice = requested
     u = rng.random()
     age = timedelta(days=int(365 * (1.1 + 24 * u * u)))
-    seller, country = supplier(rng, trade, sanctioned=rng.random() < 0.02)
+    seller, country = supplier(rng, trade)
     number = 10_000 + serial * 7919 % 90_000  # 7919 is prime, so no two companies share a number
     facts = Facts(
         applicant_name=f"{word} {trade.company} (synthetic)",

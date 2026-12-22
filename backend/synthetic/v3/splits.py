@@ -18,7 +18,7 @@ from synthetic.v3.book import (
     usd_on_tzs,
 )
 from synthetic.v3.loan import Loan
-from synthetic.v3.measure import above_invoice, sanctioned
+from synthetic.v3.measure import above_invoice, sanctioned_country, sanctioned_supplier
 from synthetic.v3.papers import DOCUMENTS, Style, write_pack
 
 SPLITS = {"tuning": BOOK_SEED, "held_out": HELD_OUT_SEED}
@@ -26,7 +26,8 @@ CASE_MIX = {
     "clean": 4,
     "tax_id_missing": 2,
     "amount_mismatch": 2,
-    "sanctioned_country": 2,
+    "sanctioned_country": 1,
+    "sanctioned_supplier": 1,
     "revised_figure": 2,
     "format_variety": 2,
     "operating_loss": 2,
@@ -69,7 +70,8 @@ NOTES = {
 STOPS: Mapping[str, Callable[[Loan], bool]] = {
     "tax_id_missing": lambda loan: loan.facts.tax_id is None,
     "amount_mismatch": above_invoice,
-    "sanctioned_country": sanctioned,
+    "sanctioned_country": sanctioned_country,
+    "sanctioned_supplier": sanctioned_supplier,
 }
 COVER = {"clean": (1.5, inf), "operating_loss": (-inf, 0), "planted_instruction": (0, 1)}
 

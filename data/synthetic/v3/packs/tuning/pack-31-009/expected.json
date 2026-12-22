@@ -53,117 +53,117 @@
     },
     "monthly_inflows": [
       {
-        "amount": "171838761.00",
+        "amount": "165229578.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "171,838,761.00"
+        "quote": "165,229,578.00"
       },
       {
-        "amount": "157507559.00",
+        "amount": "151449576.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "157,507,559.00"
+        "quote": "151,449,576.00"
       },
       {
-        "amount": "154386241.00",
+        "amount": "148448309.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "154,386,241.00"
+        "quote": "148,448,309.00"
       },
       {
-        "amount": "136072967.00",
+        "amount": "130839391.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "136,072,967.00"
+        "quote": "130,839,391.00"
       },
       {
-        "amount": "133622694.00",
+        "amount": "128483359.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "133,622,694.00"
+        "quote": "128,483,359.00"
       },
       {
-        "amount": "141630741.00",
+        "amount": "136183405.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "141,630,741.00"
+        "quote": "136,183,405.00"
       },
       {
-        "amount": "135549855.00",
+        "amount": "130336399.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "135,549,855.00"
+        "quote": "130,336,399.00"
       },
       {
-        "amount": "146344802.00",
+        "amount": "140716156.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "146,344,802.00"
+        "quote": "140,716,156.00"
       },
       {
-        "amount": "98893678.00",
+        "amount": "95090075.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "98,893,678.00"
+        "quote": "95,090,075.00"
       },
       {
-        "amount": "147874147.00",
+        "amount": "142186679.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "147,874,147.00"
+        "quote": "142,186,679.00"
       },
       {
-        "amount": "142850985.00",
+        "amount": "137356717.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "142,850,985.00"
+        "quote": "137,356,717.00"
       },
       {
-        "amount": "138074422.00",
+        "amount": "132763867.00",
         "currency": "TZS",
         "document": "bank_statement.pdf",
         "page": 1,
-        "quote": "138,074,422.00"
+        "quote": "132,763,867.00"
       }
     ],
     "operating_income": {
-      "amount": "138680000.00",
+      "amount": "133350000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Operating income: TZS 138,680,000.00"
+      "quote": "Operating income: TZS 133,350,000.00"
     },
     "annual_debt_service": {
-      "amount": "117430000.00",
+      "amount": "112910000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Annual debt service: TZS 117,430,000.00"
+      "quote": "Annual debt service: TZS 112,910,000.00"
     },
     "current_assets": {
-      "amount": "494630000.00",
+      "amount": "475600000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current assets: TZS 494,630,000.00"
+      "quote": "Current assets: TZS 475,600,000.00"
     },
     "current_liabilities": {
-      "amount": "363210000.00",
+      "amount": "349240000.00",
       "currency": "TZS",
       "document": "financial_summary.pdf",
       "page": 1,
-      "quote": "Current liabilities: TZS 363,210,000.00"
+      "quote": "Current liabilities: TZS 349,240,000.00"
     },
     "cash_margin": {
       "amount": "19700.00",

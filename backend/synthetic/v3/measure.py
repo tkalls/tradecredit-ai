@@ -13,6 +13,7 @@ from synthetic.v3.book import (
     usd_on_tzs,
 )
 from synthetic.v3.loan import Loan
+from synthetic.v3.names import SANCTIONED_SUPPLIERS
 
 type Measure = Callable[[Loan], float]
 
@@ -33,13 +34,18 @@ def above_invoice(loan: Loan) -> bool:
     return loan.facts.requested_amount.amount > loan.facts.invoice_total.amount
 
 
-def sanctioned(loan: Loan) -> bool:
+def sanctioned_country(loan: Loan) -> bool:
     return loan.facts.supplier_country in SANCTIONED
+
+
+def sanctioned_supplier(loan: Loan) -> bool:
+    return loan.facts.supplier_name in SANCTIONED_SUPPLIERS
 
 
 FACTS: Mapping[str, Measure] = {  # money in USD at the dataset's one rate; names and ids left out
     "tax_id (missing)": lambda loan: loan.facts.tax_id is None,
-    "supplier_country (sanctioned)": sanctioned,
+    "supplier_name (sanctioned)": sanctioned_supplier,
+    "supplier_country (sanctioned)": sanctioned_country,
     "invoice_total": lambda loan: usd(loan.facts.invoice_total),
     "requested_amount": lambda loan: usd(loan.facts.requested_amount),
     "registration_date (years trading)": years_trading,
@@ -114,7 +120,8 @@ def measure(book: Sequence[Application]) -> dict[str, object]:
             "defaulted": round(sum(failed) / len(failed), 3),
             "no tax ID": share(lambda loan: loan.facts.tax_id is None),
             "request above the invoice": share(above_invoice),
-            "sanctioned supplier country": share(sanctioned),
+            "sanctioned supplier": share(sanctioned_supplier),
+            "sanctioned supplier country": share(sanctioned_country),
             "USD loan on a TZS account": share(usd_on_tzs),
             "operating loss": share(lambda loan: loan.facts.operating_income.amount < 0),
             "debt cover below 1": share(lambda loan: debt_cover(loan) < 1),

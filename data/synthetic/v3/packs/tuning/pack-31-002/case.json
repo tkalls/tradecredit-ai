@@ -1,8 +1,8 @@
 {
   "seed": 31,
-  "case": "sanctioned_country",
+  "case": "sanctioned_supplier",
   "split": "tuning",
-  "application_id": "app-31-1144",
+  "application_id": "app-31-0288",
   "layouts": {
     "application_form.pdf": "ledger",
     "proforma_invoice.pdf": "ledger",
@@ -11,7 +11,7 @@
     "registration.pdf": "grid"
   },
   "names": {
-    "applicant": "Ulbugruma Auto Parts Ltd (synthetic)",
+    "applicant": "Tamepstra Hardware Imports Ltd (synthetic)",
     "bank": "Corvimstra Merchant Bank (synthetic)"
   }
 }
