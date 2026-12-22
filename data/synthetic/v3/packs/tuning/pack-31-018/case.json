@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "format_variety",
+  "split": "tuning",
+  "application_id": "app-31-0310",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Gosiskelu Medical Supplies Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

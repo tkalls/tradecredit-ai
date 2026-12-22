@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "clean",
+  "split": "held_out",
+  "application_id": "app-47-0128",
+  "layouts": {
+    "application_form.pdf": "form",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Faluvrimo Textile Imports Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

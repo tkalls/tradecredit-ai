@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "revised_figure",
+  "split": "held_out",
+  "application_id": "app-47-0133",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "form",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "form"
+  },
+  "names": {
+    "applicant": "Liribrova Electrical Supplies Ltd (synthetic)",
+    "bank": "Umbeviro Commercial Bank (synthetic)"
+  }
+}

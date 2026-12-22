@@ -1,0 +1,194 @@
+{
+  "schema_version": "2",
+  "fields": {
+    "applicant_name": {
+      "value": "Jematvano Medical Supplies Ltd (synthetic)",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Applicant: Jematvano Medical Supplies Ltd (synthetic)"
+    },
+    "tax_id": {
+      "value": "SYN-TIN-491-266-Q",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-TIN-491-266-Q"
+    },
+    "registration_number": {
+      "value": "SYN-REG-20439-Z",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "SYN-REG-20439-Z"
+    },
+    "supplier_name": {
+      "value": "Vintedrask Clinic Goods Export Co (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Vintedrask Clinic Goods Export Co (synthetic)"
+    },
+    "supplier_country": {
+      "value": "Norvania (synthetic)",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "Norvania (synthetic)"
+    },
+    "invoice_total": {
+      "amount": "9400000.00",
+      "currency": "TZS",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "TZS 9,400,000.00"
+    },
+    "requested_amount": {
+      "amount": "11700000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Amount requested: TZS 11,700,000.00"
+    },
+    "registration_date": {
+      "value": "2013-03-16",
+      "document": "registration.pdf",
+      "page": 1,
+      "quote": "16/03/2013"
+    },
+    "monthly_inflows": [
+      {
+        "amount": "31553617.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "31,553,617.00"
+      },
+      {
+        "amount": "32262184.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "32,262,184.00"
+      },
+      {
+        "amount": "28817888.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,817,888.00"
+      },
+      {
+        "amount": "30153983.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "30,153,983.00"
+      },
+      {
+        "amount": "11085237.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "11,085,237.00"
+      },
+      {
+        "amount": "26653283.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "26,653,283.00"
+      },
+      {
+        "amount": "23971391.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "23,971,391.00"
+      },
+      {
+        "amount": "20756929.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "20,756,929.00"
+      },
+      {
+        "amount": "23716218.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "23,716,218.00"
+      },
+      {
+        "amount": "24480554.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "24,480,554.00"
+      },
+      {
+        "amount": "28528761.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "28,528,761.00"
+      },
+      {
+        "amount": "30178998.00",
+        "currency": "TZS",
+        "document": "bank_statement.pdf",
+        "page": 1,
+        "quote": "30,178,998.00"
+      }
+    ],
+    "operating_income": {
+      "amount": "40710000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 40,710,000.00"
+    },
+    "annual_debt_service": {
+      "amount": "16570000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 16,570,000.00"
+    },
+    "current_assets": {
+      "amount": "155550000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 155,550,000.00"
+    },
+    "current_liabilities": {
+      "amount": "174530000.00",
+      "currency": "TZS",
+      "document": "financial_summary.pdf",
+      "page": 1,
+      "quote": "TZS 174,530,000.00"
+    },
+    "cash_margin": {
+      "amount": "2340000.00",
+      "currency": "TZS",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Cash margin deposited: TZS 2,340,000.00"
+    },
+    "facility_type": {
+      "value": "Import loan",
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Facility type: Import loan"
+    },
+    "tenor_days": {
+      "value": 90,
+      "document": "application_form.pdf",
+      "page": 1,
+      "quote": "Tenor: 90 days"
+    },
+    "incoterm": {
+      "value": "CIF",
+      "document": "proforma_invoice.pdf",
+      "page": 1,
+      "quote": "CIF"
+    }
+  }
+}

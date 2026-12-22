@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "revised_figure",
+  "split": "tuning",
+  "application_id": "app-31-0167",
+  "layouts": {
+    "application_form.pdf": "ledger",
+    "proforma_invoice.pdf": "ledger",
+    "bank_statement.pdf": "ledger",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "grid"
+  },
+  "names": {
+    "applicant": "Tivelsteno Textile Imports Ltd (synthetic)",
+    "bank": "Jandrexa Savings Bank (synthetic)"
+  }
+}

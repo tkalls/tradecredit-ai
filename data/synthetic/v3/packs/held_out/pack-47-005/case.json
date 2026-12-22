@@ -1,0 +1,17 @@
+{
+  "seed": 47,
+  "case": "usd_loan_on_tzs_account",
+  "split": "held_out",
+  "application_id": "app-47-0291",
+  "layouts": {
+    "application_form.pdf": "form",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "form",
+    "financial_summary.pdf": "form",
+    "registration.pdf": "form"
+  },
+  "names": {
+    "applicant": "Tivodvika Homeware Imports Ltd (synthetic)",
+    "bank": "Corvimstra Merchant Bank (synthetic)"
+  }
+}

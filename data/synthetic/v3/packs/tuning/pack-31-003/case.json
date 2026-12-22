@@ -1,0 +1,17 @@
+{
+  "seed": 31,
+  "case": "amount_mismatch",
+  "split": "tuning",
+  "application_id": "app-31-0445",
+  "layouts": {
+    "application_form.pdf": "grid",
+    "proforma_invoice.pdf": "grid",
+    "bank_statement.pdf": "grid",
+    "financial_summary.pdf": "grid",
+    "registration.pdf": "ledger"
+  },
+  "names": {
+    "applicant": "Bemembrek Water Systems Ltd (synthetic)",
+    "bank": "Jandrexa Savings Bank (synthetic)"
+  }
+}
